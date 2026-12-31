@@ -1,0 +1,108 @@
+{
+  "brand": "AgriConnect",
+  "tagline": "Connect • Book • Grow | Digital Solution for Smart Farming",
+  "developerCredit": "Developed by: Varsha Patil",
+  "nav": {
+    "home": "Home",
+    "equipment": "Catalog",
+    "search": "Find & Compare",
+    "book": "Book Service",
+    "track": "Track & Alert",
+    "pricing": "Pricing & Plans",
+    "products": "Products & Inputs",
+    "owners": "For Owners",
+    "advisory": "Crop Advisory",
+    "support": "About & Support",
+    "portalLogin": "Login Portal",
+    "language": "ಕನ್ನಡ",
+    "darkMode": "Dark Mode"
+  },
+  "hero": {
+    "title1": "Precision Aerial Spraying with Agricultural Drones",
+    "subtitle1": "Cover 5 acres per hour with RTK millimeter accuracy. Zero crop damage, 90% water saving, and uniform pest protection.",
+    "ctaBook": "Book Equipment Now",
+    "ctaExplore": "Explore Catalog",
+    "title2": "Targeted Pest Defense with Power Knapsack Sprayers",
+    "subtitle2": "Ideal for vegetables, horticulture crops, and small farm plots. Affordable day rentals with verified field operators.",
+    "title3": "Broad-Acre Rapid Coverage with Tractor Boom Sprayers",
+    "subtitle3": "Heavy-duty 12-meter boom reach covering 40+ acres daily. Maximum mechanized output at the lowest cost per acre.",
+    "title4": "Community Group Booking – Save up to 15% Together",
+    "subtitle4": "Neighboring farmers pool fields together to slash machinery mobilization costs and get bulk booking discounts.",
+    "title5": "Equipment Owners: Earn ₹65,000+ Monthly with AgriConnect",
+    "subtitle5": "Monetize idle machinery, get verified farmer bookings, guaranteed payments, and free operator dispatch."
+  },
+  "searchBar": {
+    "equipmentType": "Equipment Type",
+    "allTypes": "All 3 Supported Types",
+    "drone": "Agricultural Drone",
+    "knapsack": "Power Knapsack Sprayer",
+    "tractor": "Tractor-Mounted Sprayer",
+    "location": "Taluk / District",
+    "locationPlaceholder": "e.g. Hubballi, Kalaburagi, Mandya",
+    "date": "Service Date",
+    "acres": "Acres",
+    "searchBtn": "Search Available Equipment"
+  },
+  "stats": {
+    "farmers": "Registered Farmers",
+    "owners": "Equipment Owners",
+    "equipment": "Active Machinery Units",
+    "acres": "Acres Sprayed",
+    "bookings": "Successful Bookings",
+    "savings": "Farmer Savings (₹)"
+  },
+  "problem": {
+    "sectionTitle": "The Challenge in Modern Agriculture",
+    "heading": "Why Farmers Need AgriConnect",
+    "p1": "Traditional crop spraying is hindered by acute labor shortages, unequal machine distribution, unpredictable pricing, and delayed pesticide application causing severe yield loss.",
+    "objHeading": "AgriConnect Objectives",
+    "obj1": "Instant on-demand booking of modern spraying equipment for farmers.",
+    "obj2": "Connect farmers directly with certified local equipment owners without middlemen.",
+    "obj3": "Transparent price comparison and smart proximity matching across Karnataka.",
+    "obj4": "Community Group Booking to make high-tech machinery affordable for smallholders.",
+    "obj5": "Save valuable farmer time, reduce water/chemical usage, and increase harvest yields."
+  },
+  "equipmentSection": {
+    "heading": "Supported Equipment (Exclusively 3 Types)",
+    "subheading": "Curated modern machinery engineered for high-efficiency pesticide and fertilizer spraying.",
+    "drone": "Agricultural Drone",
+    "droneDesc": "High-altitude GPS spraying, fertilizer dispersal, and vegetative crop monitoring. Perfect for wet paddies and tall crops.",
+    "knapsack": "Power Knapsack Sprayer",
+    "knapsackDesc": "Motorized backpack sprayer with fine mist nozzles. Best for vegetables, orchards, and targeted insect pest defense.",
+    "tractor": "Tractor-Mounted Sprayer",
+    "tractorDesc": "Heavy-duty PTO boom sprayer with 10-14m coverage width. Ideal for large continuous acreages of maize, cotton, and pulses.",
+    "perAcre": "Starting from ₹",
+    "perAcreSuffix": "/ acre",
+    "bookNow": "Book Now"
+  },
+  "howItWorks": {
+    "heading": "How AgriConnect Works",
+    "subheading": "Five simple steps from booking to guaranteed field execution.",
+    "step1": "1. Farmer Registers",
+    "step1Desc": "Create free profile with your village, taluk, land acres, and primary crops.",
+    "step2": "2. Search & Compare",
+    "step2Desc": "Browse drones and sprayers by proximity, live hourly rates, and farmer reviews.",
+    "step3": "3. Book Service",
+    "step3Desc": "Pick slot date, enter acreage, apply coupons or choose group booking for 15% discount.",
+    "step4": "4. Track Execution",
+    "step4Desc": "Live status updates via SSE, operator arrival countdown, and chemical usage logs.",
+    "step5": "5. Verify & Review",
+    "step5Desc": "Check GPS spray acreage proof, download GST invoice, and submit bilingual feedback."
+  },
+  "roles": {
+    "heading": "Built for the Entire Agri Ecosystem",
+    "farmer": "Farmer",
+    "farmerDesc": "Book machinery on demand, save with group booking, track jobs live, and get digital GST invoices.",
+    "owner": "Equipment Owner",
+    "ownerDesc": "List your sprayers, set hourly/acre rates, manage operator dispatch, and receive timely payouts.",
+    "operator": "Pilot & Operator",
+    "operatorDesc": "View assigned routes, upload field proof photos, log chemical dosage, and earn per executed acre.",
+    "admin": "Platform Admin",
+    "adminDesc": "Monitor all bookings, resolve disputes, oversee platform commission, and inspect predictive forecasts."
+  },
+  "footer": {
+    "credit": "Developed by: Varsha Patil",
+    "majorProject": "AgriConnect 2026",
+    "copyright": "© 2026 AgriConnect. All Rights Reserved. Connect • Book • Grow."
+  }
+}

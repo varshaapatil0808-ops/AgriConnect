@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operator Portal & Field Execution – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-slate-900 text-gray-100 min-h-screen flex flex-col justify-between selection:bg-sky-600 selection:text-white">
+
+  <!-- Portal Header -->
+  <header class="border-b border-sky-900/60 bg-black/50 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="/portal" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-emerald-400 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg">🎮</a>
+      <div>
+        <span class="text-xl font-black text-white">AgriConnect <span class="text-sky-400">Pilot & Operator Workspace</span></span>
+        <span class="block text-[9px] font-bold tracking-widest text-sky-400/80 uppercase">Field Mission Dispatch</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-xs">
+      <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-lg border border-sky-700 bg-sky-950/60 text-sky-300 font-bold">ಕನ್ನಡ</button>
+      <div id="user-pill" class="hidden items-center gap-2 bg-sky-950 px-3 py-1.5 rounded-xl border border-sky-800">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        <span id="user-display-name" class="font-bold text-white">Praveen Nayak</span>
+        <button id="logout-btn" class="ml-2 text-red-400 hover:text-red-300 font-bold">Logout</button>
+      </div>
+      <a href="/" class="text-gray-400 hover:text-white">&larr; Public Site</a>
+    </div>
+  </header>
+
+  <!-- Credit Strip -->
+  <div class="bg-sky-950 text-sky-300 text-xs py-1.5 px-4 text-center font-medium border-b border-sky-800/40">
+    Developed by: <strong>Varsha Patil</strong> &bull; Operator Role Portal (Tenant ID: Role 3)
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+    
+    <!-- 1. OPERATOR LOGIN -->
+    <section id="auth-section" class="max-w-md mx-auto bg-slate-950 p-8 rounded-3xl border border-sky-900/60 shadow-2xl space-y-6">
+      <div class="text-center space-y-1">
+        <h2 class="text-2xl font-black text-white">Pilot / Operator Sign In</h2>
+        <p class="text-xs text-gray-400">Access your daily spray route and upload job execution proof.</p>
+      </div>
+
+      <!-- Quick Demo Credentials Banner -->
+      <div class="p-3 rounded-2xl bg-sky-950/60 border border-sky-800/80 text-xs flex items-center justify-between">
+        <div>
+          <span class="font-bold text-sky-400 block">Demo Operator Account:</span>
+          <span class="text-gray-300 font-mono">operator1 / Operator@123</span>
+        </div>
+        <button type="button" id="btn-fill-demo" class="px-3 py-1 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-lg text-[10px] transition">Auto Fill</button>
+      </div>
+
+      <form id="operator-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Username or Phone</label>
+          <input type="text" id="login-username" value="operator1" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold outline-none focus:border-sky-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Password</label>
+          <input type="password" id="login-password" value="Operator@123" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold outline-none focus:border-sky-500">
+        </div>
+        <button type="submit" class="w-full py-3 bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs uppercase rounded-xl shadow-lg transition">
+          Sign In to Operator Cockpit &rarr;
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. OPERATOR DASHBOARD (10 FEATURES) -->
+    <div id="dashboard-section" class="hidden space-y-8">
+      
+      <!-- Feature 9 & 10: Availability Toggle & Pilot Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Total Missions</span>
+          <div id="dash-jobs-cnt" class="text-3xl font-black text-white">126</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Acres Covered</span>
+          <div id="dash-acres-cnt" class="text-3xl font-black text-sky-400">820.0 Ac</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Pilot Rating</span>
+          <div id="dash-rating-cnt" class="text-3xl font-black text-amber-400">★ 4.95</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Duty Status</span>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-bold text-sm text-emerald-400">ON DUTY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 1 & 2: Assigned Missions Roster -->
+      <div class="bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="font-bold text-base">Assigned Spray Missions & Field Logs</h3>
+          <span class="text-xs text-sky-400 font-bold">Execute & Upload Proof</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-500">
+                <th class="p-3 font-bold uppercase">Booking ID</th>
+                <th class="p-3 font-bold uppercase">Farmer & Contact</th>
+                <th class="p-3 font-bold uppercase">Field Landmark</th>
+                <th class="p-3 font-bold uppercase">Acres & Crop</th>
+                <th class="p-3 font-bold uppercase">Chemical Formulation</th>
+                <th class="p-3 font-bold uppercase">Status</th>
+                <th class="p-3 font-bold uppercase text-right">Log Execution</th>
+              </tr>
+            </thead>
+            <tbody id="operator-jobs-tbody" class="divide-y divide-slate-850">
+              <tr><td colspan="7" class="p-4 text-center text-gray-500">Loading assigned jobs...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Feature 7 & 8: Pre-Flight Safety Checklist & Hazard Reporter -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-slate-950 p-6 rounded-3xl border border-slate-800 space-y-3">
+          <h4 class="font-bold text-sm">Pre-Flight RTK & Spray Nozzle Checklist</h4>
+          <div class="space-y-2 text-xs text-gray-300">
+            <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-sky-500"><span>Dual 16000mAh Smart LiPo voltage > 95%</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-sky-500"><span>RTK GPS satellite lock (> 18 satellites)</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-sky-500"><span>Nozzle flow rate calibrated: 1.2 L/min</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-sky-500"><span>Obstacle avoidance radar operational</span></label>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 p-6 rounded-3xl border border-slate-800 space-y-3">
+          <h4 class="font-bold text-sm">Report Field Hazard / Power Line Notice</h4>
+          <textarea id="hazard-notes" rows="2" placeholder="Note HT power cables, high trees, beehives..." class="w-full p-2.5 rounded-xl bg-slate-900 border text-xs outline-none"></textarea>
+          <button onclick="window.toast.success('Field hazard advisory logged in flight plan.')" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-slate-950 font-bold text-xs rounded-xl shadow">Log Hazard Advisory</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Complete Job Execution Modal (Feature 3 & 4) -->
+  <div id="complete-job-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-950 rounded-3xl max-w-lg w-full p-6 space-y-4 border border-slate-800">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="font-bold text-base text-white">Log Job Completion Proof</h3>
+          <span id="modal-booking-code-label" class="font-mono text-sky-400 text-xs"></span>
+        </div>
+        <button onclick="document.getElementById('complete-job-modal').classList.add('hidden')" class="text-gray-400 text-xl font-bold">&times;</button>
+      </div>
+      <form id="complete-job-form" class="space-y-3 text-xs">
+        <input type="hidden" id="modal-job-booking-id">
+        <div>
+          <label class="block font-bold text-gray-400 mb-1">Actual Spray Acres Completed</label>
+          <input type="number" id="modal-actual-acres" value="6.0" step="0.1" required class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-sky-500">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-gray-400 mb-1">Chemical Used (L)</label>
+            <input type="number" id="modal-chem-vol" value="1.5" step="0.1" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-sky-500">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-400 mb-1">Water Dilution (L)</label>
+            <input type="number" id="modal-water-vol" value="90" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-sky-500">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-gray-400 mb-1">Field Quality & Drift Notes</label>
+          <textarea id="modal-job-notes" rows="2" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-sky-500" placeholder="Uniform droplet spectrum verified. Zero drift."></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-gray-400 mb-1">Field Proof Photo (Upload / Camera)</label>
+          <input type="file" id="modal-proof-file" accept="image/*" class="w-full text-xs text-gray-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-sky-950 file:text-sky-300 file:font-bold hover:file:bg-sky-900 cursor-pointer">
+          <div id="proof-photo-preview" class="hidden mt-2 flex items-center gap-2 p-2 bg-slate-900 rounded-xl border border-slate-800">
+            <img id="preview-img" class="h-16 w-16 object-cover rounded-lg border border-sky-600">
+            <span class="text-[11px] text-emerald-400 font-semibold">✓ Photo attached & ready for upload</span>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs uppercase rounded-xl shadow transition">
+          Sign Off Spray Mission & Upload Proof
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-900 bg-black/60 px-6 py-4 text-center text-xs text-gray-500">
+    AgriConnect Operator Workspace &bull; Developed by: <strong class="text-gray-300">Varsha Patil</strong>
+  </footer>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/toast.js"></script>
+  <script>
+    function getAuthHeaders(extra = {}) {
+      const token = localStorage.getItem('agriconnect_token');
+      const headers = { ...extra };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      return headers;
+    }
+
+    let currentProofBase64 = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Demo autofill button
+      const demoBtn = document.getElementById('btn-fill-demo');
+      if (demoBtn) {
+        demoBtn.addEventListener('click', () => {
+          document.getElementById('login-username').value = 'operator1';
+          document.getElementById('login-password').value = 'Operator@123';
+          window.toast ? window.toast.info('Demo operator credentials filled') : null;
+        });
+      }
+
+      // Check URL query parameters for ?demo=1 or ?demo=true
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('demo') === '1' || params.get('demo') === 'true') {
+        document.getElementById('login-username').value = 'operator1';
+        document.getElementById('login-password').value = 'Operator@123';
+        setTimeout(() => {
+          const form = document.getElementById('operator-login-form');
+          if (form) form.requestSubmit();
+        }, 150);
+      } else {
+        checkLogin();
+      }
+
+      document.getElementById('operator-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value;
+        const password = document.getElementById('login-password').value;
+
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ username, password, expectedRole: 'operator', rememberMe: true })
+          });
+          const data = await res.json();
+          if (data.success) {
+            if (data.token) localStorage.setItem('agriconnect_token', data.token);
+            if (data.user) localStorage.setItem('agri_user', JSON.stringify(data.user));
+            window.toast ? window.toast.success('Signed in to Pilot Cockpit.') : null;
+            showDashboard(data.user?.fullName);
+          } else {
+            window.toast ? window.toast.error(data.error || 'Login failed.') : alert(data.error || 'Login failed.');
+          }
+        } catch (err) {
+          window.toast ? window.toast.error('Network error during login.') : alert('Network error during login.');
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        localStorage.removeItem('agriconnect_token');
+        localStorage.removeItem('agri_user');
+        try {
+          await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+        } catch (e) {}
+        window.location.reload();
+      });
+
+      // Photo preview handler
+      const proofFileInput = document.getElementById('modal-proof-file');
+      if (proofFileInput) {
+        proofFileInput.addEventListener('change', function(e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+              currentProofBase64 = evt.target.result;
+              const preview = document.getElementById('preview-img');
+              if (preview) preview.src = currentProofBase64;
+              const container = document.getElementById('proof-photo-preview');
+              if (container) container.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+
+      // Complete job form (Feature 3 & 4)
+      document.getElementById('complete-job-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const bId = document.getElementById('modal-job-booking-id').value;
+        const acres = document.getElementById('modal-actual-acres').value;
+        const chem = document.getElementById('modal-chem-vol').value;
+        const water = document.getElementById('modal-water-vol').value;
+        const notes = document.getElementById('modal-job-notes').value;
+
+        try {
+          const res = await fetch('/api/dashboard/operator/complete-job', {
+            method: 'POST',
+            headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+            credentials: 'include',
+            body: JSON.stringify({
+              bookingId: bId,
+              actualAcres: acres,
+              chemicalUsedLitres: chem,
+              waterVolumeLitres: water,
+              notes,
+              photoBase64: currentProofBase64
+            })
+          });
+          const data = await res.json();
+          if (data.success) {
+            window.toast ? window.toast.success(data.message || 'Mission sign-off completed! Field proof logged.') : alert('Mission sign-off completed!');
+            document.getElementById('complete-job-modal').classList.add('hidden');
+            showDashboard();
+          } else {
+            window.toast ? window.toast.error(data.error || 'Failed to complete job') : alert(data.error);
+          }
+        } catch (err) {
+          window.toast ? window.toast.error('Network error completing job') : null;
+        }
+      });
+    });
+
+    async function checkLogin() {
+      try {
+        const res = await fetch('/api/auth/me', { headers: getAuthHeaders(), credentials: 'include' });
+        const data = await res.json();
+        const role = data.user && (data.user.role || data.user.roleName);
+        if (data.user && (role === 'operator' || role === 'admin')) {
+          showDashboard(data.user.fullName);
+        }
+      } catch (e) {}
+    }
+
+    async function showDashboard(name = 'Praveen Nayak') {
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('user-pill').classList.remove('hidden');
+      document.getElementById('user-pill').classList.add('flex');
+      document.getElementById('user-display-name').textContent = name;
+
+      try {
+        const res = await fetch('/api/dashboard/operator', { headers: getAuthHeaders(), credentials: 'include' });
+        const data = await res.json();
+        if (data.success) {
+          const tbody = document.getElementById('operator-jobs-tbody');
+          if (!data.jobs || !data.jobs.length) {
+            tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-gray-500">No spray missions currently assigned.</td></tr>`;
+            return;
+          }
+
+          tbody.innerHTML = data.jobs.map(j => {
+            const isCompleted = j.status === 'completed';
+            const isSpraying = j.status === 'spraying';
+            const isOnTheWay = j.status === 'on_the_way';
+            const statusClass = isCompleted ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' :
+                                isSpraying ? 'bg-purple-950 text-purple-400 border border-purple-800 animate-pulse font-black' :
+                                isOnTheWay ? 'bg-amber-950 text-amber-300 border border-amber-800' :
+                                'bg-sky-950 text-sky-400 border border-sky-800';
+
+            return `
+            <tr class="hover:bg-slate-900 transition">
+              <td class="p-3 font-mono font-bold text-sky-400">${j.booking_code}</td>
+              <td class="p-3">
+                <div class="font-bold text-white">${j.farmer_name}</div>
+                <div class="text-[10px] text-gray-400">${j.farmer_phone}</div>
+              </td>
+              <td class="p-3 text-gray-300">${j.farmer_village || ''}, ${j.farmer_taluk || ''}</td>
+              <td class="p-3 font-bold">${j.acres} Ac &bull; <span class="text-gray-400 font-normal">${j.crop_type}</span></td>
+              <td class="p-3 text-gray-300">${j.chemical_type}</td>
+              <td class="p-3">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${statusClass}">
+                  ${j.status}
+                </span>
+              </td>
+              <td class="p-3 text-right">
+                <div class="flex items-center justify-end gap-1.5 flex-wrap">
+                  ${!isCompleted && !isSpraying ? `
+                    <button onclick="executeMission(${j.id})" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-[10px] shadow transition flex items-center gap-1">
+                      <span>🚀</span> Execute
+                    </button>
+                    <button onclick="openCompleteModal(${j.id}, ${j.acres}, '${j.booking_code}')" class="px-2.5 py-1 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-lg text-[10px] shadow transition flex items-center gap-1">
+                      <span>📸</span> Proof
+                    </button>
+                  ` : isSpraying ? `
+                    <button onclick="openCompleteModal(${j.id}, ${j.acres}, '${j.booking_code}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-lg text-[10px] shadow transition animate-pulse flex items-center gap-1">
+                      <span>📸</span> Upload Proof & Sign Off
+                    </button>
+                  ` : `
+                    <span class="text-emerald-400 font-bold text-[10px]">✓ Signed Off</span>
+                    ${j.finish_photo_url ? `<a href="${j.finish_photo_url}" target="_blank" class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 hover:text-white text-[10px] font-bold">Proof ↗</a>` : ''}
+                  `}
+                </div>
+              </td>
+            </tr>
+          `;
+          }).join('');
+        }
+      } catch (e) {
+        console.error('Operator dashboard error:', e);
+      }
+    }
+
+    window.executeMission = async function(id) {
+      try {
+        const res = await fetch(`/api/bookings/${id}/status`, {
+          method: 'POST',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+          credentials: 'include',
+          body: JSON.stringify({ status: 'spraying', notes: 'Operator started field spraying run.' })
+        });
+        const data = await res.json();
+        if (data.success) {
+          window.toast ? window.toast.success('Mission started! Status set to SPRAYING.') : alert('Mission started!');
+          showDashboard();
+        } else {
+          window.toast ? window.toast.error(data.error) : alert(data.error);
+        }
+      } catch (e) {
+        window.toast ? window.toast.error('Network error starting mission') : null;
+      }
+    };
+
+    function openCompleteModal(bookingId, acres, bookingCode) {
+      document.getElementById('modal-job-booking-id').value = bookingId;
+      document.getElementById('modal-actual-acres').value = acres;
+      document.getElementById('modal-booking-code-label').innerText = bookingCode || `Booking #${bookingId}`;
+      document.getElementById('modal-job-notes').value = 'Uniform spray coverage verified with zero drift. Weather optimal.';
+      currentProofBase64 = null;
+      document.getElementById('proof-photo-preview')?.classList.add('hidden');
+      document.getElementById('complete-job-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

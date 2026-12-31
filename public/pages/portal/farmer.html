@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Portal & Dashboard – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-slate-900 text-gray-100 min-h-screen flex flex-col justify-between selection:bg-emerald-600 selection:text-white">
+
+  <!-- Portal Header -->
+  <header class="border-b border-emerald-900/60 bg-black/50 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="/portal" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-lime-400 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg">🌾</a>
+      <div>
+        <span class="text-xl font-black text-white">AgriConnect <span class="text-emerald-400">Farmer Workspace</span></span>
+        <span class="block text-[9px] font-bold tracking-widest text-emerald-400/80 uppercase">Connect • Book • Grow</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-xs">
+      <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-lg border border-emerald-700 bg-emerald-950/60 text-emerald-300 font-bold">ಕನ್ನಡ</button>
+      <div id="user-pill" class="hidden items-center gap-2 bg-emerald-950 px-3 py-1.5 rounded-xl border border-emerald-800">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="user-display-name" class="font-bold text-white">Basavaraj Patil</span>
+        <button id="logout-btn" class="ml-2 text-red-400 hover:text-red-300 font-bold">Logout</button>
+      </div>
+      <a href="/" class="text-gray-400 hover:text-white">&larr; Public Site</a>
+    </div>
+  </header>
+
+  <!-- Credit Strip -->
+  <div class="bg-emerald-950 text-emerald-300 text-xs py-1.5 px-4 text-center font-medium border-b border-emerald-800/40">
+    Developed by: <strong>Varsha Patil</strong> &bull; Farmer Role Portal (Tenant ID: Role 1)
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+    
+    <!-- 1. LOGIN / REGISTER VIEW (Shown if not logged in) -->
+    <section id="auth-section" class="max-w-md mx-auto bg-slate-950 p-8 rounded-3xl border border-emerald-900/60 shadow-2xl space-y-6">
+      <div class="flex border-b border-slate-800 text-center font-bold text-sm">
+        <button id="tab-login-btn" class="flex-1 py-3 text-emerald-400 border-b-2 border-emerald-500">Sign In</button>
+        <button id="tab-register-btn" class="flex-1 py-3 text-gray-500 hover:text-gray-300">Register</button>
+      </div>
+
+      <!-- Quick Demo Credentials Banner -->
+      <div class="p-3 rounded-2xl bg-emerald-950/60 border border-emerald-800/80 text-xs flex items-center justify-between">
+        <div>
+          <span class="font-bold text-emerald-400 block">Demo Farmer Account:</span>
+          <span class="text-gray-300 font-mono">farmer1 / Farmer@123</span>
+        </div>
+        <button type="button" id="btn-fill-demo" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-[10px] transition">Auto Fill</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="farmer-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Username or Phone</label>
+          <input type="text" id="login-username" value="farmer1" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold outline-none focus:border-emerald-500">
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-1">
+            <label class="text-xs font-bold text-gray-400 uppercase">Password</label>
+            <button type="button" id="toggle-pw-btn" class="text-[11px] text-emerald-400 hover:underline">Show</button>
+          </div>
+          <input type="password" id="login-password" value="Farmer@123" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold outline-none focus:border-emerald-500">
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-gray-400">
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="login-remember" checked class="accent-emerald-500">
+            <span>Remember me</span>
+          </label>
+          <button type="button" id="forgot-pw-btn" class="text-emerald-400 hover:underline">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase rounded-xl shadow-lg shadow-emerald-700/30 transition">
+          Sign In to Farmer Workspace &rarr;
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="farmer-register-form" class="hidden space-y-3">
+        <input type="text" id="reg-fullname" placeholder="Full Name" required class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs outline-none">
+        <input type="tel" id="reg-phone" placeholder="Phone Number" required class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs outline-none">
+        <input type="text" id="reg-username" placeholder="Choose Username" required class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs outline-none">
+        <input type="password" id="reg-password" placeholder="Create Password" required class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs outline-none">
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="reg-village" placeholder="Village" required class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs outline-none">
+          <input type="text" id="reg-taluk" placeholder="Taluk" required class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs outline-none">
+        </div>
+        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase rounded-xl shadow">Complete Farmer Registration</button>
+      </form>
+    </section>
+
+    <!-- 2. FARMER DASHBOARD (10 FEATURES) -->
+    <div id="dashboard-section" class="hidden space-y-8">
+      
+      <!-- Top KPIs -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Total Bookings</span>
+          <div id="dash-bookings-cnt" class="text-3xl font-black text-white">0</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Acres Sprayed</span>
+          <div id="dash-acres-cnt" class="text-3xl font-black text-emerald-400">0.0 Ac</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Total Investment</span>
+          <div id="dash-spend-cnt" class="text-3xl font-black text-lime-400">₹0</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Money Saved (Discounts)</span>
+          <div id="dash-savings-cnt" class="text-3xl font-black text-amber-400">₹0</div>
+        </div>
+      </div>
+
+      <!-- Bookings Table & Quick Rebook -->
+      <div class="bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="font-bold text-base">My Service Bookings & Spray History</h3>
+          <a href="/book" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow">+ Book New Service</a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-500">
+                <th class="p-3 font-bold uppercase">Booking ID</th>
+                <th class="p-3 font-bold uppercase">Equipment</th>
+                <th class="p-3 font-bold uppercase">Date & Slot</th>
+                <th class="p-3 font-bold uppercase">Acres & Crop</th>
+                <th class="p-3 font-bold uppercase">Amount</th>
+                <th class="p-3 font-bold uppercase">Status</th>
+                <th class="p-3 font-bold uppercase text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="farmer-bookings-tbody" class="divide-y divide-slate-850">
+              <tr><td colspan="7" class="p-4 text-center text-gray-500">Loading your farmer booking history...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Group Bookings & Spend Analytics Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Active Group Bookings -->
+        <div class="bg-slate-950 p-6 rounded-3xl border border-slate-800 space-y-3">
+          <h4 class="font-bold text-sm">Active Community Group Bookings</h4>
+          <div id="farmer-groups-container" class="space-y-2 text-xs">
+            <span class="text-gray-500">Loading group memberships...</span>
+          </div>
+        </div>
+
+        <!-- Spend Analytics Chart -->
+        <div class="bg-slate-950 p-6 rounded-3xl border border-slate-800 space-y-3">
+          <h4 class="font-bold text-sm">Spray Expenditure by Equipment Type</h4>
+          <div class="h-48 relative">
+            <canvas id="farmerSpendChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-900 bg-black/60 px-6 py-4 text-center text-xs text-gray-500">
+    AgriConnect Farmer Workspace &bull; Developed by: <strong class="text-gray-300">Varsha Patil</strong>
+  </footer>
+
+  <script src="/vendor/chart.min.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/toast.js"></script>
+  <script>
+    function getAuthHeaders(extra = {}) {
+      const token = localStorage.getItem('agriconnect_token');
+      const headers = { ...extra };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      return headers;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Demo autofill button
+      const demoBtn = document.getElementById('btn-fill-demo');
+      if (demoBtn) {
+        demoBtn.addEventListener('click', () => {
+          document.getElementById('login-username').value = 'farmer1';
+          document.getElementById('login-password').value = 'Farmer@123';
+          window.toast ? window.toast.info('Demo farmer credentials filled') : null;
+        });
+      }
+
+      // Check URL query parameters for ?demo=1 or ?demo=true
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('demo') === '1' || params.get('demo') === 'true') {
+        document.getElementById('login-username').value = 'farmer1';
+        document.getElementById('login-password').value = 'Farmer@123';
+        setTimeout(() => {
+          const form = document.getElementById('farmer-login-form');
+          if (form) form.requestSubmit();
+        }, 150);
+      } else {
+        checkLogin();
+      }
+
+      // Tab toggles
+      document.getElementById('tab-login-btn').addEventListener('click', () => {
+        document.getElementById('farmer-login-form').classList.remove('hidden');
+        document.getElementById('farmer-register-form').classList.add('hidden');
+        document.getElementById('tab-login-btn').className = 'flex-1 py-3 text-emerald-400 border-b-2 border-emerald-500';
+        document.getElementById('tab-register-btn').className = 'flex-1 py-3 text-gray-500 hover:text-gray-300';
+      });
+      document.getElementById('tab-register-btn').addEventListener('click', () => {
+        document.getElementById('farmer-login-form').classList.add('hidden');
+        document.getElementById('farmer-register-form').classList.remove('hidden');
+        document.getElementById('tab-register-btn').className = 'flex-1 py-3 text-emerald-400 border-b-2 border-emerald-500';
+        document.getElementById('tab-login-btn').className = 'flex-1 py-3 text-gray-500 hover:text-gray-300';
+      });
+
+      // Show/hide password
+      const pwToggle = document.getElementById('toggle-pw-btn');
+      const pwInput = document.getElementById('login-password');
+      pwToggle.addEventListener('click', () => {
+        const isPw = pwInput.type === 'password';
+        pwInput.type = isPw ? 'text' : 'password';
+        pwToggle.textContent = isPw ? 'Hide' : 'Show';
+      });
+
+      // Login form
+      document.getElementById('farmer-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value;
+        const password = document.getElementById('login-password').value;
+        const rememberMe = document.getElementById('login-remember').checked;
+
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ username, password, expectedRole: 'farmer', rememberMe })
+          });
+          const data = await res.json();
+          if (data.success) {
+            if (data.token) localStorage.setItem('agriconnect_token', data.token);
+            if (data.user) localStorage.setItem('agri_user', JSON.stringify(data.user));
+            window.toast ? window.toast.success('Welcome back, ' + (data.user?.fullName || 'Farmer')) : null;
+            showDashboard(data.user?.fullName);
+          } else {
+            window.toast ? window.toast.error(data.error || 'Login failed.') : alert(data.error || 'Login failed.');
+          }
+        } catch (err) {
+          window.toast ? window.toast.error('Network error during login.') : alert('Network error during login.');
+        }
+      });
+
+      // Logout
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        localStorage.removeItem('agriconnect_token');
+        localStorage.removeItem('agri_user');
+        try {
+          await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+        } catch (e) {}
+        window.location.reload();
+      });
+
+      // Forgot Password simulation
+      document.getElementById('forgot-pw-btn').addEventListener('click', async () => {
+        const phone = prompt('Enter registered farmer phone number (e.g. 9800000002):', '9800000002');
+        if (phone) {
+          const res = await fetch('/api/auth/forgot-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone })
+          });
+          const data = await res.json();
+          if (data.success) {
+            alert(`[SIMULATED SMS OTP]: Your OTP is ${data.simulatedOtp}. Use this to reset password.`);
+            const newPw = prompt('Enter new password:');
+            if (newPw) {
+              await fetch('/api/auth/reset-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone, newPassword: newPw })
+              });
+              window.toast.success('Password updated successfully! You can now log in.');
+            }
+          } else {
+            window.toast.error(data.error);
+          }
+        }
+      });
+    });
+
+    async function checkLogin() {
+      try {
+        const res = await fetch('/api/auth/me', { headers: getAuthHeaders(), credentials: 'include' });
+        const data = await res.json();
+        const role = data.user && (data.user.role || data.user.roleName);
+        if (data.user && (role === 'farmer' || role === 'admin')) {
+          showDashboard(data.user.fullName);
+        }
+      } catch (e) {}
+    }
+
+    async function showDashboard(name = 'Basavaraj Patil') {
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('user-pill').classList.remove('hidden');
+      document.getElementById('user-pill').classList.add('flex');
+      document.getElementById('user-display-name').textContent = name;
+
+      try {
+        const res = await fetch('/api/dashboard/farmer', { headers: getAuthHeaders(), credentials: 'include' });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('dash-bookings-cnt').textContent = data.stats.totalBookings;
+          document.getElementById('dash-acres-cnt').textContent = data.stats.totalAcresSprayed + ' Ac';
+          document.getElementById('dash-spend-cnt').textContent = '₹' + data.stats.totalSpend.toLocaleString('en-IN');
+          document.getElementById('dash-savings-cnt').textContent = '₹' + data.stats.totalSavings.toLocaleString('en-IN');
+
+          // Render bookings
+          const tbody = document.getElementById('farmer-bookings-tbody');
+          tbody.innerHTML = data.bookings.map(b => `
+            <tr class="hover:bg-slate-900">
+              <td class="p-3 font-mono font-bold text-emerald-400">${b.booking_code}</td>
+              <td class="p-3">${b.equipment_name}</td>
+              <td class="p-3">${b.service_date} (${b.time_slot})</td>
+              <td class="p-3">${b.acres} Ac &bull; ${b.crop_type}</td>
+              <td class="p-3 font-bold text-white">₹${b.total_amount}</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${b.status === 'completed' ? 'bg-emerald-950 text-emerald-400' : 'bg-amber-950 text-amber-400'}">${b.status.toUpperCase()}</span></td>
+              <td class="p-3 text-right">
+                <a href="/track?code=${b.booking_code}" class="text-emerald-400 hover:underline font-bold">Track &rarr;</a>
+              </td>
+            </tr>
+          `).join('');
+
+          // Render groups
+          const gContainer = document.getElementById('farmer-groups-container');
+          gContainer.innerHTML = (data.groupBookings || []).map(g => `
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex justify-between items-center">
+              <div>
+                <strong>${g.group_code}</strong> &bull; ${g.village}
+                <div class="text-[10px] text-gray-500">${g.target_acres} Acres Pooled &bull; ${g.discount_percentage}% Discount</div>
+              </div>
+              <span class="text-emerald-400 font-bold">Active</span>
+            </div>
+          `).join('');
+
+          // Render Chart
+          const ctx = document.getElementById('farmerSpendChart');
+          if (ctx && data.spendChart) {
+            new Chart(ctx, {
+              type: 'doughnut',
+              data: {
+                labels: data.spendChart.map(s => s.name_en),
+                datasets: [{
+                  data: data.spendChart.map(s => s.amount),
+                  backgroundColor: ['#10b981', '#f59e0b', '#0284c7']
+                }]
+              },
+              options: { maintainAspectRatio: false }
+            });
+          }
+        }
+      } catch (err) {}
+    }
+  </script>
+</body>
+</html>

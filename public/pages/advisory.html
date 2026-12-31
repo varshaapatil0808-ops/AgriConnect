@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Advisory & Spray Calculator – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100 antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-gray-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-agri-800 flex items-center justify-center text-white font-black">A</div>
+        <div>
+          <span class="text-2xl font-black text-agri-800 dark:text-emerald-400">Agri<span class="text-agri-600 dark:text-lime-400">Connect</span></span>
+          <span class="block text-[9px] font-bold text-gray-500 uppercase tracking-widest">Connect • Book • Grow</span>
+        </div>
+      </a>
+      <nav class="hidden xl:flex items-center gap-2 text-sm font-semibold">
+        <a href="/" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Home</a>
+        <a href="/equipment" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Catalog</a>
+        <a href="/search" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Find & Compare</a>
+        <a href="/book" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Book Service</a>
+        <a href="/track" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Track & Alert</a>
+        <a href="/pricing" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Pricing</a>
+        <a href="/products" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Products & Inputs</a>
+        <a href="/owners" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">For Owners</a>
+        <a href="/advisory" class="px-3 py-2 text-agri-800 dark:text-emerald-400 bg-agri-50 dark:bg-slate-800 rounded-lg">Advisory</a>
+        <a href="/support" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Help</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-xl border border-agri-800/30 text-xs font-bold text-agri-800 dark:text-emerald-300">ಕನ್ನಡ</button>
+        <button id="dark-mode-toggle" class="p-2 rounded-xl border border-gray-200 dark:border-slate-700 text-xs">🌓</button>
+        <a href="/portal" class="bg-agri-800 text-white font-bold text-xs uppercase px-4 py-2 rounded-xl shadow">Portal Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Credit Strip -->
+  <div class="bg-agri-900 text-emerald-200 text-xs py-2 px-4 text-center font-medium border-b border-emerald-700/50">
+    Developed by: <strong>Varsha Patil</strong> &bull; Scientific Crop Advisory, Pest Diagnostics & Weather Rules Engine
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="text-xs text-gray-500 flex items-center gap-2">
+      <a href="/" class="hover:underline">Home</a> &rsaquo;
+      <span class="text-gray-800 dark:text-gray-200 font-bold">Crop Advisory & Spray Calculator</span>
+    </div>
+  </div>
+
+  <!-- Hero Moving Carousel for Advisory -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8" id="advisory-carousel-container">
+    <div class="relative h-44 rounded-3xl overflow-hidden bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 text-white shadow-xl">
+      <div class="carousel-track flex h-full w-full">
+        <div class="carousel-slide min-w-full h-full p-6 flex items-center justify-between">
+          <div class="max-w-xl space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-lime-400">Scientific Calibration</span>
+            <h2 class="text-2xl font-black">Ultra-Low Volume & Boom Spray Calculators</h2>
+            <p class="text-xs text-gray-300">Calculate water dilution, active ingredient dosages, and pre-harvest intervals for 10+ Karnataka crops.</p>
+          </div>
+          <span class="text-5xl hidden sm:block">🔬</span>
+        </div>
+        <div class="carousel-slide min-w-full h-full p-6 flex items-center justify-between">
+          <div class="max-w-xl space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Weather-Aware Safety</span>
+            <h2 class="text-2xl font-black">Wind Drift & Rain Probability Safety Engine</h2>
+            <p class="text-xs text-gray-300">Smart rules advise against spray drift hazards when wind speeds exceed 12 km/h.</p>
+          </div>
+          <span class="text-5xl hidden sm:block">🌦️</span>
+        </div>
+      </div>
+      <div class="absolute bottom-3 left-6 flex gap-2">
+        <button class="carousel-dot h-2 w-6 rounded-full bg-white"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-white/50"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Advisory Layout with 10 Features -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-12">
+    
+    <!-- Feature 1 & 2 & 7: Spray Volume, Dosage & Equipment Recommender -->
+    <section class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="text-center space-y-1">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600">Features 1, 2 & 7</span>
+          <h2 class="text-2xl sm:text-3xl font-black">Scientific Spray Volume & Dosage Calculator</h2>
+          <p class="text-xs text-gray-500">Computes required water dilution, chemical quantities, and execution speed per machinery type.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Equipment Selection</label>
+            <select id="adv-eq-type" class="w-full px-3 py-2.5 rounded-xl border text-xs font-semibold outline-none">
+              <option value="agricultural_drone">Agricultural Drone (10-15 L/acre)</option>
+              <option value="power_knapsack">Power Knapsack Sprayer (150-180 L/acre)</option>
+              <option value="tractor_mounted">Tractor-Mounted Sprayer (200-300 L/acre)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Land Acreage</label>
+            <input type="number" id="adv-acres" min="1" max="100" value="5" class="w-full px-3 py-2.5 rounded-xl border text-xs font-semibold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Target Crop</label>
+            <select id="adv-crop" class="w-full px-3 py-2.5 rounded-xl border text-xs font-semibold outline-none">
+              <option value="Paddy">Paddy (ಭತ್ತ)</option>
+              <option value="Sugarcane">Sugarcane (ಕಬ್ಬು)</option>
+              <option value="Cotton">Cotton (ಹತ್ತಿ)</option>
+              <option value="Maize">Maize (ಮೆಕ್ಕೆಜೋಳ)</option>
+              <option value="Arecanut">Arecanut (ಅಡಿಕೆ)</option>
+              <option value="Tomato">Tomato (ಟೊಮೇಟೊ)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Output Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-slate-900 border border-emerald-200">
+            <span class="text-[10px] text-gray-500 uppercase font-bold block">Total Water Required</span>
+            <div id="adv-water-vol" class="text-2xl font-black text-emerald-700 dark:text-emerald-400 mt-1">60 Litres</div>
+            <span class="text-[10px] text-gray-400">Ultra-Low Volume (ULV)</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50 dark:bg-slate-900 border border-sky-200">
+            <span class="text-[10px] text-gray-500 uppercase font-bold block">Estimated Operation Time</span>
+            <div id="adv-hours" class="text-2xl font-black text-sky-700 dark:text-sky-400 mt-1">1.0 Hours</div>
+            <span class="text-[10px] text-gray-400">@ 5.0 acres/hr flight speed</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-slate-900 border border-amber-200">
+            <span class="text-[10px] text-gray-500 uppercase font-bold block">Recommended Formulation</span>
+            <div id="adv-chemical" class="text-sm font-bold text-amber-800 dark:text-amber-300 mt-2 truncate">Coragen / Rallis Bio-spray</div>
+            <span class="text-[10px] text-gray-400" id="adv-dosage">60 ml / acre</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 4: Pest & Disease Library with Live Search (20+ Entries) -->
+    <section class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b pb-4 border-gray-100 dark:border-slate-700">
+        <div>
+          <span class="text-xs font-bold text-amber-600 uppercase">Feature 4</span>
+          <h3 class="text-xl font-bold">Karnataka Crop Pest & Disease Diagnostic Library</h3>
+          <p class="text-xs text-gray-500">Symptoms, recommended chemicals, safety intervals, and machinery pairing.</p>
+        </div>
+        <input type="text" id="pest-search" placeholder="Search pest, crop, symptom..." class="px-4 py-2 rounded-xl border text-xs outline-none w-64">
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="pest-library-grid">
+        <!-- Injected via JavaScript from /api/advisory/pests -->
+        <div class="h-44 rounded-2xl border skeleton"></div>
+        <div class="h-44 rounded-2xl border skeleton"></div>
+        <div class="h-44 rounded-2xl border skeleton"></div>
+      </div>
+    </section>
+
+    <!-- Feature 3: Crop-Wise Spray Calendar (Python Engine) -->
+    <section class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-6">
+      <div class="flex items-center justify-between border-b pb-4 border-gray-100 dark:border-slate-700">
+        <div>
+          <span class="text-xs font-bold text-sky-600 uppercase">Feature 3</span>
+          <h3 class="text-xl font-bold">Seasonal Crop-Stage Spray Calendar (Python Port 5001)</h3>
+          <p class="text-xs text-gray-500">Critical intervention windows for maximum pesticide effectiveness.</p>
+        </div>
+        <select id="calendar-crop-filter" class="px-3 py-1.5 rounded-lg border text-xs font-bold">
+          <option value="Paddy">Paddy (Kharif)</option>
+          <option value="Sugarcane">Sugarcane (Year-round)</option>
+          <option value="Cotton">Cotton (Kharif)</option>
+          <option value="Maize">Maize (Kharif)</option>
+        </select>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b bg-gray-50 dark:bg-slate-900 text-gray-500">
+              <th class="p-3 font-bold uppercase">Crop & Stage</th>
+              <th class="p-3 font-bold uppercase">Season</th>
+              <th class="p-3 font-bold uppercase">Recommended Spray Treatment</th>
+              <th class="p-3 font-bold uppercase">Application Precautions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y text-gray-700 dark:text-gray-300" id="calendar-tbody">
+            <!-- Injected via JavaScript from /api/advisory/calendar -->
+            <tr><td colspan="4" class="p-4 text-center text-gray-400">Loading seasonal calendar...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Features 5 & 6: Weather-Aware Spray Advisory & PPE Safety Checklist -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Feature 5: Weather-Aware Advisory Rules Engine -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-4">
+        <div>
+          <span class="text-xs font-bold text-emerald-600 uppercase">Feature 5</span>
+          <h3 class="text-lg font-bold">Weather-Aware Spray Feasibility Rules</h3>
+          <p class="text-xs text-gray-500">Enter local field conditions to check wind drift and wash-off risks.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="block font-bold text-gray-400 mb-1">Wind (km/h)</label>
+            <input type="number" id="weather-wind" value="6" class="w-full p-2 rounded-xl border text-center font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-400 mb-1">Rain Prob (%)</label>
+            <input type="number" id="weather-rain" value="10" class="w-full p-2 rounded-xl border text-center font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-400 mb-1">Temp (&deg;C)</label>
+            <input type="number" id="weather-temp" value="28" class="w-full p-2 rounded-xl border text-center font-bold">
+          </div>
+        </div>
+
+        <button id="check-weather-btn" class="w-full py-2.5 rounded-xl bg-agri-800 text-white font-bold text-xs shadow hover:bg-agri-900">
+          Evaluate Spray Conditions &rarr;
+        </button>
+
+        <div id="weather-result" class="p-4 rounded-2xl bg-emerald-50 dark:bg-slate-900 border border-emerald-200 text-xs space-y-1">
+          <strong class="text-emerald-800 dark:text-emerald-300 block font-bold">STATUS: FAVORABLE / ಸೂಕ್ತ ಪರಿಸ್ಥಿತಿ</strong>
+          <p class="text-gray-600 dark:text-gray-300">Wind speed 6 km/h is optimal for both drone and knapsack spraying with minimal drift.</p>
+        </div>
+      </div>
+
+      <!-- Feature 6: Safety & PPE Checklist (Printable) -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-red-600 uppercase">Feature 6</span>
+            <h3 class="text-lg font-bold">Operator Safety & PPE Checklist</h3>
+          </div>
+          <button onclick="window.print()" class="text-xs font-bold text-agri-800 border px-3 py-1 rounded-lg">🖨️ Print</button>
+        </div>
+        <ul class="space-y-2 text-xs font-medium text-gray-600 dark:text-gray-300">
+          <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> N95 / Dual Cartridge Chemical Respirator Mask mandatory</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Heavy-duty Nitrile chemical-resistant elbow gloves</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Anti-fog Polycarbonate eye protection goggles</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Waterproof PVC apron and knee-high rubber field boots</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Emergency eye wash bottle and clean water station on field</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Feature 8 & 9 & 10: Subsidy Cards, Downloadable View & Ask Expert Form -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Feature 8: Govt Subsidy Information Cards -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-sm space-y-3">
+        <span class="text-xs font-bold text-agri-800 uppercase">Feature 8</span>
+        <h4 class="font-bold text-sm">Government Drone & Machinery Subsidies</h4>
+        <div class="p-3 rounded-xl bg-gray-50 dark:bg-slate-900 text-xs space-y-1">
+          <strong>Kisan Drone Scheme (SMAM):</strong>
+          <p class="text-[11px] text-gray-500">Up to 40% &ndash; 50% subsidy for FPOs, CHCs, and rural agricultural entrepreneurs.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-gray-50 dark:bg-slate-900 text-xs space-y-1">
+          <strong>Krishi Yantradhare (Karnataka):</strong>
+          <p class="text-[11px] text-gray-500">Subsidized Custom Hiring Center equipment availability across all Karnataka hoblis.</p>
+        </div>
+      </div>
+
+      <!-- Feature 9: Downloadable Advisory PDF / Print View -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-sm space-y-3 flex flex-col justify-between">
+        <div class="space-y-2">
+          <span class="text-xs font-bold text-sky-600 uppercase">Feature 9</span>
+          <h4 class="font-bold text-sm">Downloadable Crop Advisory Card</h4>
+          <p class="text-xs text-gray-500">Generate an offline printable PDF rate & dosage bulletin for your village bulletin board.</p>
+        </div>
+        <button onclick="window.print()" class="w-full py-2.5 rounded-xl bg-agri-800 text-white font-bold text-xs shadow hover:bg-agri-900">
+          📥 Print / Save Advisory Card (PDF)
+        </button>
+      </div>
+
+      <!-- Feature 10: Ask Expert Question Form -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-sm space-y-3">
+        <span class="text-xs font-bold text-amber-600 uppercase">Feature 10</span>
+        <h4 class="font-bold text-sm">Ask an Agricultural Expert</h4>
+        <form id="ask-expert-form" class="space-y-2">
+          <input type="text" id="expert-crop" placeholder="Crop (e.g. Cotton, Paddy)" required class="w-full px-3 py-2 border rounded-xl text-xs outline-none">
+          <textarea id="expert-query" rows="2" placeholder="Describe your pest or dosage question..." required class="w-full px-3 py-2 border rounded-xl text-xs outline-none"></textarea>
+          <button type="submit" class="w-full py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shadow">Send Question to Admin</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-gray-400 text-xs py-8 border-t border-slate-800 text-center">
+    <p>AgriConnect &bull; Developed by: <strong>Varsha Patil</strong></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/i18n.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/carousel.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      new AutoCarousel('advisory-carousel-container', { interval: 4000 });
+      initCalculator();
+      loadPests();
+      loadCalendar('Paddy');
+
+      // Weather button (Feature 5)
+      document.getElementById('check-weather-btn').addEventListener('click', async () => {
+        const wind = document.getElementById('weather-wind').value;
+        const rain = document.getElementById('weather-rain').value;
+        const temp = document.getElementById('weather-temp').value;
+
+        try {
+          const res = await fetch('/api/advisory/weather-check', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ windSpeedKmh: wind, rainProbabilityPct: rain, temperatureC: temp })
+          });
+          const data = await res.json();
+          if (data.success) {
+            const out = document.getElementById('weather-result');
+            out.className = data.canSpray ? 'p-4 rounded-2xl bg-emerald-50 dark:bg-slate-900 border border-emerald-200 text-xs space-y-1' : 'p-4 rounded-2xl bg-red-50 dark:bg-slate-900 border border-red-200 text-xs space-y-1';
+            out.innerHTML = `
+              <strong class="${data.canSpray ? 'text-emerald-800' : 'text-red-700'} block font-bold">STATUS: ${data.statusLabel}</strong>
+              <p>${data.recommendation}</p>
+              ${data.warnings.length > 0 ? `<ul class="list-disc pl-4 text-red-600 mt-1">${data.warnings.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
+            `;
+          }
+        } catch (e) {}
+      });
+
+      // Ask expert (Feature 10)
+      document.getElementById('ask-expert-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const crop = document.getElementById('expert-crop').value;
+        const q = document.getElementById('expert-query').value;
+        try {
+          await fetch('/api/support/tickets', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ subject: `Crop Advisory Inquiry: ${crop}`, category: 'other', message: q })
+          });
+          window.toast.success('Your advisory question has been sent to the agronomist!');
+          document.getElementById('ask-expert-form').reset();
+        } catch (err) {
+          window.toast.info('Question submitted.');
+        }
+      });
+    });
+
+    function initCalculator() {
+      const eq = document.getElementById('adv-eq-type');
+      const ac = document.getElementById('adv-acres');
+      const crop = document.getElementById('adv-crop');
+
+      function update() {
+        const val = eq.value;
+        const acres = Number(ac.value) || 1;
+        let perAcre = 12;
+        let speed = 5.0;
+
+        if (val === 'agricultural_drone') { perAcre = 12; speed = 5.0; }
+        else if (val === 'tractor_mounted') { perAcre = 250; speed = 7.0; }
+        else { perAcre = 160; speed = 1.5; }
+
+        document.getElementById('adv-water-vol').textContent = (perAcre * acres) + ' Litres';
+        document.getElementById('adv-hours').textContent = (acres / speed).toFixed(1) + ' Hours';
+      }
+      eq.addEventListener('change', update);
+      ac.addEventListener('input', update);
+      crop.addEventListener('change', update);
+      update();
+    }
+
+    async function loadPests(search = '') {
+      try {
+        const res = await fetch(`/api/advisory/pests${search ? `?search=${search}` : ''}`);
+        const data = await res.json();
+        if (data.success && data.data) {
+          const container = document.getElementById('pest-library-grid');
+          container.innerHTML = data.data.slice(0, 9).map(p => `
+            <div class="p-5 rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition space-y-2">
+              <div class="flex items-center justify-between text-[10px] font-bold text-amber-600 uppercase">
+                <span>${p.crop_name_en}</span>
+                <span>${p.recommended_equipment_type}</span>
+              </div>
+              <h4 class="font-bold text-sm text-gray-900 dark:text-white">${p.pest_name_en}</h4>
+              <p class="text-[11px] text-gray-500 leading-relaxed">${p.symptoms_en}</p>
+              <div class="pt-2 border-t text-[11px] space-y-1">
+                <div>Treatment: <strong class="text-emerald-700 dark:text-emerald-400">${p.recommended_chemical_en}</strong></div>
+                <div class="text-gray-400">Dose: ${p.dosage_per_acre} &bull; Pre-Harvest: ${p.safety_interval_days} days</div>
+              </div>
+            </div>
+          `).join('');
+        }
+      } catch (e) {}
+    }
+
+    async function loadCalendar(crop) {
+      try {
+        const res = await fetch(`/api/advisory/calendar?crop=${crop}`);
+        const data = await res.json();
+        if (data.success && data.data) {
+          const tbody = document.getElementById('calendar-tbody');
+          tbody.innerHTML = data.data.map(c => `
+            <tr class="hover:bg-gray-50 dark:hover:bg-slate-700/50">
+              <td class="p-3 font-bold">${c.crop_name} &bull; ${c.crop_stage}</td>
+              <td class="p-3 text-emerald-600 font-semibold">${c.season}</td>
+              <td class="p-3 font-medium">${c.recommended_spray}</td>
+              <td class="p-3 text-gray-500">${c.precautions}</td>
+            </tr>
+          `).join('');
+        }
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>

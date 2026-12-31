@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="100%" height="100%" fill="none">
+  <rect width="400" height="260" rx="16" fill="#f0fdf4"/>
+  <circle cx="200" cy="130" r="90" fill="#dcfce7" opacity="0.6"/>
+  <!-- Drone Frame & Rotors -->
+  <line x1="120" y1="80" x2="280" y2="180" stroke="#1f2937" stroke-width="8" stroke-linecap="round"/>
+  <line x1="280" y1="80" x2="120" y2="180" stroke="#1f2937" stroke-width="8" stroke-linecap="round"/>
+  <!-- Motors & Propellers -->
+  <ellipse cx="120" cy="80" rx="36" ry="8" fill="#166534" opacity="0.8"/>
+  <circle cx="120" cy="80" r="7" fill="#111827"/>
+  <ellipse cx="280" cy="80" rx="36" ry="8" fill="#166534" opacity="0.8"/>
+  <circle cx="280" cy="80" r="7" fill="#111827"/>
+  <ellipse cx="120" cy="180" rx="36" ry="8" fill="#166534" opacity="0.8"/>
+  <circle cx="120" cy="180" r="7" fill="#111827"/>
+  <ellipse cx="280" cy="180" rx="36" ry="8" fill="#166534" opacity="0.8"/>
+  <circle cx="280" cy="180" r="7" fill="#111827"/>
+  <!-- Center Fuselage & Spray Tank -->
+  <rect x="160" y="100" width="80" height="60" rx="12" fill="#166534"/>
+  <rect x="175" y="112" width="50" height="36" rx="6" fill="#ffffff" opacity="0.9"/>
+  <!-- RTK Dome -->
+  <circle cx="200" cy="98" r="8" fill="#22c55e"/>
+  <!-- Spray Mist Drops -->
+  <path d="M170 180 L150 220" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 4"/>
+  <path d="M190 180 L185 230" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 4"/>
+  <path d="M210 180 L215 230" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 4"/>
+  <path d="M230 180 L250 220" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 4"/>
+  <text x="200" y="245" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#15803d">AGRICULTURAL DRONE (RTK GPS)</text>
+</svg>

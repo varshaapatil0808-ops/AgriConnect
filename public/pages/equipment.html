@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment Catalog – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100 antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-gray-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-agri-800 flex items-center justify-center text-white font-black shadow">A</div>
+        <div>
+          <span class="text-2xl font-black text-agri-800 dark:text-emerald-400">Agri<span class="text-agri-600 dark:text-lime-400">Connect</span></span>
+          <span class="block text-[9px] font-bold text-gray-500 uppercase tracking-widest">Connect • Book • Grow</span>
+        </div>
+      </a>
+      <nav class="hidden xl:flex items-center gap-2 text-sm font-semibold">
+        <a href="/" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Home</a>
+        <a href="/equipment" class="px-3 py-2 text-agri-800 dark:text-emerald-400 bg-agri-50 dark:bg-slate-800 rounded-lg">Catalog</a>
+        <a href="/search" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Find & Compare</a>
+        <a href="/book" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Book Service</a>
+        <a href="/track" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Track & Alert</a>
+        <a href="/pricing" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Pricing</a>
+        <a href="/products" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Products & Inputs</a>
+        <a href="/owners" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">For Owners</a>
+        <a href="/advisory" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Advisory</a>
+        <a href="/support" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Help</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-xl border border-agri-800/30 text-xs font-bold text-agri-800 dark:text-emerald-300">ಕನ್ನಡ</button>
+        <button id="dark-mode-toggle" class="p-2 rounded-xl border border-gray-200 dark:border-slate-700 text-xs">🌓</button>
+        <a href="/portal" class="bg-agri-800 text-white font-bold text-xs uppercase px-4 py-2 rounded-xl shadow">Portal Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb & Student Credit Strip -->
+  <div class="bg-agri-900 text-emerald-200 text-xs py-2 px-4 text-center font-medium border-b border-emerald-700/50">
+    Developed by: <strong>Varsha Patil</strong> &bull; Catalog of Verified Karnataka Spraying Machinery
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="text-xs text-gray-500 flex items-center gap-2">
+      <a href="/" class="hover:underline">Home</a> &rsaquo;
+      <span class="text-gray-800 dark:text-gray-200 font-bold">Equipment Catalog</span>
+    </div>
+  </div>
+
+  <!-- Hero Moving Carousel for Catalog -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8" id="catalog-carousel-container">
+    <div class="relative h-48 sm:h-56 rounded-3xl overflow-hidden bg-gradient-to-r from-agri-950 via-slate-900 to-agri-900 text-white shadow-xl">
+      <div class="carousel-track flex h-full w-full">
+        <div class="carousel-slide min-w-full h-full p-8 flex items-center justify-between">
+          <div class="max-w-xl space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-lime-400">Agricultural Drone Hub</span>
+            <h2 class="text-2xl sm:text-3xl font-black">Book Aerial RTK Precision Drones</h2>
+            <p class="text-xs text-gray-300">DJI Agras T40, Garuda, and IoTech bots. 4-6 acres/hr coverage with zero soil compaction.</p>
+          </div>
+          <img src="/images/equipment/agricultural_drone.jpg" alt="Agricultural Drone" class="h-36 w-52 object-cover rounded-2xl hidden sm:block shadow-lg">
+        </div>
+        <div class="carousel-slide min-w-full h-full p-8 flex items-center justify-between">
+          <div class="max-w-xl space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Power Knapsack Sprayers</span>
+            <h2 class="text-2xl sm:text-3xl font-black">Targeted Spot Defense for Orchards & Vegetables</h2>
+            <p class="text-xs text-gray-300">Motorized 2-stroke and battery backpack units starting at just ₹180/acre.</p>
+          </div>
+          <img src="/images/equipment/power_knapsack_sprayer.jpg" alt="Power Knapsack Sprayer" class="h-36 w-52 object-cover rounded-2xl hidden sm:block shadow-lg">
+        </div>
+        <div class="carousel-slide min-w-full h-full p-8 flex items-center justify-between">
+          <div class="max-w-xl space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Tractor-Mounted Boom Sprayers</span>
+            <h2 class="text-2xl sm:text-3xl font-black">High-Speed Mechanized Broad-Acre Coverage</h2>
+            <p class="text-xs text-gray-300">12-meter wide boom with hydraulic lift. 40+ acres daily coverage for maize, cotton, and pulses.</p>
+          </div>
+          <img src="/images/equipment/tractor_mounted_sprayer.jpg" alt="Tractor-Mounted Sprayer" class="h-36 w-52 object-cover rounded-2xl hidden sm:block shadow-lg">
+        </div>
+      </div>
+      <div class="absolute bottom-4 left-8 flex gap-2">
+        <button class="carousel-dot h-2 w-6 rounded-full bg-white"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-white/50"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-white/50"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Layout with 10 Features -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      
+      <!-- Filters Sidebar (Features 2, 3, 4, 5) -->
+      <aside class="space-y-6 bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-sm h-fit">
+        <div class="flex items-center justify-between border-b border-gray-100 dark:border-slate-700 pb-3">
+          <span class="font-extrabold text-sm uppercase tracking-wide">Filters</span>
+          <button id="reset-filters-btn" class="text-xs text-agri-600 dark:text-emerald-400 font-bold hover:underline">Reset All</button>
+        </div>
+
+        <!-- Feature 2: Filter by Equipment Type -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Equipment Type (Strictly 3)</label>
+          <div class="space-y-2 text-xs font-semibold">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="filter-type" value="" checked class="accent-agri-800">
+              <span>All 3 Supported Types</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="filter-type" value="1" class="accent-agri-800">
+              <span>Agricultural Drone (ಕೃಷಿ ಡ್ರೋನ್)</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="filter-type" value="2" class="accent-agri-800">
+              <span>Power Knapsack (ಪವರ್ ನ್ಯಾಪ್‌ಸ್ಯಾಕ್)</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="filter-type" value="3" class="accent-agri-800">
+              <span>Tractor-Mounted (ಟ್ರ್ಯಾಕ್ಟರ್ ಸ್ಪ್ರೇಯರ್)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Feature 3: Price Range Slider -->
+        <div>
+          <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
+            <span class="uppercase">Max Price / Acre:</span>
+            <span id="price-slider-label" class="text-agri-800 dark:text-emerald-400 font-extrabold">₹700</span>
+          </div>
+          <input type="range" id="price-slider" min="150" max="800" step="25" value="700" class="w-full accent-agri-800 cursor-pointer">
+          <div class="flex justify-between text-[10px] text-gray-400 mt-1">
+            <span>₹150</span>
+            <span>₹800</span>
+          </div>
+        </div>
+
+        <!-- Feature 4: Rating Filter -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Minimum Farmer Rating</label>
+          <select id="filter-rating" class="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-700 text-xs font-semibold outline-none">
+            <option value="">Any Rating</option>
+            <option value="4.8">★ 4.8 & Above</option>
+            <option value="4.5">★ 4.5 & Above</option>
+            <option value="4.0">★ 4.0 & Above</option>
+          </select>
+        </div>
+
+        <!-- Feature 5: Location / District -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">District in Karnataka</label>
+          <select id="filter-district" class="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-700 text-xs font-semibold outline-none">
+            <option value="">All 12 Districts</option>
+            <option value="Kalaburagi">Kalaburagi (ಕಲಬುರಗಿ)</option>
+            <option value="Raichur">Raichur (ರಾಯಚೂರು)</option>
+            <option value="Belagavi">Belagavi (ಬೆಳಗಾವಿ)</option>
+            <option value="Mandya">Mandya (ಮಂಡ್ಯ)</option>
+            <option value="Mysuru">Mysuru (ಮೈಸೂರು)</option>
+            <option value="Shivamogga">Shivamogga (ಶಿವಮೊಗ್ಗ)</option>
+            <option value="Hassan">Hassan (ಹಾಸನ)</option>
+            <option value="Dharwad">Dharwad (ಧಾರವಾಡ)</option>
+            <option value="Vijayapura">Vijayapura (ವಿಜಯಪುರ)</option>
+            <option value="Tumakuru">Tumakuru (ತುಮಕೂರು)</option>
+          </select>
+        </div>
+
+        <!-- Search Bar -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Keyword Search</label>
+          <input type="text" id="filter-search" placeholder="Model, village, owner..." class="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-700 text-xs outline-none">
+        </div>
+      </aside>
+
+      <!-- Equipment Results Section -->
+      <section class="lg:col-span-3 space-y-6">
+        <!-- Top Toolbar: Grid/List Toggle (Feature 1), Sort (Feature 6), Results Count -->
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-gray-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-4">
+          <div class="text-xs font-bold text-gray-600 dark:text-gray-300">
+            Showing <span id="results-count" class="text-agri-800 dark:text-emerald-400 font-extrabold text-sm">260</span> equipment units
+          </div>
+
+          <div class="flex items-center gap-4">
+            <!-- Sort dropdown -->
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-gray-400 font-bold uppercase">Sort:</span>
+              <select id="sort-select" class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-700 text-xs font-semibold outline-none">
+                <option value="rating_desc">Highest Rated</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="popularity_desc">Most Popular</option>
+              </select>
+            </div>
+
+            <!-- Feature 1: Grid / List Toggle -->
+            <div class="flex items-center border border-gray-200 dark:border-slate-700 rounded-lg overflow-hidden">
+              <button id="view-grid-btn" class="p-2 bg-agri-100 dark:bg-slate-700 text-agri-800 dark:text-emerald-300" title="Grid View">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              </button>
+              <button id="view-list-btn" class="p-2 text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700" title="List View">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Bar (Feature 10: Side-by-side Add to compare up to 3) -->
+        <div id="compare-bar" class="hidden bg-agri-800 text-white p-4 rounded-2xl shadow-xl flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-lime-400">Comparing (<span id="compare-count">0</span>/3):</span>
+            <div id="compare-chips" class="flex gap-2"></div>
+          </div>
+          <div class="flex gap-2">
+            <button id="launch-compare-btn" class="bg-lime-400 text-slate-950 px-4 py-1.5 rounded-lg text-xs font-bold shadow hover:bg-lime-500">Compare Now</button>
+            <button id="clear-compare-btn" class="text-xs text-white/80 hover:text-white underline">Clear</button>
+          </div>
+        </div>
+
+        <!-- Equipment Results Grid -->
+        <div id="equipment-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Loading skeleton -->
+          <div class="h-80 rounded-2xl skeleton"></div>
+          <div class="h-80 rounded-2xl skeleton"></div>
+          <div class="h-80 rounded-2xl skeleton"></div>
+        </div>
+
+        <!-- Empty State Container -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-slate-800 rounded-3xl border border-gray-200 dark:border-slate-700 space-y-3">
+          <div class="text-4xl">🚜</div>
+          <h3 class="text-lg font-bold">No Equipment Found Matching Your Criteria</h3>
+          <p class="text-xs text-gray-500 max-w-sm mx-auto">Try resetting your price slider or broadening your location selection.</p>
+          <button onclick="document.getElementById('reset-filters-btn').click()" class="mt-2 text-xs font-bold text-agri-800 dark:text-emerald-400 underline">Reset All Filters</button>
+        </div>
+
+        <!-- Feature 7: Pagination Controls -->
+        <div class="flex items-center justify-between pt-6 border-t border-gray-200 dark:border-slate-700">
+          <button id="prev-page-btn" class="px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40">Previous</button>
+          <span id="page-indicator" class="text-xs font-bold text-gray-500">Page 1 of 22</span>
+          <button id="next-page-btn" class="px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40">Next</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Feature 8: Equipment Detail Modal -->
+  <div id="equipment-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-6 relative border border-gray-200 dark:border-slate-700 shadow-2xl">
+      <button id="close-modal-btn" class="absolute top-5 right-5 text-gray-400 hover:text-gray-700 text-2xl font-bold">&times;</button>
+      <div id="modal-content" class="space-y-4">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature 10: Comparison Modal -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-4xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-6 relative border border-gray-200 dark:border-slate-700 shadow-2xl">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="font-bold text-lg">Side-by-Side Equipment Comparison</h3>
+        <button id="close-compare-modal-btn" class="text-2xl font-bold">&times;</button>
+      </div>
+      <div id="compare-modal-body" class="overflow-x-auto">
+        <!-- Injected comparison table -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-gray-400 text-xs py-8 border-t border-slate-800 text-center">
+    <p>AgriConnect &bull; Developed by: <strong>Varsha Patil</strong></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/i18n.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/carousel.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    let currentPage = 1;
+    let currentLimit = 9;
+    let isListView = false;
+    let compareList = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      new AutoCarousel('catalog-carousel-container', { interval: 4000 });
+      loadEquipment();
+
+      // Filter events
+      document.querySelectorAll('input[name="filter-type"]').forEach(r => r.addEventListener('change', () => { currentPage = 1; loadEquipment(); }));
+      document.getElementById('price-slider').addEventListener('input', (e) => {
+        document.getElementById('price-slider-label').textContent = '₹' + e.target.value;
+        currentPage = 1;
+        loadEquipment();
+      });
+      document.getElementById('filter-rating').addEventListener('change', () => { currentPage = 1; loadEquipment(); });
+      document.getElementById('filter-district').addEventListener('change', () => { currentPage = 1; loadEquipment(); });
+      document.getElementById('filter-search').addEventListener('input', debounce(() => { currentPage = 1; loadEquipment(); }, 300));
+      document.getElementById('sort-select').addEventListener('change', () => { currentPage = 1; loadEquipment(); });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        document.querySelector('input[name="filter-type"][value=""]').checked = true;
+        document.getElementById('price-slider').value = 700;
+        document.getElementById('price-slider-label').textContent = '₹700';
+        document.getElementById('filter-rating').value = '';
+        document.getElementById('filter-district').value = '';
+        document.getElementById('filter-search').value = '';
+        currentPage = 1;
+        loadEquipment();
+      });
+
+      // View toggle
+      document.getElementById('view-grid-btn').addEventListener('click', () => {
+        isListView = false;
+        document.getElementById('view-grid-btn').classList.add('bg-agri-100', 'text-agri-800');
+        document.getElementById('view-list-btn').classList.remove('bg-agri-100', 'text-agri-800');
+        renderEquipment();
+      });
+      document.getElementById('view-list-btn').addEventListener('click', () => {
+        isListView = true;
+        document.getElementById('view-list-btn').classList.add('bg-agri-100', 'text-agri-800');
+        document.getElementById('view-grid-btn').classList.remove('bg-agri-100', 'text-agri-800');
+        renderEquipment();
+      });
+
+      // Pagination
+      document.getElementById('prev-page-btn').addEventListener('click', () => {
+        if (currentPage > 1) { currentPage--; loadEquipment(); }
+      });
+      document.getElementById('next-page-btn').addEventListener('click', () => {
+        currentPage++; loadEquipment();
+      });
+
+      // Modal Close
+      document.getElementById('close-modal-btn').addEventListener('click', () => {
+        document.getElementById('equipment-modal').classList.add('hidden');
+      });
+      document.getElementById('close-compare-modal-btn').addEventListener('click', () => {
+        document.getElementById('compare-modal').classList.add('hidden');
+      });
+
+      document.getElementById('clear-compare-btn').addEventListener('click', () => {
+        compareList = [];
+        updateCompareUI();
+      });
+      document.getElementById('launch-compare-btn').addEventListener('click', launchComparison);
+    });
+
+    let equipmentData = [];
+
+    async function loadEquipment() {
+      const type = document.querySelector('input[name="filter-type"]:checked').value;
+      const maxPrice = document.getElementById('price-slider').value;
+      const rating = document.getElementById('filter-rating').value;
+      const district = document.getElementById('filter-district').value;
+      const search = document.getElementById('filter-search').value;
+      const sort = document.getElementById('sort-select').value;
+
+      const params = new URLSearchParams({
+        page: currentPage,
+        limit: currentLimit,
+        maxPrice,
+        sortBy: sort
+      });
+      if (type) params.append('typeId', type);
+      if (rating) params.append('minRating', rating);
+      if (district) params.append('district', district);
+      if (search) params.append('search', search);
+
+      try {
+        const res = await fetch(`/api/equipment?${params.toString()}`);
+        const data = await res.json();
+        if (data.success) {
+          equipmentData = data.data;
+          document.getElementById('results-count').textContent = data.pagination.total;
+          document.getElementById('page-indicator').textContent = `Page ${data.pagination.page} of ${data.pagination.totalPages || 1}`;
+          document.getElementById('prev-page-btn').disabled = data.pagination.page <= 1;
+          document.getElementById('next-page-btn').disabled = data.pagination.page >= data.pagination.totalPages;
+
+          renderEquipment();
+        }
+      } catch (err) {
+        window.toast.error('Failed to load equipment catalog.');
+      }
+    }
+
+    function renderEquipment() {
+      const container = document.getElementById('equipment-results');
+      const empty = document.getElementById('empty-state');
+
+      if (equipmentData.length === 0) {
+        container.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      if (isListView) {
+        container.className = 'space-y-4';
+        container.innerHTML = equipmentData.map(eq => `
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-gray-200 dark:border-slate-700 p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center gap-4">
+              <div class="w-20 h-20 bg-gray-50 dark:bg-slate-900 rounded-xl p-1 shrink-0 flex items-center justify-center overflow-hidden">
+                <img src="${eq.primary_image || '/images/equipment/agricultural_drone.jpg'}" class="h-full w-full object-cover rounded-lg">
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">${eq.type_name_en}</span>
+                <h4 class="font-bold text-base text-gray-900 dark:text-white">${eq.model_name}</h4>
+                <div class="text-xs text-gray-500 mt-0.5">📍 ${eq.village}, ${eq.taluk}, ${eq.district} &bull; ★ ${eq.rating} (${eq.total_reviews} reviews)</div>
+                <div class="text-[11px] text-gray-400 mt-1">Owner: <strong>${eq.owner_name}</strong></div>
+              </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-3 border-t sm:border-t-0 pt-3 sm:pt-0">
+              <div class="text-right">
+                <span class="text-xl font-black text-agri-800 dark:text-emerald-400">₹${eq.base_rate_per_acre}</span>
+                <span class="text-[10px] text-gray-400">/ acre</span>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="toggleCompare(${eq.id}, '${eq.model_name}')" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold hover:bg-gray-100 dark:hover:bg-slate-700">+ Compare</button>
+                <button onclick="openDetailModal(${eq.id})" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-slate-700 text-xs font-bold">Details</button>
+                <a href="/book?eqId=${eq.id}" class="px-4 py-1.5 rounded-lg bg-agri-800 text-white text-xs font-bold hover:bg-agri-900 shadow">Book</a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+        container.innerHTML = equipmentData.map(eq => `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl border border-gray-200 dark:border-slate-700 p-5 shadow-sm hover:shadow-xl transition flex flex-col justify-between group">
+            <div>
+              <div class="h-44 bg-gray-50 dark:bg-slate-900/60 rounded-2xl p-2 flex items-center justify-center relative mb-4 overflow-hidden">
+                <img src="${eq.primary_image || '/images/equipment/agricultural_drone.jpg'}" class="h-full w-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-300">
+                <button onclick="toggleWishlist(${eq.id})" class="absolute top-3 right-3 p-2 rounded-full bg-white/80 dark:bg-slate-800 text-rose-500 shadow hover:scale-110 transition" title="Save to Wishlist">♥</button>
+              </div>
+              <div class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">${eq.type_name_en}</div>
+              <h4 class="font-bold text-base text-gray-900 dark:text-white mt-1 leading-tight">${eq.model_name}</h4>
+              <div class="text-xs text-gray-500 mt-1">📍 ${eq.taluk}, ${eq.district}</div>
+              <div class="flex items-center gap-1.5 text-xs text-amber-500 font-bold mt-2">
+                <span>★ ${eq.rating}</span>
+                <span class="text-gray-400 font-normal">(${eq.total_reviews} verified farmer reviews)</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-gray-100 dark:border-slate-700 mt-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xl font-black text-agri-800 dark:text-emerald-400">₹${eq.base_rate_per_acre}</span>
+                  <span class="text-[10px] text-gray-400">/ acre</span>
+                </div>
+                <button onclick="toggleCompare(${eq.id}, '${eq.model_name}')" class="text-[11px] font-bold text-gray-500 hover:text-agri-800">+ Compare</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="openDetailModal(${eq.id})" class="w-full py-2 rounded-xl bg-gray-100 dark:bg-slate-700 text-xs font-bold hover:bg-gray-200 transition">View Specs</button>
+                <a href="/book?eqId=${eq.id}" class="w-full text-center py-2 rounded-xl bg-agri-800 hover:bg-agri-900 text-white text-xs font-bold shadow transition">Book Slot</a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Feature 8: Equipment Detail Modal
+    async function openDetailModal(eqId) {
+      try {
+        const res = await fetch(`/api/equipment/${eqId}`);
+        const data = await res.json();
+        if (data.success && data.data) {
+          const eq = data.data;
+          const container = document.getElementById('modal-content');
+          container.innerHTML = `
+            <div class="flex flex-col sm:flex-row gap-6">
+              <div class="w-full sm:w-1/2 h-52 bg-gray-50 dark:bg-slate-900 rounded-2xl p-2 flex items-center justify-center overflow-hidden">
+                <img src="${eq.images[0] || '/images/equipment/agricultural_drone.jpg'}" class="h-full w-full object-cover rounded-xl">
+              </div>
+              <div class="w-full sm:w-1/2 space-y-2">
+                <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest">${eq.type_name_en}</span>
+                <h3 class="text-2xl font-bold">${eq.model_name}</h3>
+                <div class="text-xs text-gray-500">📍 ${eq.village}, ${eq.taluk}, ${eq.district}</div>
+                <div class="text-xl font-black text-agri-800 dark:text-emerald-400">₹${eq.base_rate_per_acre} <span class="text-xs text-gray-400 font-normal">/ acre</span></div>
+                <p class="text-xs text-gray-600 dark:text-gray-300">${eq.type_desc_en}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-gray-50 dark:bg-slate-900 p-4 rounded-2xl text-center text-xs">
+              <div><span class="text-gray-400 block text-[10px]">Tank Capacity</span><strong class="text-sm font-bold">${eq.tank_capacity_litres} Litres</strong></div>
+              <div><span class="text-gray-400 block text-[10px]">Coverage Speed</span><strong class="text-sm font-bold">${eq.coverage_rate_acres_hr} Acres/hr</strong></div>
+              <div><span class="text-gray-400 block text-[10px]">Power / Battery</span><strong class="text-sm font-bold truncate block">${eq.battery_or_fuel_type}</strong></div>
+              <div><span class="text-gray-400 block text-[10px]">Hourly Rate</span><strong class="text-sm font-bold">₹${eq.rate_per_hour}/hr</strong></div>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-gray-200 dark:border-slate-700 space-y-1 text-xs">
+              <span class="font-bold block text-gray-900 dark:text-white">Owner Information</span>
+              <div>Business: <strong>${eq.business_name}</strong></div>
+              <div>Contact: <strong>${eq.owner_name}</strong> (${eq.owner_phone}) &bull; KYC: <span class="text-emerald-600 font-bold">Verified</span></div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-2">
+              <button onclick="document.getElementById('equipment-modal').classList.add('hidden')" class="px-5 py-2.5 rounded-xl border text-xs font-bold">Close</button>
+              <a href="/book?eqId=${eq.id}" class="px-6 py-2.5 rounded-xl bg-agri-800 text-white text-xs font-bold hover:bg-agri-900 shadow">Proceed to Book</a>
+            </div>
+          `;
+          document.getElementById('equipment-modal').classList.remove('hidden');
+        }
+      } catch (err) {
+        window.toast.error('Failed to load equipment specs.');
+      }
+    }
+
+    // Feature 9: Wishlist save
+    async function toggleWishlist(eqId) {
+      try {
+        const res = await fetch('/api/equipment/wishlist/toggle', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ equipmentId: eqId })
+        });
+        const data = await res.json();
+        if (data.success) {
+          window.toast.success(data.message);
+        } else {
+          window.toast.info('Please log in as Farmer to save equipment to wishlist.');
+        }
+      } catch (e) {
+        window.toast.info('Saved to session wishlist.');
+      }
+    }
+
+    // Feature 10: Comparison Bar
+    function toggleCompare(id, name) {
+      const idx = compareList.findIndex(c => c.id === id);
+      if (idx > -1) {
+        compareList.splice(idx, 1);
+      } else {
+        if (compareList.length >= 3) {
+          window.toast.warning('You can compare a maximum of 3 equipment at once.');
+          return;
+        }
+        compareList.push({ id, name });
+      }
+      updateCompareUI();
+    }
+
+    function updateCompareUI() {
+      const bar = document.getElementById('compare-bar');
+      const count = document.getElementById('compare-count');
+      const chips = document.getElementById('compare-chips');
+
+      if (compareList.length > 0) {
+        bar.classList.remove('hidden');
+        count.textContent = compareList.length;
+        chips.innerHTML = compareList.map(c => `
+          <span class="inline-flex items-center gap-1 bg-agri-950 px-2.5 py-1 rounded-lg text-[11px] font-semibold">
+            ${c.name}
+            <button onclick="toggleCompare(${c.id}, '')" class="hover:text-red-400 font-bold">&times;</button>
+          </span>
+        `).join('');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    async function launchComparison() {
+      if (compareList.length < 2) {
+        window.toast.info('Please select at least 2 equipment to compare side by side.');
+        return;
+      }
+      const ids = compareList.map(c => c.id).join(',');
+      try {
+        const res = await fetch(`/api/equipment/compare?ids=${ids}`);
+        const data = await res.json();
+        if (data.success && data.data) {
+          const items = data.data;
+          const body = document.getElementById('compare-modal-body');
+          body.innerHTML = `
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b">
+                  <th class="p-3 bg-gray-50 dark:bg-slate-900 font-bold">Feature</th>
+                  ${items.map(i => `<th class="p-3 font-bold text-center">${i.model_name}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y text-gray-700 dark:text-gray-300">
+                <tr><td class="p-3 font-semibold bg-gray-50 dark:bg-slate-900">Type</td>${items.map(i => `<td class="p-3 text-center">${i.type_name_en}</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold bg-gray-50 dark:bg-slate-900">Base Rate / Acre</td>${items.map(i => `<td class="p-3 text-center font-bold text-emerald-600">₹${i.base_rate_per_acre}</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold bg-gray-50 dark:bg-slate-900">Tank Capacity</td>${items.map(i => `<td class="p-3 text-center">${i.tank_capacity_litres} Litres</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold bg-gray-50 dark:bg-slate-900">Coverage Speed</td>${items.map(i => `<td class="p-3 text-center">${i.coverage_rate_acres_hr} Acres/hr</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold bg-gray-50 dark:bg-slate-900">Rating</td>${items.map(i => `<td class="p-3 text-center font-bold text-amber-500">★ ${i.rating}</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold bg-gray-50 dark:bg-slate-900">Owner Hub</td>${items.map(i => `<td class="p-3 text-center">${i.taluk}, ${i.district}</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold bg-gray-50 dark:bg-slate-900">Action</td>${items.map(i => `<td class="p-3 text-center"><a href="/book?eqId=${i.id}" class="bg-agri-800 text-white px-3 py-1.5 rounded-lg font-bold">Book</a></td>`).join('')}</tr>
+              </tbody>
+            </table>
+          `;
+          document.getElementById('compare-modal').classList.remove('hidden');
+        }
+      } catch (err) {
+        window.toast.error('Failed to load comparison.');
+      }
+    }
+
+    function debounce(func, wait) {
+      let timeout;
+      return function(...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(this, args), wait);
+      };
+    }
+  </script>
+</body>
+</html>

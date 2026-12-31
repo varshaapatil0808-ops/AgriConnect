@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Portable Windows runtimes (excluded from Git & Vercel)
+runtime/
+
+# Logs & temporary files
+logs/
+*.log
+
+# SQLite runtime sidecars & backups (keep seeded agriconnect.db)
+database/*.db-wal
+database/*.db-shm
+database/backups/
+
+# Build artifacts & caches
+services/kotlin/PricingEngine.jar
+services/python/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Environment & Vercel local metadata
+.env
+.env.local
+.env.*.local
+.vercel
+
+# OS files
+.DS_Store
+Thumbs.db

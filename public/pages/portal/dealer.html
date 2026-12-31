@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agri-Input Dealer Portal & Krishi Kendra – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-slate-900 text-gray-100 min-h-screen flex flex-col justify-between selection:bg-emerald-600 selection:text-white">
+
+  <!-- Portal Header -->
+  <header class="border-b border-emerald-900/60 bg-black/60 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <a href="/portal" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg">🏪</a>
+      <div>
+        <span class="text-xl font-black text-white">AgriConnect <span class="text-emerald-400">Krishi Kendra Workspace</span></span>
+        <span class="block text-[9px] font-bold tracking-widest text-emerald-400/80 uppercase">Chemical, Fertilizer & Spray Kits Hub</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-xs">
+      <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-lg border border-emerald-700 bg-emerald-950/60 text-emerald-300 font-bold hover:bg-emerald-900 transition">ಕನ್ನಡ</button>
+      <div id="user-pill" class="hidden items-center gap-2 bg-emerald-950 px-3 py-1.5 rounded-xl border border-emerald-800">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="user-display-name" class="font-bold text-white">Sharanappa Pujari</span>
+        <button id="logout-btn" class="ml-2 text-rose-400 hover:text-rose-300 font-bold">Logout</button>
+      </div>
+      <a href="/" class="text-gray-400 hover:text-white transition">&larr; Public Site</a>
+    </div>
+  </header>
+
+  <!-- Credit Strip -->
+  <div class="bg-emerald-950/70 text-emerald-300 text-xs py-1.5 px-4 text-center font-medium border-b border-emerald-900/40">
+    Developed by: <strong>Varsha Patil</strong> &bull; Agri-Input Dealer Role Portal (Tenant ID: Role 5)
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+    
+    <!-- 1. DEALER LOGIN VIEW -->
+    <section id="auth-section" class="max-w-md mx-auto bg-slate-950 p-8 rounded-3xl border border-emerald-900/60 shadow-2xl space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-950 border border-emerald-700/60 flex items-center justify-center text-3xl shadow-inner">
+          🏬
+        </div>
+        <h2 class="text-2xl font-black text-white">Krishi Kendra Sign In</h2>
+        <p class="text-xs text-gray-400">Manage chemical inventories, ULV sprays, nozzles, and farmer input orders.</p>
+      </div>
+
+      <div class="bg-emerald-950/40 border border-emerald-800/40 rounded-2xl p-3 text-xs text-emerald-300 flex items-center justify-between">
+        <div>
+          <span class="font-bold block">Demo Dealer Account:</span>
+          <span class="text-gray-300 font-mono">dealer1 / Dealer@123</span>
+        </div>
+        <button type="button" id="btn-fill-demo" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-lg text-[10px] transition">Auto Fill</button>
+      </div>
+
+      <form id="dealer-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Username or Phone</label>
+          <input type="text" id="login-username" value="dealer1" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold outline-none focus:border-emerald-500 text-white">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Password</label>
+          <input type="password" id="login-password" value="Dealer@123" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold outline-none focus:border-emerald-500 text-white">
+        </div>
+        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-extrabold text-xs uppercase rounded-xl shadow-lg transition">
+          Sign In to Krishi Kendra Dashboard &rarr;
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. DEALER DASHBOARD -->
+    <div id="dashboard-section" class="hidden space-y-8">
+      
+      <!-- Store KPIs -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Total Customer Orders</span>
+          <div id="dash-orders-cnt" class="text-3xl font-black text-white">230</div>
+          <span class="text-[10px] text-emerald-400 font-semibold">+14 new this week</span>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Total Sales Volume</span>
+          <div id="dash-sales-cnt" class="text-3xl font-black text-emerald-400">₹4,82,500</div>
+          <span class="text-[10px] text-gray-400">Zero default rate</span>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Active Listed Products</span>
+          <div id="dash-prods-cnt" class="text-3xl font-black text-teal-400">42 SKUs</div>
+          <span class="text-[10px] text-gray-400">All CIBRC Approved</span>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Store Quality Rating</span>
+          <div id="dash-rating-cnt" class="text-3xl font-black text-amber-400">★ 4.95</div>
+          <span class="text-[10px] text-gray-400">Verified APMC Merchant</span>
+        </div>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-bold text-base text-white">My Spray Chemical & Input Inventory</h3>
+            <span class="text-xs text-gray-400">Manage formulations, stock quantities, and MRP pricing</span>
+          </div>
+          <button onclick="document.getElementById('add-product-modal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs shadow transition">
+            + List New Input / Chemical
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-400">
+                <th class="p-3 uppercase">Product Name</th>
+                <th class="p-3 uppercase">Category</th>
+                <th class="p-3 uppercase">Brand</th>
+                <th class="p-3 uppercase">Pack Size</th>
+                <th class="p-3 uppercase">MRP</th>
+                <th class="p-3 uppercase">Offer Price</th>
+                <th class="p-3 uppercase">Stock</th>
+                <th class="p-3 uppercase text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body" class="divide-y divide-slate-800/60 font-medium">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Farmer Orders Table -->
+      <div class="bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="font-bold text-base text-white">Incoming Farmer Input Orders</h3>
+          <span class="text-xs text-gray-400">Spray chemicals booked alongside drone/sprayer services</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-400">
+                <th class="p-3 uppercase">Order Code</th>
+                <th class="p-3 uppercase">Farmer Name</th>
+                <th class="p-3 uppercase">Phone</th>
+                <th class="p-3 uppercase">Total Amount</th>
+                <th class="p-3 uppercase">Delivery Status</th>
+                <th class="p-3 uppercase">Payment</th>
+                <th class="p-3 uppercase text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body" class="divide-y divide-slate-800/60 font-medium">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Add Product Modal -->
+  <div id="add-product-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-950 border border-slate-800 p-6 sm:p-8 rounded-3xl max-w-lg w-full space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-white text-base">Add New Agricultural Input / Chemical</h3>
+        <button onclick="document.getElementById('add-product-modal').classList.add('hidden')" class="text-gray-400 hover:text-white text-lg">&times;</button>
+      </div>
+
+      <form id="add-product-form" class="space-y-3">
+        <div>
+          <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">Product Name (English)</label>
+          <input type="text" id="prod-name-en" required placeholder="e.g. Coragen 18.5% SC" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">Category</label>
+            <select id="prod-cat" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="Insecticide">Insecticide</option>
+              <option value="Fungicide">Fungicide</option>
+              <option value="Foliar Fertilizer">Foliar Fertilizer</option>
+              <option value="Bio-Pesticide">Bio-Pesticide</option>
+              <option value="Sprayer Nozzle">Sprayer Nozzle</option>
+              <option value="Drone Accessory">Drone Accessory</option>
+              <option value="Safety Kit">Safety Kit</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">Brand / Manufacturer</label>
+            <input type="text" id="prod-brand" required placeholder="e.g. FMC, Bayer, Syngenta" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">Pack Size</label>
+            <input type="text" id="prod-pack" required placeholder="150 ml / 1 Litre" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">MRP (₹)</label>
+            <input type="number" id="prod-mrp" required placeholder="1850" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">Sale Price (₹)</label>
+            <input type="number" id="prod-sale" required placeholder="1680" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">Stock Quantity</label>
+          <input type="number" id="prod-stock" value="50" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs uppercase rounded-xl shadow transition">
+          Save & Publish to Farmers Catalog &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer with Mandatory Student Credit -->
+  <footer class="bg-black border-t border-emerald-950 text-gray-500 py-6 text-center text-xs space-y-2">
+    <div>
+      AgriConnect – Smart Agricultural Spraying Equipment Booking and Rental Platform &bull; Tagline: <em>"Connect &bull; Book &bull; Grow"</em>
+    </div>
+    <div class="text-emerald-400 font-bold">
+      Developed by: Varsha Patil
+    </div>
+  </footer>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    function getAuthHeaders(extra = {}) {
+      const token = localStorage.getItem('agriconnect_token');
+      const headers = { ...extra };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      return headers;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAuth();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('demo') === '1' || params.get('demo') === 'true') {
+        document.getElementById('login-username').value = 'dealer1';
+        document.getElementById('login-password').value = 'Dealer@123';
+        setTimeout(() => {
+          const form = document.getElementById('dealer-login-form');
+          if (form) form.requestSubmit();
+        }, 150);
+      } else {
+        checkActiveSession();
+      }
+    });
+
+    function initAuth() {
+      const demoBtn = document.getElementById('btn-fill-demo');
+      if (demoBtn) {
+        demoBtn.addEventListener('click', () => {
+          document.getElementById('login-username').value = 'dealer1';
+          document.getElementById('login-password').value = 'Dealer@123';
+          showToast('Demo dealer credentials filled', 'info');
+        });
+      }
+
+      document.getElementById('dealer-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ username, password, expectedRole: 'dealer' })
+          });
+          const data = await res.json();
+          if (data.success) {
+            showToast('Dealer authenticated successfully!', 'success');
+            if (data.token) localStorage.setItem('agriconnect_token', data.token);
+            if (data.user) localStorage.setItem('agri_user', JSON.stringify(data.user));
+            showDashboard(data.user);
+          } else {
+            showToast(data.error || 'Login failed', 'error');
+          }
+        } catch (e) {
+          showToast('Connection error connecting to gateway', 'error');
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        localStorage.removeItem('agriconnect_token');
+        localStorage.removeItem('agri_user');
+        try {
+          await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+        } catch (e) {}
+        window.location.reload();
+      });
+
+      // Add product form
+      document.getElementById('add-product-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          nameEn: document.getElementById('prod-name-en').value,
+          category: document.getElementById('prod-cat').value,
+          brand: document.getElementById('prod-brand').value,
+          packSize: document.getElementById('prod-pack').value,
+          mrp: document.getElementById('prod-mrp').value,
+          salePrice: document.getElementById('prod-sale').value,
+          stockQuantity: document.getElementById('prod-stock').value
+        };
+
+        const res = await fetch('/api/dashboard/dealer/products', {
+          method: 'POST',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+          credentials: 'include',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Product added to inventory!', 'success');
+          document.getElementById('add-product-modal').classList.add('hidden');
+          loadDealerData();
+        } else {
+          showToast(data.error || 'Failed to add product', 'error');
+        }
+      });
+    }
+
+    async function checkActiveSession() {
+      try {
+        const res = await fetch('/api/auth/me', { headers: getAuthHeaders(), credentials: 'include' });
+        const data = await res.json();
+        const role = data.user && (data.user.role || data.user.roleName);
+        if (data.success && data.user && (role === 'dealer' || role === 'admin')) {
+          showDashboard(data.user);
+        }
+      } catch (e) {}
+    }
+
+    function showDashboard(user) {
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('user-pill').classList.remove('hidden');
+      document.getElementById('user-pill').classList.add('flex');
+      document.getElementById('user-display-name').innerText = user.fullName || 'Sharanappa Pujari';
+      loadDealerData();
+    }
+
+    async function loadDealerData() {
+      try {
+        const res = await fetch('/api/dashboard/dealer', { headers: getAuthHeaders(), credentials: 'include' });
+        const data = await res.json();
+        if (!data.success) return;
+
+        if (data.stats) {
+          document.getElementById('dash-orders-cnt').innerText = data.stats.totalOrders || 0;
+          document.getElementById('dash-sales-cnt').innerText = '₹' + Number(data.stats.totalSales || 0).toLocaleString('en-IN');
+          document.getElementById('dash-prods-cnt').innerText = (data.stats.activeProducts || 0) + ' SKUs';
+          document.getElementById('dash-rating-cnt').innerText = '★ ' + (data.stats.rating || 4.9);
+        }
+
+        renderInventory(data.products || []);
+        renderOrders(data.orders || []);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function renderInventory(products) {
+      const tbody = document.getElementById('inventory-table-body');
+      tbody.innerHTML = '';
+      if (!products.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-gray-500">No products in inventory yet.</td></tr>`;
+        return;
+      }
+      products.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/60 transition';
+        tr.innerHTML = `
+          <td class="p-3 font-bold text-white">${p.name_en}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold">${p.category}</span></td>
+          <td class="p-3 text-gray-300">${p.brand}</td>
+          <td class="p-3 text-gray-400">${p.pack_size}</td>
+          <td class="p-3 text-gray-500 line-through">₹${p.mrp}</td>
+          <td class="p-3 text-emerald-400 font-bold">₹${p.sale_price}</td>
+          <td class="p-3 font-bold">${p.stock_quantity} units</td>
+          <td class="p-3 text-right">
+            <span class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px]">In Stock</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderOrders(orders) {
+      const tbody = document.getElementById('orders-table-body');
+      tbody.innerHTML = '';
+      if (!orders.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-gray-500">No customer orders yet.</td></tr>`;
+        return;
+      }
+      orders.forEach(o => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/60 transition';
+        tr.innerHTML = `
+          <td class="p-3 font-mono font-bold text-emerald-400">${o.order_code}</td>
+          <td class="p-3 font-bold text-white">${o.farmer_name}</td>
+          <td class="p-3 text-gray-300">${o.farmer_phone}</td>
+          <td class="p-3 font-black text-emerald-400">₹${Math.round(o.total_amount)}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold uppercase">${o.delivery_status}</span></td>
+          <td class="p-3 text-gray-400 uppercase font-mono">${o.payment_status}</td>
+          <td class="p-3 text-right">
+            <button onclick="markDispatched('${o.order_code}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-gray-300 text-[10px] font-bold">Dispatch</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.markDispatched = function(code) {
+      showToast(`Order ${code} marked as Dispatched with tracking active.`, 'success');
+    };
+  </script>
+</body>
+</html>

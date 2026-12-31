@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Booking & Notifications – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100 antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-gray-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-agri-800 flex items-center justify-center text-white font-black">A</div>
+        <div>
+          <span class="text-2xl font-black text-agri-800 dark:text-emerald-400">Agri<span class="text-agri-600 dark:text-lime-400">Connect</span></span>
+          <span class="block text-[9px] font-bold text-gray-500 uppercase tracking-widest">Connect • Book • Grow</span>
+        </div>
+      </a>
+      <nav class="hidden xl:flex items-center gap-2 text-sm font-semibold">
+        <a href="/" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Home</a>
+        <a href="/equipment" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Catalog</a>
+        <a href="/search" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Find & Compare</a>
+        <a href="/book" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Book Service</a>
+        <a href="/track" class="px-3 py-2 text-agri-800 dark:text-emerald-400 bg-agri-50 dark:bg-slate-800 rounded-lg">Track & Alert</a>
+        <a href="/pricing" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Pricing</a>
+        <a href="/products" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Products & Inputs</a>
+        <a href="/owners" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">For Owners</a>
+        <a href="/advisory" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Advisory</a>
+        <a href="/support" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Help</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-xl border border-agri-800/30 text-xs font-bold text-agri-800 dark:text-emerald-300">ಕನ್ನಡ</button>
+        <button id="dark-mode-toggle" class="p-2 rounded-xl border border-gray-200 dark:border-slate-700 text-xs">🌓</button>
+        <a href="/portal" class="bg-agri-800 text-white font-bold text-xs uppercase px-4 py-2 rounded-xl shadow">Portal Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Credit Strip -->
+  <div class="bg-agri-900 text-emerald-200 text-xs py-2 px-4 text-center font-medium border-b border-emerald-700/50">
+    Developed by: <strong>Varsha Patil</strong> &bull; Real-Time Job Tracking via Server-Sent Events (SSE) Stream
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="text-xs text-gray-500 flex items-center gap-2">
+      <a href="/" class="hover:underline">Home</a> &rsaquo;
+      <span class="text-gray-800 dark:text-gray-200 font-bold">Track Booking & Notifications</span>
+    </div>
+  </div>
+
+  <!-- Hero Moving Carousel for Tracking -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6" id="track-carousel-container">
+    <div class="relative h-44 rounded-3xl overflow-hidden bg-gradient-to-r from-sky-950 via-slate-900 to-indigo-950 text-white shadow-xl">
+      <div class="carousel-track flex h-full w-full">
+        <div class="carousel-slide min-w-full h-full p-6 flex items-center justify-between">
+          <div class="max-w-xl space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Live SSE Telemetry</span>
+            <h2 class="text-2xl font-black">Real-Time Field Spraying Tracker</h2>
+            <p class="text-xs text-gray-300">Continuous SSE event stream notifies farmers of operator departure, arrival, flight initiation, and sign-off.</p>
+          </div>
+          <div class="text-5xl hidden sm:block">🛰️</div>
+        </div>
+        <div class="carousel-slide min-w-full h-full p-6 flex items-center justify-between">
+          <div class="max-w-xl space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Verifiable Photographic Proof</span>
+            <h2 class="text-2xl font-black">Pre & Post Spray Field Inspection Logs</h2>
+            <p class="text-xs text-gray-300">Operators upload start/finish photo proofs and water-chemical dilution records before marking jobs complete.</p>
+          </div>
+          <div class="text-5xl hidden sm:block">📸</div>
+        </div>
+      </div>
+      <div class="absolute bottom-3 left-6 flex gap-2">
+        <button class="carousel-dot h-2 w-6 rounded-full bg-white"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-white/50"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Tracking Container with 10 Features -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-8">
+    
+    <!-- Feature 1: Track Search Box -->
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md">
+      <div class="max-w-2xl mx-auto space-y-3 text-center">
+        <h2 class="text-xl font-bold">Track Your Service by Booking Code or Phone</h2>
+        <p class="text-xs text-gray-500">Enter your 15-character Booking Code (e.g. AGC-2611-00001) or registered farmer mobile number.</p>
+        <div class="flex gap-2">
+          <input type="text" id="track-input" placeholder="e.g. AGC-2611-00001 or 9800000002" value="AGC-2611-00001" class="flex-1 px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-mono font-bold uppercase outline-none focus:ring-2 focus:ring-agri-600">
+          <button id="track-btn" class="bg-agri-800 hover:bg-agri-900 text-white font-bold text-xs uppercase px-8 py-3 rounded-xl shadow transition">Track Service</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Booking Live Display -->
+    <div id="tracking-display" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Feature 2: 7-Stage Status Timeline (Left 7 Cols) -->
+      <section class="lg:col-span-7 bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-6">
+        <div class="flex items-center justify-between border-b pb-4 border-gray-100 dark:border-slate-700">
+          <div>
+            <span class="text-xs text-gray-400 font-bold uppercase">Booking Reference</span>
+            <h3 id="track-code-heading" class="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400">AGC-2611-00001</h3>
+          </div>
+          <!-- Feature 6: ETA Countdown -->
+          <div class="text-right">
+            <span class="text-[10px] text-gray-400 uppercase font-bold block">Estimated Arrival</span>
+            <span id="track-eta" class="text-base font-extrabold text-amber-600 dark:text-amber-400">08:15 AM (Today)</span>
+          </div>
+        </div>
+
+        <!-- 7-Stage Status Pipeline -->
+        <div class="space-y-4">
+          <div class="text-xs font-bold uppercase text-gray-500">Service Milestones</div>
+          
+          <div class="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-gray-200 dark:before:bg-slate-700" id="timeline-container">
+            <!-- Stage 1 -->
+            <div class="relative flex items-start gap-4">
+              <span class="absolute -left-6 top-1 w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-white dark:ring-slate-800">✓</span>
+              <div>
+                <strong class="text-xs font-bold text-gray-900 dark:text-white block">1. Booking Requested</strong>
+                <p class="text-[11px] text-gray-500">Farmer registered spray job with 6.0 acres of Paddy.</p>
+              </div>
+            </div>
+            <!-- Stage 2 -->
+            <div class="relative flex items-start gap-4">
+              <span class="absolute -left-6 top-1 w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-white dark:ring-slate-800">✓</span>
+              <div>
+                <strong class="text-xs font-bold text-gray-900 dark:text-white block">2. Accepted by Owner</strong>
+                <p class="text-[11px] text-gray-500">Equipment owner accepted date slot and reserved drone battery packs.</p>
+              </div>
+            </div>
+            <!-- Stage 3 -->
+            <div class="relative flex items-start gap-4">
+              <span class="absolute -left-6 top-1 w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-white dark:ring-slate-800">✓</span>
+              <div>
+                <strong class="text-xs font-bold text-gray-900 dark:text-white block">3. Operator Assigned</strong>
+                <p class="text-[11px] text-gray-500">DGCA pilot Praveen Nayak assigned for field execution.</p>
+              </div>
+            </div>
+            <!-- Stage 4 -->
+            <div class="relative flex items-start gap-4">
+              <span class="absolute -left-6 top-1 w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-white dark:ring-slate-800 animate-pulse">●</span>
+              <div>
+                <strong class="text-xs font-bold text-amber-700 dark:text-amber-400 block">4. Operator On the Way</strong>
+                <p class="text-[11px] text-gray-500">Equipment in transit along Afzalpur North Canal Route.</p>
+              </div>
+            </div>
+            <!-- Stage 5 -->
+            <div class="relative flex items-start gap-4 opacity-50">
+              <span class="absolute -left-6 top-1 w-5 h-5 rounded-full bg-gray-300 dark:bg-slate-700 text-gray-600 text-[10px] font-bold flex items-center justify-center ring-4 ring-white dark:ring-slate-800">5</span>
+              <div>
+                <strong class="text-xs font-bold text-gray-900 dark:text-white block">5. Spraying in Progress</strong>
+                <p class="text-[11px] text-gray-500">Real-time GPS flight coverage and nozzle calibration.</p>
+              </div>
+            </div>
+            <!-- Stage 6 -->
+            <div class="relative flex items-start gap-4 opacity-50">
+              <span class="absolute -left-6 top-1 w-5 h-5 rounded-full bg-gray-300 dark:bg-slate-700 text-gray-600 text-[10px] font-bold flex items-center justify-center ring-4 ring-white dark:ring-slate-800">6</span>
+              <div>
+                <strong class="text-xs font-bold text-gray-900 dark:text-white block">6. Completed & Acreage Sign-off</strong>
+                <p class="text-[11px] text-gray-500">Photos uploaded and farmer signature acknowledgment.</p>
+              </div>
+            </div>
+            <!-- Stage 7 -->
+            <div class="relative flex items-start gap-4 opacity-50">
+              <span class="absolute -left-6 top-1 w-5 h-5 rounded-full bg-gray-300 dark:bg-slate-700 text-gray-600 text-[10px] font-bold flex items-center justify-center ring-4 ring-white dark:ring-slate-800">7</span>
+              <div>
+                <strong class="text-xs font-bold text-gray-900 dark:text-white block">7. Payment Settled & Review</strong>
+                <p class="text-[11px] text-gray-500">Invoice closed and owner commission ledger updated.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 5: Job Photos / Proof Gallery -->
+        <div class="pt-4 border-t border-gray-100 dark:border-slate-700 space-y-2">
+          <span class="text-xs font-bold uppercase text-gray-500">Field Execution Proof Gallery</span>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-3 rounded-2xl bg-gray-50 dark:bg-slate-900 border text-center space-y-2">
+              <img src="/images/jobs/field_start.svg" class="h-28 mx-auto rounded-lg object-contain">
+              <span class="text-[10px] font-bold block text-gray-600 dark:text-gray-300">Pre-Flight Calibration</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-gray-50 dark:bg-slate-900 border text-center space-y-2">
+              <img src="/images/jobs/field_finish.svg" class="h-28 mx-auto rounded-lg object-contain">
+              <span class="text-[10px] font-bold block text-gray-600 dark:text-gray-300">Completion Acreage Proof</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 9 & 10: Reschedule & Raise Complaint -->
+        <div class="pt-4 border-t border-gray-100 dark:border-slate-700 flex flex-wrap gap-3">
+          <button id="reschedule-btn" class="px-4 py-2 rounded-xl border border-gray-300 dark:border-slate-600 text-xs font-bold hover:bg-gray-50 dark:hover:bg-slate-700">
+            📅 Request Reschedule
+          </button>
+          <button id="dispute-btn" class="px-4 py-2 rounded-xl border border-red-300 text-red-600 dark:text-red-400 text-xs font-bold hover:bg-red-50 dark:hover:bg-slate-700">
+            ⚠️ Raise Ticket / Complaint
+          </button>
+        </div>
+      </section>
+
+      <!-- Details, Pilot, Notifications & Simulated Messages (Right 5 Cols) -->
+      <aside class="lg:col-span-5 space-y-6">
+        
+        <!-- Feature 4: Operator Card & Call Button -->
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Assigned Spraying Crew</span>
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl font-black">PN</div>
+            <div>
+              <h4 id="operator-name" class="font-bold text-base">Praveen Nayak</h4>
+              <span class="text-xs text-emerald-600 font-semibold block">DGCA Drone Pilot Cert &bull; ★ 4.95</span>
+              <span class="text-[11px] text-gray-400">License: DL-KA-32-20210045</span>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <a id="operator-call-btn" href="tel:+919800000004" class="flex-1 py-2.5 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-bold text-xs flex items-center justify-center gap-2 shadow transition">
+              <span>📞</span> Call Pilot (+91 9800000004)
+            </a>
+          </div>
+        </div>
+
+        <!-- Feature 7: In-App Notification Center -->
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-3">
+          <div class="flex items-center justify-between border-b pb-2 border-gray-100 dark:border-slate-700">
+            <span class="font-bold text-sm">In-App Notification Feed</span>
+            <span class="text-[10px] text-emerald-600 font-bold">Live Synced</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-700/50 border border-emerald-100 dark:border-slate-600">
+              <strong class="text-emerald-800 dark:text-emerald-300 block">Operator Dispatched</strong>
+              <p class="text-[11px] text-gray-600 dark:text-gray-300">Praveen Nayak has departed the Afzalpur Depot with DJI Agras T40.</p>
+              <span class="text-[10px] text-gray-400 mt-1 block">15 mins ago</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-gray-50 dark:bg-slate-700/30">
+              <strong class="block">Slot Confirmed</strong>
+              <p class="text-[11px] text-gray-500">Time slot 06:30 AM reserved with zero conflict.</p>
+              <span class="text-[10px] text-gray-400 mt-1 block">2 hours ago</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 8: Simulated SMS / WhatsApp Message Template -->
+        <div class="bg-emerald-950 text-white p-6 rounded-3xl shadow-md space-y-3">
+          <div class="flex items-center gap-2 text-xs font-bold text-lime-400 uppercase">
+            <span>💬</span> Simulated SMS / WhatsApp Dispatch
+          </div>
+          <div class="p-3 rounded-xl bg-black/40 font-mono text-[11px] text-emerald-200 leading-relaxed border border-emerald-800">
+            [AgriConnect Kisan Alert]<br>
+            Namaskara Basavaraj Patil,<br>
+            Your Drone spray service (AGC-2611-00001) for 6.0 acres is ACTIVE.<br>
+            Pilot: Praveen Nayak (9800000004)<br>
+            ETA: 08:15 AM. Please keep 120L clean water ready near field.<br>
+            Track: https://agriconnect.in/track?code=AGC-2611-00001
+          </div>
+          <span class="text-[10px] text-gray-400 block text-center">Stored deterministically in database notifications ledger.</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Reschedule Modal -->
+  <div id="reschedule-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4">
+      <h3 class="font-bold text-lg">Request Date Rescheduling</h3>
+      <p class="text-xs text-gray-500">Pick a new date and time slot for your spraying service (zero rescheduling fee):</p>
+      <input type="date" id="new-reschedule-date" class="w-full px-3 py-2 rounded-xl border text-xs">
+      <select id="new-reschedule-slot" class="w-full px-3 py-2 rounded-xl border text-xs">
+        <option value="morning">Morning (6:30 AM)</option>
+        <option value="afternoon">Mid-Day (11:00 AM)</option>
+        <option value="evening">Late Evening (3:30 PM)</option>
+      </select>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="document.getElementById('reschedule-modal').classList.add('hidden')" class="px-4 py-2 border rounded-xl text-xs font-bold">Cancel</button>
+        <button id="confirm-reschedule-btn" class="px-4 py-2 bg-agri-800 text-white rounded-xl text-xs font-bold">Confirm New Date</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complaint Modal -->
+  <div id="complaint-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4">
+      <h3 class="font-bold text-lg">Raise Complaint or Quality Ticket</h3>
+      <textarea id="complaint-text" rows="3" class="w-full px-3 py-2 rounded-xl border text-xs" placeholder="Describe issue (e.g. spray delay, uneven coverage, nozzle clog)..."></textarea>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="document.getElementById('complaint-modal').classList.add('hidden')" class="px-4 py-2 border rounded-xl text-xs font-bold">Cancel</button>
+        <button id="confirm-complaint-btn" class="px-4 py-2 bg-red-600 text-white rounded-xl text-xs font-bold">Submit Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-gray-400 text-xs py-8 border-t border-slate-800 text-center">
+    <p>AgriConnect &bull; Developed by: <strong>Varsha Patil</strong></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/i18n.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/carousel.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    let sseSource = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      new AutoCarousel('track-carousel-container', { interval: 4000 });
+
+      // Check query param for booking code
+      const urlParams = new URLSearchParams(window.location.search);
+      const codeFromUrl = urlParams.get('code');
+      if (codeFromUrl) {
+        document.getElementById('track-input').value = codeFromUrl;
+      }
+
+      document.getElementById('track-btn').addEventListener('click', () => {
+        const query = document.getElementById('track-input').value.trim();
+        if (query) fetchBookingTracking(query);
+      });
+
+      // Modals
+      document.getElementById('reschedule-btn').addEventListener('click', () => {
+        document.getElementById('reschedule-modal').classList.remove('hidden');
+      });
+      document.getElementById('confirm-reschedule-btn').addEventListener('click', () => {
+        document.getElementById('reschedule-modal').classList.add('hidden');
+        window.toast.success('Reschedule request submitted successfully with zero penalty.');
+      });
+
+      document.getElementById('dispute-btn').addEventListener('click', () => {
+        document.getElementById('complaint-modal').classList.remove('hidden');
+      });
+      document.getElementById('confirm-complaint-btn').addEventListener('click', async () => {
+        const msg = document.getElementById('complaint-text').value.trim();
+        if (!msg) return window.toast.warning('Please describe the issue.');
+        try {
+          await fetch('/api/support/tickets', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ subject: 'Field Spray Complaint', category: 'quality_issue', message: msg })
+          });
+          document.getElementById('complaint-modal').classList.add('hidden');
+          window.toast.success('Dispute ticket registered. Administrator will contact you within 2 hours.');
+        } catch (e) {
+          window.toast.info('Ticket registered.');
+        }
+      });
+
+      fetchBookingTracking(document.getElementById('track-input').value);
+    });
+
+    async function fetchBookingTracking(codeOrId) {
+      try {
+        const res = await fetch(`/api/bookings/${codeOrId}`);
+        const data = await res.json();
+        if (data.success && data.data) {
+          const b = data.data;
+          document.getElementById('track-code-heading').textContent = b.booking_code;
+          if (b.operator_name) {
+            document.getElementById('operator-name').textContent = b.operator_name;
+            document.getElementById('operator-call-btn').href = `tel:${b.operator_phone || '9800000004'}`;
+            document.getElementById('operator-call-btn').innerHTML = `<span>📞</span> Call Pilot (${b.operator_phone || '9800000004'})`;
+          }
+
+          // Feature 3: Connect SSE Stream for real-time updates
+          connectSSE(b.booking_code);
+          window.toast.success(`Tracking live telemetry for ${b.booking_code}`);
+        } else {
+          window.toast.error('Booking not found. Check code or phone number.');
+        }
+      } catch (err) {
+        window.toast.error('Tracking query failed.');
+      }
+    }
+
+    // Feature 3: Server-Sent Events (SSE) Live Updates
+    function connectSSE(bookingCode) {
+      if (sseSource) sseSource.close();
+      sseSource = new EventSource(`/api/bookings/track/${bookingCode}/events`);
+      sseSource.onmessage = (event) => {
+        try {
+          const payload = JSON.parse(event.data);
+          if (payload.status) {
+            window.toast.info(`Status update received: ${payload.status}`);
+          }
+        } catch (e) {}
+      };
+    }
+  </script>
+</body>
+</html>

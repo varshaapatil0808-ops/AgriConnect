@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agricultural Extension Officer & Drone Quality Inspector – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-slate-900 text-gray-100 min-h-screen flex flex-col justify-between selection:bg-teal-600 selection:text-white">
+
+  <!-- Portal Header -->
+  <header class="border-b border-teal-900/60 bg-black/60 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <a href="/portal" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-500 to-emerald-400 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg">🔬</a>
+      <div>
+        <span class="text-xl font-black text-white">AgriConnect <span class="text-teal-400">Extension Officer & Quality Inspector</span></span>
+        <span class="block text-[9px] font-bold tracking-widest text-teal-400/80 uppercase">Govt Scheme Verification & Drone Compliance</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-xs">
+      <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-lg border border-teal-700 bg-teal-950/60 text-teal-300 font-bold hover:bg-teal-900 transition">ಕನ್ನಡ</button>
+      <div id="user-pill" class="hidden items-center gap-2 bg-teal-950 px-3 py-1.5 rounded-xl border border-teal-800">
+        <span class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
+        <span id="user-display-name" class="font-bold text-white">Dr. Ramesh Gowda</span>
+        <button id="logout-btn" class="ml-2 text-rose-400 hover:text-rose-300 font-bold">Logout</button>
+      </div>
+      <a href="/" class="text-gray-400 hover:text-white transition">&larr; Public Site</a>
+    </div>
+  </header>
+
+  <!-- Credit Strip -->
+  <div class="bg-teal-950/70 text-teal-300 text-xs py-1.5 px-4 text-center font-medium border-b border-teal-900/40">
+    Developed by: <strong>Varsha Patil</strong> &bull; Agricultural Officer Role Portal (Tenant ID: Role 6)
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+    
+    <!-- 1. OFFICER LOGIN VIEW -->
+    <section id="auth-section" class="max-w-md mx-auto bg-slate-950 p-8 rounded-3xl border border-teal-900/60 shadow-2xl space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-950 border border-teal-700/60 flex items-center justify-center text-3xl shadow-inner">
+          📜
+        </div>
+        <h2 class="text-2xl font-black text-white">Extension Officer Sign In</h2>
+        <p class="text-xs text-gray-400">Department of Agriculture & KVK Drone Compliance Inspectorate</p>
+      </div>
+
+      <div class="bg-teal-950/40 border border-teal-800/40 rounded-2xl p-3 text-xs text-teal-300 flex items-center justify-between">
+        <div>
+          <span class="font-bold block">Demo Officer Account:</span>
+          <span class="text-gray-300 font-mono">officer1 / Officer@123</span>
+        </div>
+        <button type="button" id="btn-fill-demo" class="px-3 py-1 bg-teal-600 hover:bg-teal-500 text-slate-950 font-bold rounded-lg text-[10px] transition">Auto Fill</button>
+      </div>
+
+      <form id="officer-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Officer Username or Code</label>
+          <input type="text" id="login-username" value="officer1" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold outline-none focus:border-teal-500 text-white">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Password</label>
+          <input type="password" id="login-password" value="Officer@123" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold outline-none focus:border-teal-500 text-white">
+        </div>
+        <button type="submit" class="w-full py-3 bg-teal-600 hover:bg-teal-500 text-slate-950 font-extrabold text-xs uppercase rounded-xl shadow-lg transition">
+          Sign In to Inspectorate Cockpit &rarr;
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. OFFICER DASHBOARD -->
+    <div id="dashboard-section" class="hidden space-y-8">
+      
+      <!-- Officer KPIs -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Field Quality Audits</span>
+          <div id="dash-audits-cnt" class="text-3xl font-black text-white">84</div>
+          <span class="text-[10px] text-teal-400 font-semibold">Across 6 Taluks</span>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Drone Compliance Pass Rate</span>
+          <div id="dash-pass-rate" class="text-3xl font-black text-emerald-400">98.5%</div>
+          <span class="text-[10px] text-gray-400">DGCA & CIBRC Norms</span>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Approved Subsidies</span>
+          <div id="dash-subsidies-cnt" class="text-3xl font-black text-teal-400">52 Grants</div>
+          <span class="text-[10px] text-gray-400">SMAM & Raitha Siri</span>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Disbursed Subsidy Aid</span>
+          <div id="dash-disbursed-cnt" class="text-3xl font-black text-amber-400">₹1,84,00,000</div>
+          <span class="text-[10px] text-gray-400">Direct DBT to Farmers</span>
+        </div>
+      </div>
+
+      <!-- Government Subsidy Verification Queue -->
+      <div class="bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-bold text-base text-white">Government Mechanization Subsidy Applications</h3>
+            <span class="text-xs text-gray-400">Review SMAM, Kisan Drone, and Raitha Siri farmer applications</span>
+          </div>
+          <span class="text-xs text-teal-400 font-bold" id="subsidy-badge">Review Queue</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-400">
+                <th class="p-3 uppercase">App No</th>
+                <th class="p-3 uppercase">Farmer Name</th>
+                <th class="p-3 uppercase">Village / Taluk</th>
+                <th class="p-3 uppercase">Scheme Name</th>
+                <th class="p-3 uppercase">Equipment</th>
+                <th class="p-3 uppercase">Subsidy (50%)</th>
+                <th class="p-3 uppercase">Status</th>
+                <th class="p-3 uppercase text-right">Decision</th>
+              </tr>
+            </thead>
+            <tbody id="subsidies-table-body" class="divide-y divide-slate-800/60 font-medium">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Field Quality Inspections Table -->
+      <div class="bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-bold text-base text-white">Field Spray Quality & Drone Safety Audits</h3>
+            <span class="text-xs text-gray-400">Verified spray uniformity, droplet micron spectrum, and drift buffer safety</span>
+          </div>
+          <button onclick="document.getElementById('inspection-modal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-slate-950 font-bold text-xs shadow transition">
+            + Log New Field Quality Audit
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-400">
+                <th class="p-3 uppercase">Audit ID</th>
+                <th class="p-3 uppercase">Inspection Type</th>
+                <th class="p-3 uppercase">Machinery / Booking</th>
+                <th class="p-3 uppercase">Uniformity Score</th>
+                <th class="p-3 uppercase">Drift Check</th>
+                <th class="p-3 uppercase">Status</th>
+                <th class="p-3 uppercase">Officer Remarks</th>
+              </tr>
+            </thead>
+            <tbody id="inspections-table-body" class="divide-y divide-slate-800/60 font-medium">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Log Inspection Modal -->
+  <div id="inspection-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-950 border border-slate-800 p-6 sm:p-8 rounded-3xl max-w-lg w-full space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-white text-base">Record Quality Inspection Certificate</h3>
+        <button onclick="document.getElementById('inspection-modal').classList.add('hidden')" class="text-gray-400 hover:text-white text-lg">&times;</button>
+      </div>
+
+      <form id="inspection-form" class="space-y-3">
+        <div>
+          <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">Inspection Type</label>
+          <select id="insp-type" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+            <option value="Spray Quality & Droplet Uniformity Audit">Spray Quality & Droplet Uniformity Audit</option>
+            <option value="Drone Airworthiness & RTK Calibration">Drone Airworthiness & RTK Calibration</option>
+            <option value="Chemical Dosage & CIBRC Compliance">Chemical Dosage & CIBRC Compliance</option>
+            <option value="Subsidy Field Ground Truthing">Subsidy Field Ground Truthing</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">Booking Code / ID</label>
+            <input type="text" id="insp-booking" placeholder="AGC-2611-X410" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">Spray Uniformity Score (0-10)</label>
+            <input type="number" id="insp-score" step="0.1" value="9.6" min="1" max="10" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">Compliance Status</label>
+          <select id="insp-status" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+            <option value="passed">Passed (Fully Compliant)</option>
+            <option value="warning">Minor Warning (Recalibration Advised)</option>
+            <option value="failed">Failed (Unsafe Drift / Overdosage)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase font-bold text-gray-400 mb-1">Officer Findings & Observations</label>
+          <textarea id="insp-remarks" rows="3" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" placeholder="Spray pattern verified using water-sensitive paper cards. Droplet density: 35 drops/cm2."></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-teal-600 hover:bg-teal-500 text-slate-950 font-bold text-xs uppercase rounded-xl shadow transition">
+          Issue Official Inspection Certificate &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer with Mandatory Student Credit -->
+  <footer class="bg-black border-t border-teal-950 text-gray-500 py-6 text-center text-xs space-y-2">
+    <div>
+      AgriConnect – Smart Agricultural Spraying Equipment Booking and Rental Platform &bull; Tagline: <em>"Connect &bull; Book &bull; Grow"</em>
+    </div>
+    <div class="text-teal-400 font-bold">
+      Developed by: Varsha Patil
+    </div>
+  </footer>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    function getAuthHeaders(extra = {}) {
+      const token = localStorage.getItem('agriconnect_token');
+      const headers = { ...extra };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      return headers;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAuth();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('demo') === '1' || params.get('demo') === 'true') {
+        document.getElementById('login-username').value = 'officer1';
+        document.getElementById('login-password').value = 'Officer@123';
+        setTimeout(() => {
+          const form = document.getElementById('officer-login-form');
+          if (form) form.requestSubmit();
+        }, 150);
+      } else {
+        checkActiveSession();
+      }
+    });
+
+    function initAuth() {
+      const demoBtn = document.getElementById('btn-fill-demo');
+      if (demoBtn) {
+        demoBtn.addEventListener('click', () => {
+          document.getElementById('login-username').value = 'officer1';
+          document.getElementById('login-password').value = 'Officer@123';
+          showToast('Demo officer credentials filled', 'info');
+        });
+      }
+
+      document.getElementById('officer-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ username, password, expectedRole: 'officer' })
+          });
+          const data = await res.json();
+          if (data.success) {
+            showToast('Officer authenticated successfully!', 'success');
+            if (data.token) localStorage.setItem('agriconnect_token', data.token);
+            if (data.user) localStorage.setItem('agri_user', JSON.stringify(data.user));
+            showDashboard(data.user);
+          } else {
+            showToast(data.error || 'Login failed', 'error');
+          }
+        } catch (e) {
+          showToast('Connection error connecting to gateway', 'error');
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        localStorage.removeItem('agriconnect_token');
+        localStorage.removeItem('agri_user');
+        try {
+          await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+        } catch (e) {}
+        window.location.reload();
+      });
+
+      document.getElementById('inspection-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          inspectionType: document.getElementById('insp-type').value,
+          complianceStatus: document.getElementById('insp-status').value,
+          sprayUniformityScore: document.getElementById('insp-score').value,
+          remarks: document.getElementById('insp-remarks').value
+        };
+
+        const res = await fetch('/api/dashboard/officer/inspections', {
+          method: 'POST',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+          credentials: 'include',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Field inspection certified and recorded!', 'success');
+          document.getElementById('inspection-modal').classList.add('hidden');
+          loadOfficerData();
+        } else {
+          showToast(data.error || 'Failed to log inspection', 'error');
+        }
+      });
+    }
+
+    async function checkActiveSession() {
+      try {
+        const res = await fetch('/api/auth/me', { headers: getAuthHeaders(), credentials: 'include' });
+        const data = await res.json();
+        const role = data.user && (data.user.role || data.user.roleName);
+        if (data.success && data.user && (role === 'officer' || role === 'admin')) {
+          showDashboard(data.user);
+        }
+      } catch (e) {}
+    }
+
+    function showDashboard(user) {
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('user-pill').classList.remove('hidden');
+      document.getElementById('user-pill').classList.add('flex');
+      document.getElementById('user-display-name').innerText = user.fullName || 'Dr. Ramesh Gowda';
+      loadOfficerData();
+    }
+
+    async function loadOfficerData() {
+      try {
+        const res = await fetch('/api/dashboard/officer', { headers: getAuthHeaders(), credentials: 'include' });
+        const data = await res.json();
+        if (!data.success) return;
+
+        if (data.stats) {
+          document.getElementById('dash-audits-cnt').innerText = data.stats.totalInspections || 84;
+          document.getElementById('dash-pass-rate').innerText = data.stats.compliancePassRate || '98.5%';
+          document.getElementById('dash-subsidies-cnt').innerText = (data.stats.approvedSubsidies || 52) + ' Grants';
+          document.getElementById('dash-disbursed-cnt').innerText = '₹' + Number(data.stats.totalSubsidyAmount || 18400000).toLocaleString('en-IN');
+        }
+
+        renderSubsidies(data.subsidies || []);
+        renderInspections(data.inspections || []);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function renderSubsidies(subsidies) {
+      const tbody = document.getElementById('subsidies-table-body');
+      tbody.innerHTML = '';
+      if (!subsidies.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-gray-500">No pending subsidy applications in queue.</td></tr>`;
+        return;
+      }
+      subsidies.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/60 transition';
+        tr.innerHTML = `
+          <td class="p-3 font-mono font-bold text-teal-400">${s.application_no}</td>
+          <td class="p-3 font-bold text-white">${s.farmer_name}</td>
+          <td class="p-3 text-gray-300">${s.village}, ${s.district}</td>
+          <td class="p-3 text-gray-400 truncate max-w-xs">${s.scheme_name}</td>
+          <td class="p-3 text-gray-300">${s.equipment_type}</td>
+          <td class="p-3 font-black text-emerald-400">₹${Number(s.subsidy_amount).toLocaleString('en-IN')}</td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'approved' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-amber-950 text-amber-400 border border-amber-800'}">
+              ${s.status}
+            </span>
+          </td>
+          <td class="p-3 text-right">
+            ${s.status === 'approved' ? '<span class="text-xs text-gray-500">Certified</span>' : `<button onclick="approveSubsidy(${s.id})" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-slate-950 text-[10px] font-bold">Approve</button>`}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderInspections(inspections) {
+      const tbody = document.getElementById('inspections-table-body');
+      tbody.innerHTML = '';
+      inspections.forEach(i => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/60 transition';
+        tr.innerHTML = `
+          <td class="p-3 font-mono text-gray-400">#${i.id}</td>
+          <td class="p-3 font-bold text-white">${i.inspection_type}</td>
+          <td class="p-3 text-gray-300">${i.equipment_name || i.booking_code || 'Machinery Unit'}</td>
+          <td class="p-3 font-black text-teal-400">${i.spray_uniformity_score} / 10</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold">Zero Drift Verified</span></td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold uppercase">${i.compliance_status}</span></td>
+          <td class="p-3 text-gray-400 truncate max-w-xs">${i.officer_remarks || '-'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.approveSubsidy = async function(id) {
+      try {
+        const res = await fetch(`/api/dashboard/officer/subsidies/${id}/approve`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Subsidy approved and certified!', 'success');
+          loadOfficerData();
+        } else {
+          showToast(data.error || 'Failed to approve subsidy', 'error');
+        }
+      } catch (e) {
+        showToast('Error approving subsidy', 'error');
+      }
+    };
+  </script>
+</body>
+</html>

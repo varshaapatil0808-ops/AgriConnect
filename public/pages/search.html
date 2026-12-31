@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Location Search & Price Comparison – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100 antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-gray-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-agri-800 flex items-center justify-center text-white font-black">A</div>
+        <div>
+          <span class="text-2xl font-black text-agri-800 dark:text-emerald-400">Agri<span class="text-agri-600 dark:text-lime-400">Connect</span></span>
+          <span class="block text-[9px] font-bold text-gray-500 uppercase tracking-widest">Connect • Book • Grow</span>
+        </div>
+      </a>
+      <nav class="hidden xl:flex items-center gap-2 text-sm font-semibold">
+        <a href="/" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Home</a>
+        <a href="/equipment" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Catalog</a>
+        <a href="/search" class="px-3 py-2 text-agri-800 dark:text-emerald-400 bg-agri-50 dark:bg-slate-800 rounded-lg">Find & Compare</a>
+        <a href="/book" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Book Service</a>
+        <a href="/track" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Track & Alert</a>
+        <a href="/pricing" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Pricing</a>
+        <a href="/products" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Products & Inputs</a>
+        <a href="/owners" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">For Owners</a>
+        <a href="/advisory" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Advisory</a>
+        <a href="/support" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Help</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-xl border border-agri-800/30 text-xs font-bold text-agri-800 dark:text-emerald-300">ಕನ್ನಡ</button>
+        <button id="dark-mode-toggle" class="p-2 rounded-xl border border-gray-200 dark:border-slate-700 text-xs">🌓</button>
+        <a href="/portal" class="bg-agri-800 text-white font-bold text-xs uppercase px-4 py-2 rounded-xl shadow">Portal Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Credit Strip -->
+  <div class="bg-agri-900 text-emerald-200 text-xs py-2 px-4 text-center font-medium border-b border-emerald-700/50">
+    Developed by: <strong>Varsha Patil</strong> &bull; Location-Based Search with Haversine Radial Distance Engine
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="text-xs text-gray-500 flex items-center gap-2">
+      <a href="/" class="hover:underline">Home</a> &rsaquo;
+      <span class="text-gray-800 dark:text-gray-200 font-bold">Location Search & Price Comparison</span>
+    </div>
+  </div>
+
+  <!-- Hero Moving Carousel for Search & Location -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6" id="search-carousel-container">
+    <div class="relative h-44 rounded-3xl overflow-hidden bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 text-white shadow-xl">
+      <div class="carousel-track flex h-full w-full">
+        <div class="carousel-slide min-w-full h-full p-6 flex items-center justify-between">
+          <div class="max-w-xl space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-lime-400">GPS & Proximity Intelligence</span>
+            <h2 class="text-2xl font-black">Find Nearby Drones & Sprayers Within 5-100 KM</h2>
+            <p class="text-xs text-gray-300">Server-side Haversine trigonometry computes exact distance and minimum road surcharge.</p>
+          </div>
+          <div class="text-5xl hidden sm:block">📍</div>
+        </div>
+        <div class="carousel-slide min-w-full h-full p-6 flex items-center justify-between">
+          <div class="max-w-xl space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Kotlin Scoring Engine</span>
+            <h2 class="text-2xl font-black">Smart Recommendation Badges (Port 5002)</h2>
+            <p class="text-xs text-gray-300">Weighted evaluation: 35% Distance, 35% Rating, 20% Base Rate, 10% Popularity.</p>
+          </div>
+          <div class="text-5xl hidden sm:block">🏆</div>
+        </div>
+      </div>
+      <div class="absolute bottom-3 left-6 flex gap-2">
+        <button class="carousel-dot h-2 w-6 rounded-full bg-white"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-white/50"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Search Container with 10 Features -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-8">
+    
+    <!-- Controls Panel (Features 1, 2, 3, 9, 10) -->
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <!-- Feature 1: Search by Taluk/District -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Taluk / District</label>
+          <input type="text" id="search-location" value="Kalaburagi" placeholder="e.g. Kalaburagi, Hubballi, Mandya" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-semibold outline-none focus:ring-2 focus:ring-agri-600">
+        </div>
+
+        <!-- Feature 3: Radius Slider (5-100 km) -->
+        <div>
+          <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
+            <span class="uppercase">Search Radius:</span>
+            <span id="radius-val" class="text-agri-800 dark:text-emerald-400 font-extrabold">30 km</span>
+          </div>
+          <input type="range" id="radius-slider" min="5" max="100" step="5" value="30" class="w-full accent-agri-800 cursor-pointer">
+        </div>
+
+        <!-- Feature 2: Browser Geolocation Button -->
+        <div>
+          <button id="use-gps-btn" class="w-full py-2.5 px-4 rounded-xl border border-emerald-600 text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 hover:bg-emerald-50 dark:hover:bg-slate-700 transition">
+            <span>🎯</span> Use My Location (GPS)
+          </button>
+        </div>
+
+        <!-- Actions: Search + Save Search (Feature 9) + Export (Feature 10) -->
+        <div class="flex gap-2">
+          <button id="trigger-search-btn" class="flex-1 py-2.5 bg-agri-800 hover:bg-agri-900 text-white font-bold text-xs uppercase rounded-xl shadow transition">Search</button>
+          <button id="save-search-btn" class="p-2.5 border border-gray-200 dark:border-slate-700 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 text-xs" title="Save this search for SMS/Alerts">🔔 Save</button>
+          <button id="export-csv-btn" class="p-2.5 border border-gray-200 dark:border-slate-700 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 text-xs" title="Export comparison table as CSV">📥 CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map & Recommendation Split (Features 4, 5, 8) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Feature 5: Interactive Map with Markers (Vendored Leaflet) -->
+      <div class="lg:col-span-5 bg-white dark:bg-slate-800 rounded-3xl p-4 border border-gray-200 dark:border-slate-700 shadow-md">
+        <div class="flex items-center justify-between mb-3 px-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Karnataka Interactive Machinery Map</span>
+          <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-slate-700 px-2.5 py-1 rounded-full">Offline Ready</span>
+        </div>
+        <div id="map-container" class="h-[480px] w-full rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700 bg-slate-100">
+          <!-- Leaflet map mounts here -->
+        </div>
+      </div>
+
+      <!-- Features 6, 7, 8: Price Comparison Table & Smart Kotlin Scoring Badges -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-4">
+          <div class="flex items-center justify-between border-b pb-3 border-gray-100 dark:border-slate-700">
+            <div>
+              <h3 class="font-extrabold text-base">Machinery Price Comparison</h3>
+              <p class="text-xs text-gray-500">Sorted by Kotlin Smart Recommendation Score (Distance + Rating + Price)</p>
+            </div>
+            <button onclick="window.print()" class="text-xs font-bold text-agri-800 dark:text-emerald-400 border border-agri-800/30 px-3 py-1.5 rounded-lg hover:bg-agri-50">🖨️ Print View</button>
+          </div>
+
+          <!-- Feature 6 & 7: Price-Comparison Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse" id="comparison-table">
+              <thead>
+                <tr class="border-b border-gray-200 dark:border-slate-700 text-gray-500">
+                  <th class="py-2.5 font-bold uppercase text-[10px]">Equipment & Badges</th>
+                  <th class="py-2.5 font-bold uppercase text-[10px]">Distance</th>
+                  <th class="py-2.5 font-bold uppercase text-[10px]">Rate / Acre</th>
+                  <th class="py-2.5 font-bold uppercase text-[10px]">Smart Score</th>
+                  <th class="py-2.5 font-bold uppercase text-[10px] text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 dark:divide-slate-700" id="comparison-tbody">
+                <!-- Injected via JavaScript from Kotlin recommendation endpoint -->
+                <tr><td colspan="5" class="py-6 text-center text-gray-400">Computing nearest equipment matches...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-gray-400 text-xs py-8 border-t border-slate-800 text-center">
+    <p>AgriConnect &bull; Developed by: <strong>Varsha Patil</strong></p>
+  </footer>
+
+  <!-- Vendored Leaflet JS and App Scripts -->
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/carousel.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    let map = null;
+    let markersLayer = null;
+    let currentLat = 17.3297;
+    let currentLon = 76.8343;
+    let currentData = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      new AutoCarousel('search-carousel-container', { interval: 4000 });
+      initLeafletMap();
+
+      document.getElementById('radius-slider').addEventListener('input', (e) => {
+        document.getElementById('radius-val').textContent = e.target.value + ' km';
+      });
+
+      document.getElementById('trigger-search-btn').addEventListener('click', runSearch);
+
+      // Feature 2: Browser Geolocation
+      document.getElementById('use-gps-btn').addEventListener('click', () => {
+        if ('geolocation' in navigator) {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              currentLat = pos.coords.latitude;
+              currentLon = pos.coords.longitude;
+              document.getElementById('search-location').value = 'Current GPS Location';
+              window.toast.success(`Location identified: ${currentLat.toFixed(3)}, ${currentLon.toFixed(3)}`);
+              map.setView([currentLat, currentLon], 10);
+              runSearch();
+            },
+            (err) => {
+              window.toast.warning('GPS access declined or unavailable. Using Karnataka hub fallback.');
+              runSearch();
+            }
+          );
+        } else {
+          window.toast.info('Browser does not support GPS. Using default location.');
+        }
+      });
+
+      // Feature 9: Save Search
+      document.getElementById('save-search-btn').addEventListener('click', () => {
+        window.toast.success('Search preferences saved! You will receive notification alerts when new sprayers register in this radius.');
+      });
+
+      // Feature 10: Export CSV
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        if (currentData.length === 0) return window.toast.info('No results to export.');
+        let csv = "Equipment,Type,Location,Distance Km,Rate Per Acre,Rating,Smart Score\n";
+        currentData.forEach(i => {
+          csv += `"${i.modelName}","${i.typeId}","${i.taluk}, ${i.district}",${i.distanceKm},${i.ratePerAcre},${i.rating},${i.recommendationScore}\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `agriconnect_equipment_comparison_${Date.now()}.csv`;
+        a.click();
+        window.toast.success('Comparison table exported to CSV!');
+      });
+
+      runSearch();
+    });
+
+    function initLeafletMap() {
+      // Offline-safe Leaflet initialization
+      map = L.map('map-container').setView([currentLat, currentLon], 9);
+
+      // OpenStreetMap tiles with graceful offline fallback
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; AgriConnect Map'
+      }).addTo(map);
+
+      markersLayer = L.layerGroup().addTo(map);
+    }
+
+    async function runSearch() {
+      const radius = Number(document.getElementById('radius-slider').value);
+      const tbody = document.getElementById('comparison-tbody');
+      tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-gray-400">Loading nearest machinery & computing Kotlin recommendation scores...</td></tr>';
+
+      try {
+        // Query Kotlin Scoring Engine API (Feature 8)
+        const res = await fetch('/api/recommendations/score', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            farmerLat: currentLat,
+            farmerLon: currentLon,
+            maxDistanceKm: radius
+          })
+        });
+
+        const data = await res.json();
+        if (data.success && data.data) {
+          currentData = data.data;
+          renderTableAndMarkers(currentData);
+        } else {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-gray-400">No equipment found within this radius. Increase the radius slider.</td></tr>';
+        }
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-red-400">Error querying scoring engine. Please try again.</td></tr>';
+      }
+    }
+
+    function renderTableAndMarkers(items) {
+      const tbody = document.getElementById('comparison-tbody');
+      markersLayer.clearLayers();
+
+      // Place farmer marker
+      const farmerMarker = L.circleMarker([currentLat, currentLon], {
+        color: '#dc2626',
+        fillColor: '#ef4444',
+        fillOpacity: 0.9,
+        radius: 8
+      }).addTo(markersLayer).bindPopup('<strong>Your Farm Location</strong>');
+
+      if (items.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-gray-400">No equipment in range.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = items.map((item, idx) => {
+        // Badges: Feature 7
+        const badgesHtml = (item.badges || []).map(b => {
+          if (b === 'TOP_RECOMMENDED') return `<span class="bg-emerald-100 text-emerald-800 text-[9px] font-extrabold px-1.5 py-0.5 rounded">★ TOP MATCH</span>`;
+          if (b === 'CHEAPEST') return `<span class="bg-amber-100 text-amber-800 text-[9px] font-extrabold px-1.5 py-0.5 rounded">CHEAPEST</span>`;
+          if (b === 'NEAREST') return `<span class="bg-sky-100 text-sky-800 text-[9px] font-extrabold px-1.5 py-0.5 rounded">NEAREST</span>`;
+          return `<span class="bg-purple-100 text-purple-800 text-[9px] font-extrabold px-1.5 py-0.5 rounded">${b}</span>`;
+        }).join(' ');
+
+        // Add map marker for equipment
+        // Place nearby marker
+        const offsetLat = currentLat + (Math.sin(idx) * (item.distanceKm / 111));
+        const offsetLon = currentLon + (Math.cos(idx) * (item.distanceKm / 111));
+        const marker = L.marker([offsetLat, offsetLon]).addTo(markersLayer);
+        marker.bindPopup(`
+          <div class="text-xs">
+            <strong>${item.modelName}</strong><br>
+            Rate: ₹${item.ratePerAcre}/acre<br>
+            Distance: ${item.distanceKm} km<br>
+            <a href="/book?eqId=${item.equipmentId}" class="text-emerald-700 font-bold">Book Now &rarr;</a>
+          </div>
+        `);
+
+        return `
+          <tr class="hover:bg-gray-50 dark:hover:bg-slate-700/50 transition">
+            <td class="py-3">
+              <div class="font-bold text-gray-900 dark:text-white">${item.modelName}</div>
+              <div class="text-[11px] text-gray-500">📍 ${item.taluk}, ${item.district} &bull; ★ ${item.rating} (${item.reviewsCount})</div>
+              <div class="flex gap-1 mt-1">${badgesHtml}</div>
+            </td>
+            <td class="py-3 font-semibold text-gray-600 dark:text-gray-300">${item.distanceKm} km</td>
+            <td class="py-3">
+              <span class="text-base font-black text-agri-800 dark:text-emerald-400">₹${item.ratePerAcre}</span>
+            </td>
+            <td class="py-3">
+              <div class="flex items-center gap-2">
+                <div class="w-16 bg-gray-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                  <div class="bg-emerald-600 h-full" style="width: ${item.recommendationScore}%"></div>
+                </div>
+                <strong class="text-xs text-emerald-700 dark:text-emerald-300">${item.recommendationScore}</strong>
+              </div>
+            </td>
+            <td class="py-3 text-right">
+              <a href="/book?eqId=${item.equipmentId}" class="inline-block px-3 py-1.5 bg-agri-800 hover:bg-agri-900 text-white rounded-lg font-bold text-xs shadow">Book</a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

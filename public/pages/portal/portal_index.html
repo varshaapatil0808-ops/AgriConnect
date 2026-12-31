@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriConnect – Unified Role Access Portal</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-agri-950 to-slate-900 text-white min-h-screen flex flex-col justify-between selection:bg-emerald-600 selection:text-white">
+
+  <!-- Portal Topbar -->
+  <header class="border-b border-emerald-900/60 bg-black/40 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-lime-400 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg">A</div>
+      <div>
+        <span class="text-xl font-black tracking-tight text-white">Agri<span class="text-emerald-400">Connect</span></span>
+        <span class="block text-[9px] font-bold tracking-widest text-emerald-400/80 uppercase">Secure Role-Based Portal Gateway</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-xs">
+      <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-lg border border-emerald-700 bg-emerald-950/60 text-emerald-300 font-bold">ಕನ್ನಡ</button>
+      <a href="/" class="text-gray-400 hover:text-white transition flex items-center gap-1">&larr; Back to Public Website</a>
+    </div>
+  </header>
+
+  <!-- Student Credit Strip -->
+  <div class="bg-emerald-950/90 text-emerald-300 text-xs py-2 px-4 text-center font-semibold border-b border-emerald-800/40">
+    Developed by: <strong class="text-white underline decoration-lime-400 decoration-2">Varsha Patil</strong> &bull; Six-Role Multi-Tenant Access Control & RBAC
+  </div>
+
+  <!-- Role Selector Cards Hub -->
+  <main class="max-w-7xl mx-auto px-4 py-10 flex-1 flex flex-col justify-center space-y-8">
+    <div class="text-center max-w-2xl mx-auto space-y-2">
+      <span class="text-xs font-bold uppercase tracking-widest text-lime-400">Authentication Gateway</span>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight">Select Your Platform Role</h1>
+      <p class="text-xs sm:text-sm text-gray-300">Choose your assigned workspace to access your dedicated management portal.</p>
+    </div>
+
+    <!-- 6 Role Selector Cards (2 rows of 3) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- Card 1: Farmer -->
+      <a href="/portal/farmer" class="bg-gradient-to-b from-white/10 to-white/5 border border-white/10 hover:border-emerald-500 rounded-3xl p-6 flex flex-col justify-between group transform hover:-translate-y-1.5 transition-all shadow-xl">
+        <div class="space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">🌾</div>
+          <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition">1. Farmer</h3>
+          <p class="text-xs text-gray-300 leading-relaxed">Book drones & sprayers on demand, manage community group bookings, track live SSE status, and download tax invoices.</p>
+        </div>
+        <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-emerald-400">
+          <span>Farmer Login & Register</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <!-- Card 2: Equipment Owner -->
+      <a href="/portal/owner" class="bg-gradient-to-b from-white/10 to-white/5 border border-white/10 hover:border-amber-500 rounded-3xl p-6 flex flex-col justify-between group transform hover:-translate-y-1.5 transition-all shadow-xl">
+        <div class="space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">🚜</div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-400 transition">2. Equipment Owner</h3>
+          <p class="text-xs text-gray-300 leading-relaxed">List and manage machinery fleet, set acre/hourly rates, lock calendar slots, dispatch pilots, and withdraw bank payouts.</p>
+        </div>
+        <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-amber-400">
+          <span>Owner Login & KYC</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <!-- Card 3: Operator / Pilot -->
+      <a href="/portal/operator" class="bg-gradient-to-b from-white/10 to-white/5 border border-white/10 hover:border-sky-500 rounded-3xl p-6 flex flex-col justify-between group transform hover:-translate-y-1.5 transition-all shadow-xl">
+        <div class="space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">🎮</div>
+          <h3 class="text-xl font-bold text-white group-hover:text-sky-400 transition">3. Pilot & Operator</h3>
+          <p class="text-xs text-gray-300 leading-relaxed">Inspect assigned spray jobs, log start/finish photo proofs, record chemical/water dosages, and view daily earnings.</p>
+        </div>
+        <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-sky-400">
+          <span>Pilot Login</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <!-- Card 4: Agri-Input Dealer / Krishi Kendra -->
+      <a href="/portal/dealer" class="bg-gradient-to-b from-white/10 to-white/5 border border-white/10 hover:border-teal-500 rounded-3xl p-6 flex flex-col justify-between group transform hover:-translate-y-1.5 transition-all shadow-xl">
+        <div class="space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-teal-500/20 text-teal-400 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">🏪</div>
+          <h3 class="text-xl font-bold text-white group-hover:text-teal-400 transition">4. Agri-Input Dealer</h3>
+          <p class="text-xs text-gray-300 leading-relaxed">Manage Krishi Kendra inventory, supply CIBRC spray chemicals, nozzles & spares, and fulfill incoming farmer orders.</p>
+        </div>
+        <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-teal-400">
+          <span>Dealer Portal & Inventory</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <!-- Card 5: Agriculture Extension Officer & Drone Inspector -->
+      <a href="/portal/officer" class="bg-gradient-to-b from-white/10 to-white/5 border border-white/10 hover:border-blue-500 rounded-3xl p-6 flex flex-col justify-between group transform hover:-translate-y-1.5 transition-all shadow-xl">
+        <div class="space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">📋</div>
+          <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition">5. Extension Officer</h3>
+          <p class="text-xs text-gray-300 leading-relaxed">Audit field spray droplet density, verify DGCA drone compliance, issue quality certificates, and sanction farmer subsidies.</p>
+        </div>
+        <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-blue-400">
+          <span>Officer Audit Portal</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <!-- Card 6: Platform Admin -->
+      <a href="/portal/admin" class="bg-gradient-to-b from-white/10 to-white/5 border border-white/10 hover:border-purple-500 rounded-3xl p-6 flex flex-col justify-between group transform hover:-translate-y-1.5 transition-all shadow-xl">
+        <div class="space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">🛡️</div>
+          <h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition">6. Administrator</h3>
+          <p class="text-xs text-gray-300 leading-relaxed">Full system governance: approve equipment, audit logs, resolve farmer disputes, backup DB, and inspect Python forecasts.</p>
+        </div>
+        <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-purple-400">
+          <span>Admin Login</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Demo Credentials Helper Panel (Can be toggled) -->
+    <div class="bg-black/40 border border-emerald-800/60 rounded-2xl p-6 max-w-6xl mx-auto w-full space-y-3">
+      <div class="flex items-center justify-between border-b border-emerald-900/60 pb-2">
+        <span class="text-xs font-bold text-lime-400 uppercase tracking-wider flex items-center gap-1.5">
+          <span>🔑</span> Quick Demo Accounts Helper (Examiner & Viva Testing – All 6 Roles)
+        </span>
+        <button id="toggle-demo-btn" class="text-[11px] text-gray-400 hover:text-white">Hide Panel</button>
+      </div>
+
+      <div id="demo-credentials-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+        <!-- Role 1: Farmer -->
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <span class="font-bold text-emerald-400 block">1. Farmer</span>
+          <div>User: <strong class="text-white font-mono">farmer1</strong></div>
+          <div>Pass: <strong class="text-white font-mono">Farmer@123</strong></div>
+          <a href="/portal/farmer?demo=1" class="text-[10px] text-lime-400 hover:underline block pt-1">Auto-Fill &rarr;</a>
+        </div>
+
+        <!-- Role 2: Owner -->
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <span class="font-bold text-amber-400 block">2. Owner</span>
+          <div>User: <strong class="text-white font-mono">owner1</strong></div>
+          <div>Pass: <strong class="text-white font-mono">Owner@123</strong></div>
+          <a href="/portal/owner?demo=1" class="text-[10px] text-amber-400 hover:underline block pt-1">Auto-Fill &rarr;</a>
+        </div>
+
+        <!-- Role 3: Operator -->
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <span class="font-bold text-sky-400 block">3. Operator</span>
+          <div>User: <strong class="text-white font-mono">operator1</strong></div>
+          <div>Pass: <strong class="text-white font-mono">Operator@123</strong></div>
+          <a href="/portal/operator?demo=1" class="text-[10px] text-sky-400 hover:underline block pt-1">Auto-Fill &rarr;</a>
+        </div>
+
+        <!-- Role 4: Dealer -->
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <span class="font-bold text-teal-400 block">4. Dealer</span>
+          <div>User: <strong class="text-white font-mono">dealer1</strong></div>
+          <div>Pass: <strong class="text-white font-mono">Dealer@123</strong></div>
+          <a href="/portal/dealer?demo=1" class="text-[10px] text-teal-400 hover:underline block pt-1">Auto-Fill &rarr;</a>
+        </div>
+
+        <!-- Role 5: Officer -->
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <span class="font-bold text-blue-400 block">5. Officer</span>
+          <div>User: <strong class="text-white font-mono">officer1</strong></div>
+          <div>Pass: <strong class="text-white font-mono">Officer@123</strong></div>
+          <a href="/portal/officer?demo=1" class="text-[10px] text-blue-400 hover:underline block pt-1">Auto-Fill &rarr;</a>
+        </div>
+
+        <!-- Role 6: Admin -->
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <span class="font-bold text-purple-400 block">6. Admin</span>
+          <div>User: <strong class="text-white font-mono">admin</strong></div>
+          <div>Pass: <strong class="text-white font-mono">Admin@123</strong></div>
+          <a href="/portal/admin?demo=1" class="text-[10px] text-purple-400 hover:underline block pt-1">Auto-Fill &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Portal Footer with Student Credit -->
+  <footer class="border-t border-slate-900 bg-black/60 px-6 py-4 text-center text-xs text-gray-500">
+    AgriConnect Portal Gateway &bull; Developed by: <strong class="text-gray-300">Varsha Patil</strong>
+  </footer>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/toast.js"></script>
+  <script>
+    document.getElementById('toggle-demo-btn').addEventListener('click', () => {
+      const grid = document.getElementById('demo-credentials-grid');
+      const isHidden = grid.classList.toggle('hidden');
+      document.getElementById('toggle-demo-btn').textContent = isHidden ? 'Show Panel' : 'Hide Panel';
+    });
+  </script>
+</body>
+</html>

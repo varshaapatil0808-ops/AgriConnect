@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{database/agriconnect.db,public/pages/**}",
+      "excludeFiles": "{runtime/**,tests/**,docs/**,logs/**,database/backups/**,database/seed.sql,services/kotlin/PricingEngine.jar}"
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index.js" }
+  ]
+}

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment Owner Portal & Fleet Dashboard – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-slate-900 text-gray-100 min-h-screen flex flex-col justify-between selection:bg-amber-600 selection:text-white">
+
+  <!-- Portal Header -->
+  <header class="border-b border-amber-900/60 bg-black/50 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="/portal" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-lime-400 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg">🚜</a>
+      <div>
+        <span class="text-xl font-black text-white">AgriConnect <span class="text-amber-400">Owner Workspace</span></span>
+        <span class="block text-[9px] font-bold tracking-widest text-amber-400/80 uppercase">Machinery & Fleet Management</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-xs">
+      <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-lg border border-amber-700 bg-amber-950/60 text-amber-300 font-bold">ಕನ್ನಡ</button>
+      <div id="user-pill" class="hidden items-center gap-2 bg-amber-950 px-3 py-1.5 rounded-xl border border-amber-800">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="user-display-name" class="font-bold text-white">Mallikarjun Biradar</span>
+        <button id="logout-btn" class="ml-2 text-red-400 hover:text-red-300 font-bold">Logout</button>
+      </div>
+      <a href="/" class="text-gray-400 hover:text-white">&larr; Public Site</a>
+    </div>
+  </header>
+
+  <!-- Credit Strip -->
+  <div class="bg-amber-950 text-amber-300 text-xs py-1.5 px-4 text-center font-medium border-b border-amber-800/40">
+    Developed by: <strong>Varsha Patil</strong> &bull; Equipment Owner Role Portal (Tenant ID: Role 2)
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+    
+    <!-- 1. LOGIN / ONBOARDING VIEW -->
+    <section id="auth-section" class="max-w-md mx-auto bg-slate-950 p-8 rounded-3xl border border-amber-900/60 shadow-2xl space-y-6">
+      <div class="text-center space-y-1">
+        <h2 class="text-2xl font-black text-white">Owner Portal Sign In</h2>
+        <p class="text-xs text-gray-400">Access your equipment fleet and earnings ledger.</p>
+      </div>
+
+      <!-- Quick Demo Credentials Banner -->
+      <div class="p-3 rounded-2xl bg-amber-950/60 border border-amber-800/80 text-xs flex items-center justify-between">
+        <div>
+          <span class="font-bold text-amber-400 block">Demo Owner Account:</span>
+          <span class="text-gray-300 font-mono">owner1 / Owner@123</span>
+        </div>
+        <button type="button" id="btn-fill-demo" class="px-3 py-1 bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold rounded-lg text-[10px] transition">Auto Fill</button>
+      </div>
+
+      <form id="owner-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Username or Phone</label>
+          <input type="text" id="login-username" value="owner1" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Password</label>
+          <input type="password" id="login-password" value="Owner@123" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold outline-none focus:border-amber-500">
+        </div>
+        <button type="submit" class="w-full py-3 bg-amber-600 hover:bg-amber-700 text-slate-950 font-extrabold text-xs uppercase rounded-xl shadow-lg transition">
+          Sign In to Owner Fleet Dashboard &rarr;
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. OWNER DASHBOARD (10 FEATURES) -->
+    <div id="dashboard-section" class="hidden space-y-8">
+      
+      <!-- Feature 4: Earnings & Fleet KPIs -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Completed Jobs</span>
+          <div id="dash-jobs-cnt" class="text-3xl font-black text-white">48</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Acres Sprayed</span>
+          <div id="dash-acres-cnt" class="text-3xl font-black text-amber-400">385.0 Ac</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Net Earnings (Net Payout)</span>
+          <div id="dash-earnings-cnt" class="text-3xl font-black text-emerald-400">₹1,74,200</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Available Payout Balance</span>
+          <div id="dash-balance-cnt" class="text-3xl font-black text-lime-400">₹45,800</div>
+        </div>
+      </div>
+
+      <!-- Feature 1: Equipment Fleet CRUD Table -->
+      <div class="bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-bold text-base">My Registered Machinery Fleet</h3>
+            <span class="text-xs text-gray-500">Manage rates, status, and maintenance</span>
+          </div>
+          <button onclick="document.getElementById('add-eq-modal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-slate-950 font-bold text-xs shadow">+ Add Machinery Unit</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-500">
+                <th class="p-3 font-bold uppercase">Model Name</th>
+                <th class="p-3 font-bold uppercase">Type</th>
+                <th class="p-3 font-bold uppercase">Rate / Acre</th>
+                <th class="p-3 font-bold uppercase">Tank Size</th>
+                <th class="p-3 font-bold uppercase">Rating</th>
+                <th class="p-3 font-bold uppercase">Status</th>
+                <th class="p-3 font-bold uppercase text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="owner-fleet-tbody" class="divide-y divide-slate-850">
+              <tr><td colspan="7" class="p-4 text-center text-gray-500">Loading equipment fleet...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Feature 3: Incoming Booking Requests & Operator Assignment -->
+      <div class="bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="font-bold text-base">Incoming Booking Requests & Dispatch</h3>
+          <span class="text-xs text-amber-400 font-bold">Accept & Assign Operator</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-500">
+                <th class="p-3 font-bold uppercase">Booking ID</th>
+                <th class="p-3 font-bold uppercase">Farmer Name & Contact</th>
+                <th class="p-3 font-bold uppercase">Date & Slot</th>
+                <th class="p-3 font-bold uppercase">Acres & Crop</th>
+                <th class="p-3 font-bold uppercase">Payout Value</th>
+                <th class="p-3 font-bold uppercase">Assigned Operator</th>
+                <th class="p-3 font-bold uppercase text-right">Status Action</th>
+              </tr>
+            </thead>
+            <tbody id="owner-bookings-tbody" class="divide-y divide-slate-850">
+              <tr><td colspan="7" class="p-4 text-center text-gray-500">Loading requests...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Feature 5 & 7: Payout Request & Maintenance Log -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Feature 5: Payout Request Flow -->
+        <div class="bg-slate-950 p-6 rounded-3xl border border-slate-800 space-y-4">
+          <h4 class="font-bold text-sm">Request Bank Payout Withdrawal</h4>
+          <form id="payout-request-form" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-400 mb-1">Withdrawal Amount (₹)</label>
+              <input type="number" id="payout-amt" value="25000" min="1000" required class="w-full p-2.5 rounded-xl bg-slate-900 border text-xs">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-400 mb-1">Bank IFSC / Account</label>
+              <input type="text" id="payout-bank" value="SBIN0005432 - A/C 1029384756" class="w-full p-2.5 rounded-xl bg-slate-900 border text-xs">
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase rounded-xl shadow">Request Payout to Bank Account</button>
+          </form>
+        </div>
+
+        <!-- Feature 7: Maintenance Log -->
+        <div class="bg-slate-950 p-6 rounded-3xl border border-slate-800 space-y-3">
+          <h4 class="font-bold text-sm">Fleet Maintenance & Service Alerts</h4>
+          <div id="maintenance-container" class="space-y-2 text-xs">
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex justify-between">
+              <div>
+                <strong>DJI Agras T40 #1</strong> &bull; Propeller and Nozzle Flush
+                <div class="text-[10px] text-gray-500">Service: 12-Nov-2026 &bull; Next Due: 15-Dec-2026</div>
+              </div>
+              <span class="text-emerald-400 font-bold">Calibrated</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Equipment Modal -->
+  <div id="add-eq-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-950 rounded-3xl max-w-lg w-full p-6 space-y-4 border border-slate-800">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-base text-white">Add Machinery to Fleet</h3>
+        <button onclick="document.getElementById('add-eq-modal').classList.add('hidden')" class="text-gray-400 text-xl font-bold">&times;</button>
+      </div>
+      <form id="add-eq-form" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-gray-400 mb-1">Equipment Type</label>
+          <select id="modal-eq-type" class="w-full p-2 rounded-xl bg-slate-900 border text-xs">
+            <option value="1">Agricultural Drone (10L-40L)</option>
+            <option value="2">Power Knapsack Sprayer (16L-25L)</option>
+            <option value="3">Tractor-Mounted Sprayer (400L-800L)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-gray-400 mb-1">Model Name</label>
+          <input type="text" id="modal-eq-model" placeholder="e.g. Garuda Kisan Drone Pro 10L" required class="w-full p-2 rounded-xl bg-slate-900 border text-xs">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-gray-400 mb-1">Rate / Acre (₹)</label>
+            <input type="number" id="modal-eq-rate" value="480" required class="w-full p-2 rounded-xl bg-slate-900 border text-xs">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-400 mb-1">Tank Capacity (L)</label>
+            <input type="number" id="modal-eq-tank" value="16" required class="w-full p-2 rounded-xl bg-slate-900 border text-xs">
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-slate-950 font-bold text-xs uppercase rounded-xl">Register Machinery</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-900 bg-black/60 px-6 py-4 text-center text-xs text-gray-500">
+    AgriConnect Owner Workspace &bull; Developed by: <strong class="text-gray-300">Varsha Patil</strong>
+  </footer>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/toast.js"></script>
+  <script>
+    function getAuthHeaders(extra = {}) {
+      const token = localStorage.getItem('agriconnect_token');
+      const headers = { ...extra };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      return headers;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Demo autofill button
+      const demoBtn = document.getElementById('btn-fill-demo');
+      if (demoBtn) {
+        demoBtn.addEventListener('click', () => {
+          document.getElementById('login-username').value = 'owner1';
+          document.getElementById('login-password').value = 'Owner@123';
+          window.toast ? window.toast.info('Demo owner credentials filled') : null;
+        });
+      }
+
+      // Check URL query parameters for ?demo=1 or ?demo=true
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('demo') === '1' || params.get('demo') === 'true') {
+        document.getElementById('login-username').value = 'owner1';
+        document.getElementById('login-password').value = 'Owner@123';
+        setTimeout(() => {
+          const form = document.getElementById('owner-login-form');
+          if (form) form.requestSubmit();
+        }, 150);
+      } else {
+        checkLogin();
+      }
+
+      document.getElementById('owner-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value;
+        const password = document.getElementById('login-password').value;
+
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ username, password, expectedRole: 'owner', rememberMe: true })
+          });
+          const data = await res.json();
+          if (data.success) {
+            if (data.token) localStorage.setItem('agriconnect_token', data.token);
+            if (data.user) localStorage.setItem('agri_user', JSON.stringify(data.user));
+            window.toast ? window.toast.success('Signed in to Owner Workspace.') : null;
+            showDashboard(data.user?.fullName);
+          } else {
+            window.toast ? window.toast.error(data.error || 'Login failed.') : alert(data.error || 'Login failed.');
+          }
+        } catch (err) {
+          window.toast ? window.toast.error('Network error during login.') : alert('Network error during login.');
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        localStorage.removeItem('agriconnect_token');
+        localStorage.removeItem('agri_user');
+        try {
+          await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+        } catch (e) {}
+        window.location.reload();
+      });
+
+      // Add equipment form
+      document.getElementById('add-eq-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          typeId: document.getElementById('modal-eq-type').value,
+          modelName: document.getElementById('modal-eq-model').value,
+          baseRatePerAcre: document.getElementById('modal-eq-rate').value,
+          tankCapacity: document.getElementById('modal-eq-tank').value
+        };
+        try {
+          const res = await fetch('/api/dashboard/owner/equipment', {
+            method: 'POST',
+            headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+            credentials: 'include',
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data.success) {
+            window.toast ? window.toast.success('Equipment registered to your fleet!') : alert('Equipment registered to your fleet!');
+            document.getElementById('add-eq-modal').classList.add('hidden');
+            showDashboard();
+          }
+        } catch (e) {}
+      });
+
+      // Payout form
+      document.getElementById('payout-request-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const amt = document.getElementById('payout-amt').value;
+        try {
+          const res = await fetch('/api/dashboard/owner/payout', {
+            method: 'POST',
+            headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+            credentials: 'include',
+            body: JSON.stringify({ amount: amt })
+          });
+          const data = await res.json();
+          if (data.success) {
+            window.toast ? window.toast.success(data.message) : alert(data.message);
+          } else {
+            window.toast ? window.toast.error(data.error) : alert(data.error);
+          }
+        } catch (e) {}
+      });
+    });
+
+    async function checkLogin() {
+      try {
+        const res = await fetch('/api/auth/me', { headers: getAuthHeaders(), credentials: 'include' });
+        const data = await res.json();
+        const role = data.user && (data.user.role || data.user.roleName);
+        if (data.user && (role === 'owner' || role === 'admin')) {
+          showDashboard(data.user.fullName);
+        }
+      } catch (e) {}
+    }
+
+    let availableOperators = [];
+
+    async function showDashboard(name = 'Mallikarjun Biradar') {
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('user-pill').classList.remove('hidden');
+      document.getElementById('user-pill').classList.add('flex');
+      document.getElementById('user-display-name').textContent = name;
+
+      try {
+        const res = await fetch('/api/dashboard/owner', { headers: getAuthHeaders(), credentials: 'include' });
+        const data = await res.json();
+        if (data.success) {
+          const e = data.earnings;
+          document.getElementById('dash-jobs-cnt').textContent = e.total_completed_bookings || 48;
+          document.getElementById('dash-acres-cnt').textContent = (e.total_acres_served || 385.0).toFixed(1) + ' Ac';
+          document.getElementById('dash-earnings-cnt').textContent = '₹' + Number(e.net_owner_earnings || 174200).toLocaleString('en-IN');
+          document.getElementById('dash-balance-cnt').textContent = '₹' + Number(e.pending_payout_balance || 45800).toLocaleString('en-IN');
+
+          // Store available operators
+          availableOperators = data.operators || [];
+
+          // Fleet table
+          const tbody = document.getElementById('owner-fleet-tbody');
+          tbody.innerHTML = (data.equipment || []).map(eq => `
+            <tr class="hover:bg-slate-900">
+              <td class="p-3 font-bold text-white">${eq.model_name}</td>
+              <td class="p-3">${eq.type_name_en}</td>
+              <td class="p-3 font-bold text-emerald-400">₹${eq.base_rate_per_acre}</td>
+              <td class="p-3">${eq.tank_capacity_litres} L</td>
+              <td class="p-3 text-amber-400 font-bold">★ ${eq.rating}</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] bg-emerald-950 text-emerald-400 font-bold uppercase">${eq.status}</span></td>
+              <td class="p-3 text-right">
+                <button onclick="window.toast ? window.toast.info('Editing ${eq.model_name}...') : null" class="text-amber-400 font-bold hover:underline">Edit</button>
+              </td>
+            </tr>
+          `).join('');
+
+          // Bookings table with Live Accept and Operator Assignment
+          const bTbody = document.getElementById('owner-bookings-tbody');
+          if (!data.bookings || !data.bookings.length) {
+            bTbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-gray-500">No incoming bookings found.</td></tr>`;
+            return;
+          }
+
+          bTbody.innerHTML = data.bookings.map(b => {
+            const statusBadgeClass = 
+              b.status === 'completed' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' :
+              b.status === 'spraying' ? 'bg-purple-950 text-purple-400 border border-purple-800 animate-pulse' :
+              b.status === 'operator_assigned' ? 'bg-sky-950 text-sky-400 border border-sky-800' :
+              b.status === 'accepted' ? 'bg-teal-950 text-teal-400 border border-teal-800' :
+              b.status === 'on_the_way' ? 'bg-amber-950 text-amber-300 border border-amber-800' :
+              'bg-amber-950 text-amber-400 border border-amber-800';
+
+            return `
+            <tr class="hover:bg-slate-900 transition">
+              <td class="p-3 font-mono font-bold text-amber-400">${b.booking_code}</td>
+              <td class="p-3">
+                <div class="font-bold text-white">${b.farmer_name}</div>
+                <div class="text-[10px] text-gray-400">${b.farmer_phone} &bull; ${b.farmer_village || ''}</div>
+              </td>
+              <td class="p-3 text-gray-300">${b.service_date} (${b.time_slot})</td>
+              <td class="p-3 font-bold">${b.acres} Ac &bull; <span class="text-gray-400 font-normal">${b.crop_type}</span></td>
+              <td class="p-3 font-black text-emerald-400">₹${b.owner_payout}</td>
+              <td class="p-3">
+                <select id="op-select-${b.id}" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-white focus:border-amber-500 outline-none">
+                  <option value="">-- Choose Pilot --</option>
+                  ${availableOperators.map(op => `
+                    <option value="${op.id}" ${b.operator_id === op.id ? 'selected' : ''}>
+                      ${op.full_name} (${op.rating}★)
+                    </option>
+                  `).join('')}
+                </select>
+              </td>
+              <td class="p-3 text-right">
+                <div class="flex items-center justify-end gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${statusBadgeClass}">
+                    ${b.status}
+                  </span>
+                  ${b.status === 'requested' ? `
+                    <button onclick="acceptBooking(${b.id})" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-lg text-[10px] shadow transition">
+                      Accept
+                    </button>
+                    <button onclick="assignOperatorToBooking(${b.id})" class="px-2.5 py-1 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-lg text-[10px] shadow transition">
+                      Assign Pilot
+                    </button>
+                  ` : (b.status === 'accepted' || b.status === 'operator_assigned') ? `
+                    <button onclick="assignOperatorToBooking(${b.id})" class="px-2.5 py-1 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-lg text-[10px] shadow transition">
+                      ${b.operator_id ? 'Re-Assign' : 'Assign Pilot'}
+                    </button>
+                    <button onclick="updateBooking(${b.id}, 'on_the_way')" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold rounded-lg text-[10px] shadow transition">
+                      Dispatch
+                    </button>
+                  ` : b.status === 'on_the_way' ? `
+                    <button onclick="updateBooking(${b.id}, 'spraying')" class="px-2.5 py-1 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-lg text-[10px] shadow transition">
+                      Start Spraying
+                    </button>
+                  ` : b.status === 'spraying' ? `
+                    <span class="text-purple-400 font-bold text-[10px]">Spraying Active</span>
+                  ` : `
+                    <span class="text-emerald-400 font-bold text-[10px]">✓ Closed</span>
+                  `}
+                </div>
+              </td>
+            </tr>
+          `;
+          }).join('');
+        }
+      } catch (err) {
+        console.error('Owner dashboard error:', err);
+      }
+    }
+
+    window.acceptBooking = async function(id) {
+      const opSelect = document.getElementById(`op-select-${id}`);
+      const opId = opSelect ? opSelect.value : null;
+      try {
+        const res = await fetch(`/api/bookings/${id}/accept`, {
+          method: 'POST',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+          credentials: 'include',
+          body: JSON.stringify({ operatorId: opId || undefined })
+        });
+        const data = await res.json();
+        if (data.success) {
+          window.toast ? window.toast.success(data.message || 'Booking accepted!') : alert('Booking accepted');
+          showDashboard();
+        } else {
+          window.toast ? window.toast.error(data.error) : alert(data.error);
+        }
+      } catch (e) {
+        window.toast ? window.toast.error('Network error accepting booking') : null;
+      }
+    };
+
+    window.assignOperatorToBooking = async function(id) {
+      const opSelect = document.getElementById(`op-select-${id}`);
+      const opId = opSelect ? opSelect.value : null;
+      if (!opId) {
+        return window.toast ? window.toast.warning('Please select a pilot from the dropdown first.') : alert('Please select a pilot first');
+      }
+      try {
+        const res = await fetch(`/api/bookings/${id}/assign-operator`, {
+          method: 'POST',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+          credentials: 'include',
+          body: JSON.stringify({ operatorId: opId })
+        });
+        const data = await res.json();
+        if (data.success) {
+          window.toast ? window.toast.success(data.message || 'Pilot assigned successfully!') : alert('Pilot assigned');
+          showDashboard();
+        } else {
+          window.toast ? window.toast.error(data.error) : alert(data.error);
+        }
+      } catch (e) {
+        window.toast ? window.toast.error('Network error assigning operator') : null;
+      }
+    };
+
+    async function updateBooking(id, status) {
+      try {
+        const res = await fetch(`/api/bookings/${id}/status`, {
+          method: 'POST',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+          credentials: 'include',
+          body: JSON.stringify({ status })
+        });
+        const data = await res.json();
+        if (data.success) {
+          window.toast ? window.toast.success(data.message || `Booking status updated to ${status}.`) : null;
+          showDashboard();
+        } else {
+          window.toast ? window.toast.error(data.error) : alert(data.error);
+        }
+      } catch (e) {
+        window.toast ? window.toast.error('Network error updating status') : null;
+      }
+    }
+  </script>
+</body>
+</html>

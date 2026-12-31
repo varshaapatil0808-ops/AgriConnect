@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal & Operations Cockpit – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <script src="/vendor/chart.min.js"></script>
+</head>
+<body class="bg-slate-950 text-gray-100 min-h-screen flex flex-col justify-between selection:bg-purple-600 selection:text-white">
+
+  <!-- Admin Header -->
+  <header class="border-b border-purple-900/50 bg-black/70 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <a href="/portal" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 via-indigo-500 to-emerald-400 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg">🛡️</a>
+      <div>
+        <span class="text-xl font-black text-white">AgriConnect <span class="text-purple-400">Admin Cockpit</span></span>
+        <span class="block text-[9px] font-bold tracking-widest text-purple-400/80 uppercase">Root Operations & Platform Telemetry</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-xs">
+      <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-lg border border-purple-700 bg-purple-950/60 text-purple-300 font-bold hover:bg-purple-900 transition">ಕನ್ನಡ</button>
+      <div id="user-pill" class="hidden items-center gap-2 bg-purple-950/90 px-3 py-1.5 rounded-xl border border-purple-800">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="user-display-name" class="font-bold text-white">Root Administrator</span>
+        <button id="logout-btn" class="ml-2 text-rose-400 hover:text-rose-300 font-bold">Logout</button>
+      </div>
+      <a href="/" class="text-gray-400 hover:text-white transition">&larr; Public Site</a>
+    </div>
+  </header>
+
+  <!-- Credit Strip -->
+  <div class="bg-purple-950/70 text-purple-300 text-xs py-1.5 px-4 text-center font-medium border-b border-purple-900/40">
+    Developed by: <strong>Varsha Patil</strong> &bull; System Administrator Portal (Tenant ID: Role 4)
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+
+    <!-- 1. ADMIN LOGIN VIEW -->
+    <section id="auth-section" class="max-w-md mx-auto bg-slate-900/90 p-8 rounded-3xl border border-purple-900/60 shadow-2xl space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-purple-950 border border-purple-700/60 flex items-center justify-center text-3xl shadow-inner">
+          🔒
+        </div>
+        <h2 class="text-2xl font-black text-white">Platform Administrator Login</h2>
+        <p class="text-xs text-gray-400">Strict Multi-Tenant Control Panel & System Governance</p>
+      </div>
+
+      <div class="bg-purple-950/40 border border-purple-800/40 rounded-2xl p-3 text-xs text-purple-300 flex items-center justify-between">
+        <div>
+          <span class="font-bold block">Demo Credentials:</span>
+          <span class="text-gray-300 font-mono">admin / Admin@123</span>
+        </div>
+        <button type="button" id="btn-fill-demo" class="px-3 py-1 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-lg text-[10px] transition">Auto Fill</button>
+      </div>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Admin Username</label>
+          <input type="text" id="login-username" value="admin" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-semibold outline-none focus:border-purple-500 text-white">
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-1">
+            <label class="block text-xs font-bold text-gray-400 uppercase">Password</label>
+            <button type="button" id="toggle-pwd-btn" class="text-[11px] text-purple-400 hover:underline">Show</button>
+          </div>
+          <input type="password" id="login-password" value="Admin@123" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-semibold outline-none focus:border-purple-500 text-white">
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-gray-400">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="remember-me" checked class="rounded border-slate-700 text-purple-600 focus:ring-0">
+            <span>Remember session</span>
+          </label>
+          <button type="button" id="forgot-pwd-btn" class="text-purple-400 hover:underline">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-lg transition">
+          Authenticate Admin Console &rarr;
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. ADMIN DASHBOARD (10 COMPREHENSIVE FEATURES) -->
+    <div id="dashboard-section" class="hidden space-y-8">
+
+      <!-- Feature 1: System Architecture Health & Microservices Telemetry -->
+      <div class="bg-slate-900/80 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
+          <div>
+            <h3 class="font-bold text-base text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+              Feature 1: Polyglot Microservices Health & Status
+            </h3>
+            <p class="text-xs text-gray-400">Real-time status of Node.js Gateway, Python Analytics, Kotlin Engine, & SQLite Database</p>
+          </div>
+          <button id="refresh-health-btn" class="px-3 py-1.5 rounded-xl bg-purple-950 hover:bg-purple-900 border border-purple-800 text-purple-300 text-xs font-bold transition">
+            🔄 Refresh Status
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="health-grid">
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-gray-400 uppercase font-bold block">Node.js Gateway</span>
+              <span class="text-sm font-black text-emerald-400" id="status-node">Port 3000 &bull; Online</span>
+            </div>
+            <span class="text-2xl">🟢</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-gray-400 uppercase font-bold block">Python Analytics</span>
+              <span class="text-sm font-black text-emerald-400" id="status-python">Port 5001 &bull; Active</span>
+            </div>
+            <span class="text-2xl">🐍</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-gray-400 uppercase font-bold block">Kotlin Pricing Engine</span>
+              <span class="text-sm font-black text-emerald-400" id="status-kotlin">Port 5002 &bull; Active</span>
+            </div>
+            <span class="text-2xl">⚡</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-gray-400 uppercase font-bold block">SQLite Storage</span>
+              <span class="text-sm font-black text-emerald-400" id="status-db">WAL Mode &bull; Healthy</span>
+            </div>
+            <span class="text-2xl">💾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 2: High-Level Platform KPIs -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Total Platform Bookings</span>
+          <div id="kpi-bookings" class="text-3xl font-black text-white">2,150</div>
+          <span class="text-[10px] text-emerald-400 font-semibold">+18.4% Kharif Season</span>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Total Acres Sprayed</span>
+          <div id="kpi-acres" class="text-3xl font-black text-emerald-400">18,420 Ac</div>
+          <span class="text-[10px] text-gray-400">Coverage across 12 Taluks</span>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Gross Platform Volume</span>
+          <div id="kpi-revenue" class="text-3xl font-black text-purple-400">₹72,40,000</div>
+          <span class="text-[10px] text-gray-400">100% processed without default</span>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 space-y-1">
+          <span class="text-[10px] text-gray-400 uppercase font-bold">Admin Platform Fee</span>
+          <div id="kpi-commission" class="text-3xl font-black text-amber-400">₹7,24,000</div>
+          <span class="text-[10px] text-amber-400/80 font-semibold">10% Platform Take Rate</span>
+        </div>
+      </div>
+
+      <!-- Feature 3: Interactive Visual Trends (Chart.js) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-slate-900/80 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-white">Monthly Platform Booking Volumes</h4>
+            <span class="text-[11px] text-purple-400 font-semibold">18-Month Trajectory</span>
+          </div>
+          <div class="h-64 relative w-full">
+            <canvas id="monthlyBookingsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/80 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-white">Equipment Category Share & Demand</h4>
+            <span class="text-[11px] text-emerald-400 font-semibold">Drone vs Tractor vs Knapsack</span>
+          </div>
+          <div class="h-64 relative w-full">
+            <canvas id="equipmentShareChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 4: User Management & Role Governance -->
+      <div class="bg-slate-900/80 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-bold text-base text-white">Feature 4: User Directory & Access Control</h3>
+            <span class="text-xs text-gray-400">Manage 470+ registered Farmers, Owners, Operators, and Admins</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="user-search-input" placeholder="Search user by name/phone..." class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-purple-500">
+            <select id="user-role-filter" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+              <option value="all">All Roles</option>
+              <option value="farmer">Farmer</option>
+              <option value="owner">Owner</option>
+              <option value="operator">Operator</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-400">
+                <th class="p-3 uppercase">ID</th>
+                <th class="p-3 uppercase">Full Name</th>
+                <th class="p-3 uppercase">Role</th>
+                <th class="p-3 uppercase">Phone / Contact</th>
+                <th class="p-3 uppercase">Status</th>
+                <th class="p-3 uppercase">Joined</th>
+                <th class="p-3 uppercase text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="user-table-body" class="divide-y divide-slate-800/60 font-medium">
+              <!-- Seeded rows populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Feature 5: Equipment Approvals & Verification Queue -->
+      <div class="bg-slate-900/80 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-bold text-base text-white">Feature 5: Machinery Inspection & Approval Queue</h3>
+            <span class="text-xs text-gray-400">Verify specifications, safety certificates, and operating rates</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-950 border border-amber-800 text-amber-300 text-xs font-bold">2 Pending Reviews</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-400">
+                <th class="p-3 uppercase">Machinery Model</th>
+                <th class="p-3 uppercase">Type</th>
+                <th class="p-3 uppercase">Owner / Vendor</th>
+                <th class="p-3 uppercase">Base Rate</th>
+                <th class="p-3 uppercase">Tank / Fuel</th>
+                <th class="p-3 uppercase">Status</th>
+                <th class="p-3 uppercase text-right">Decision</th>
+              </tr>
+            </thead>
+            <tbody id="equipment-approval-body" class="divide-y divide-slate-800/60 font-medium">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Feature 6: Platform Live Bookings & Dispute Resolution -->
+      <div class="bg-slate-900/80 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-bold text-base text-white">Feature 6: Platform-Wide Bookings & Dispute Resolution</h3>
+            <span class="text-xs text-gray-400">Inspect 2,150+ spray missions, filter statuses, and arbitrate dispute claims</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="booking-status-filter" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+              <option value="all">All Statuses</option>
+              <option value="completed">Completed</option>
+              <option value="spraying">In Progress / Spraying</option>
+              <option value="requested">Requested</option>
+              <option value="disputed">Disputed Tickets</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-400">
+                <th class="p-3 uppercase">Code</th>
+                <th class="p-3 uppercase">Farmer</th>
+                <th class="p-3 uppercase">Equipment</th>
+                <th class="p-3 uppercase">Date & Slot</th>
+                <th class="p-3 uppercase">Acres</th>
+                <th class="p-3 uppercase">Amount</th>
+                <th class="p-3 uppercase">Status</th>
+                <th class="p-3 uppercase text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-bookings-body" class="divide-y divide-slate-800/60 font-medium">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Feature 7: Owner Payout Disbursement Queue -->
+      <div class="bg-slate-900/80 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-bold text-base text-white">Feature 7: Fleet Owner Payout Disbursement</h3>
+            <span class="text-xs text-gray-400">Direct Bank Settlement for Completed Agricultural Spraying</span>
+          </div>
+          <span class="text-xs text-purple-400 font-bold" id="pending-payouts-count">Pending Requests</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-400">
+                <th class="p-3 uppercase">Owner Name</th>
+                <th class="p-3 uppercase">Business / Farm</th>
+                <th class="p-3 uppercase">Amount</th>
+                <th class="p-3 uppercase">Bank Details</th>
+                <th class="p-3 uppercase">Requested Date</th>
+                <th class="p-3 uppercase">Status</th>
+                <th class="p-3 uppercase text-right">Process</th>
+              </tr>
+            </thead>
+            <tbody id="payouts-table-body" class="divide-y divide-slate-800/60 font-medium">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Feature 8: Dynamic Pricing & Commission Configuration -->
+      <div class="bg-slate-900/80 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="font-bold text-base text-white">Feature 8: Dynamic Pricing Engine & Commission Policy</h3>
+          <span class="text-xs text-gray-400">Live variables driving the Kotlin (Port 5002) pricing algorithm</span>
+        </div>
+
+        <form id="policy-form" class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="space-y-1">
+            <label class="block text-xs font-bold text-gray-400 uppercase">Platform Take-Rate (%)</label>
+            <input type="number" id="policy-commission" value="10" min="2" max="25" step="0.5" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white outline-none focus:border-purple-500">
+            <span class="text-[10px] text-gray-500">Current platform fee deducted from gross job cost</span>
+          </div>
+          <div class="space-y-1">
+            <label class="block text-xs font-bold text-gray-400 uppercase">GST Rate (%)</label>
+            <input type="number" id="policy-gst" value="18" readonly class="w-full px-4 py-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-sm font-bold text-gray-400 cursor-not-allowed">
+            <span class="text-[10px] text-gray-500">Statutory Agricultural Service Tax (CGST 9% + SGST 9%)</span>
+          </div>
+          <div class="space-y-1">
+            <label class="block text-xs font-bold text-gray-400 uppercase">Group Booking Discount (%)</label>
+            <input type="number" id="policy-group" value="12" min="5" max="25" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white outline-none focus:border-purple-500">
+            <span class="text-[10px] text-gray-500">Tier discount for contiguous pooled acreage (>15 acres)</span>
+          </div>
+          <div class="sm:col-span-3 flex justify-end">
+            <button type="submit" class="px-6 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs uppercase rounded-xl shadow transition">
+              💾 Save Dynamic Pricing Policies
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Feature 9: Comprehensive Audit Log Viewer -->
+      <div class="bg-slate-900/80 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-bold text-base text-white">Feature 9: Security Audit & Traceability Log</h3>
+            <span class="text-xs text-gray-400">Immutable transaction log recording authentication, booking state changes, and pricing queries</span>
+          </div>
+          <span class="text-xs font-mono text-purple-400">Strict Compliance Standard</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-400 font-mono">
+                <th class="p-3 uppercase">Timestamp</th>
+                <th class="p-3 uppercase">User</th>
+                <th class="p-3 uppercase">Action</th>
+                <th class="p-3 uppercase">Entity</th>
+                <th class="p-3 uppercase">IP Address</th>
+                <th class="p-3 uppercase">Payload Details</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table-body" class="divide-y divide-slate-800/60 font-mono text-[11px]">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Feature 10: Reports & One-Click SQLite DB Backup -->
+      <div class="bg-slate-900/80 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="font-bold text-base text-white">Feature 10: Platform Export Reports & Disaster Recovery</h3>
+          <span class="text-xs text-gray-400">Generate CSV exports, executive summaries, and instantaneous SQLite snapshot backups</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">📊</span>
+              <div>
+                <h5 class="font-bold text-xs text-white">Python Analytics CSV Export</h5>
+                <p class="text-[10px] text-gray-400">Complete 2,150 booking records in CSV</p>
+              </div>
+            </div>
+            <a href="/api/reports/bookings-csv" target="_blank" class="block w-full text-center py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs rounded-xl shadow transition">
+              Download CSV Report &darr;
+            </a>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🖨️</span>
+              <div>
+                <h5 class="font-bold text-xs text-white">Executive Printable Summary</h5>
+                <p class="text-[10px] text-gray-400">Formatted HTML report with KPIs & trends</p>
+              </div>
+            </div>
+            <a href="/api/reports/summary-html" target="_blank" class="block w-full text-center py-2 bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs rounded-xl shadow transition">
+              Open Printable Report &nearr;
+            </a>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">💾</span>
+              <div>
+                <h5 class="font-bold text-xs text-white">Instant SQLite Backup</h5>
+                <p class="text-[10px] text-gray-400">Creates timestamped snapshot in /database/backups</p>
+              </div>
+            </div>
+            <button id="backup-db-btn" class="w-full py-2 bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow transition">
+              Trigger DB Backup Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer with Mandatory Student Credit -->
+  <footer class="bg-black border-t border-purple-950 text-gray-500 py-6 text-center text-xs space-y-2">
+    <div>
+      AgriConnect – Smart Agricultural Spraying Equipment Booking and Rental Platform &bull; Tagline: <em>"Connect &bull; Book &bull; Grow"</em>
+    </div>
+    <div class="text-purple-400 font-bold">
+      Developed by: Varsha Patil
+    </div>
+  </footer>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    let currentAdmin = null;
+
+    // Automatic Bearer and credentials interceptor for all /api calls
+    const _fetch = window.fetch;
+    window.fetch = function(url, opts = {}) {
+      const options = { ...opts, credentials: 'include' };
+      const token = localStorage.getItem('agriconnect_token');
+      if (token && typeof url === 'string' && url.startsWith('/api')) {
+        options.headers = { ...(options.headers || {}), 'Authorization': 'Bearer ' + token };
+      }
+      return _fetch(url, options);
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAuth();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('demo') === '1' || params.get('demo') === 'true') {
+        document.getElementById('login-username').value = 'admin';
+        document.getElementById('login-password').value = 'Admin@123';
+        setTimeout(() => {
+          const form = document.getElementById('admin-login-form');
+          if (form) form.requestSubmit();
+        }, 150);
+      } else {
+        checkActiveSession();
+      }
+    });
+
+    function initAuth() {
+      // Demo autofill
+      const demoBtn = document.getElementById('btn-fill-demo');
+      if (demoBtn) {
+        demoBtn.addEventListener('click', () => {
+          document.getElementById('login-username').value = 'admin';
+          document.getElementById('login-password').value = 'Admin@123';
+          showToast('Demo admin credentials filled', 'info');
+        });
+      }
+
+      // Show/Hide password
+      const pwdInput = document.getElementById('login-password');
+      const toggleBtn = document.getElementById('toggle-pwd-btn');
+      toggleBtn.addEventListener('click', () => {
+        if (pwdInput.type === 'password') {
+          pwdInput.type = 'text';
+          toggleBtn.innerText = 'Hide';
+        } else {
+          pwdInput.type = 'password';
+          toggleBtn.innerText = 'Show';
+        }
+      });
+
+      // Forgot password modal / alert
+      document.getElementById('forgot-pwd-btn').addEventListener('click', () => {
+        alert('AgriConnect Master Password Recovery:\nDefault demo recovery is active.\nOr login using default credentials: admin / Admin@123');
+      });
+
+      // Form submit
+      document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+          const data = await res.json();
+          if (data.success) {
+            const role = data.user.role || data.user.roleName;
+            if (role !== 'admin') {
+              showToast('Access denied: You do not have Platform Administrator privileges.', 'error');
+              return;
+            }
+            showToast('Admin authenticated successfully!', 'success');
+            if (data.token) localStorage.setItem('agriconnect_token', data.token);
+            if (data.user) localStorage.setItem('agri_user', JSON.stringify(data.user));
+            showDashboard(data.user);
+          } else {
+            showToast(data.error || 'Authentication failed', 'error');
+          }
+        } catch (err) {
+          showToast('Connection error connecting to backend gateway', 'error');
+        }
+      });
+
+      // Logout
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        localStorage.removeItem('agriconnect_token');
+        localStorage.removeItem('agri_user');
+        try {
+          await fetch('/api/auth/logout', { method: 'POST' });
+        } catch (e) {}
+        window.location.reload();
+      });
+    }
+
+    async function checkActiveSession() {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        const role = data.user && (data.user.role || data.user.roleName);
+        if (data.success && data.user && role === 'admin') {
+          showDashboard(data.user);
+        }
+      } catch (e) {
+        // Not logged in
+      }
+    }
+
+    function showDashboard(user) {
+      currentAdmin = user;
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('user-pill').classList.remove('hidden');
+      document.getElementById('user-pill').classList.add('flex');
+      document.getElementById('user-display-name').innerText = user.fullName || 'Varsha Patil (Admin)';
+
+      loadAdminData();
+      initAdminInteractions();
+    }
+
+    let allUsers = [];
+    let bookingsChartInstance = null;
+    let equipmentChartInstance = null;
+    let adminInteractionsBound = false;
+
+    async function loadAdminData() {
+      try {
+        const res = await fetch('/api/dashboard/admin');
+        const data = await res.json();
+        if (!data.success) {
+          showToast(data.error || 'Failed to fetch admin telemetry', 'error');
+          return;
+        }
+
+        // Render Telemetry & KPIs
+        if (data.kpis) {
+          document.getElementById('kpi-bookings').innerText = Number(data.kpis.totalBookings || data.kpis.total_bookings || 2150).toLocaleString('en-IN');
+          document.getElementById('kpi-acres').innerText = (Math.round((data.kpis.totalAcresSprayed || data.kpis.total_acres || 18420) * 10) / 10).toLocaleString('en-IN') + ' Ac';
+          document.getElementById('kpi-revenue').innerText = '₹' + Number(data.kpis.totalRevenue || data.kpis.total_revenue || 7240000).toLocaleString('en-IN');
+          document.getElementById('kpi-commission').innerText = '₹' + Number(data.kpis.platform_commission || Math.round((data.kpis.totalRevenue || data.kpis.total_revenue || 7240000) * 0.10)).toLocaleString('en-IN');
+        }
+
+        // Store & Render Users
+        allUsers = data.recentUsers || [];
+        applyUserFilter();
+
+        // Render Equipment Approvals
+        renderEquipmentQueue(data.pendingEquipment || []);
+
+        // Render Payouts
+        renderPayouts(data.pendingPayouts || []);
+
+        // Render Audit Logs
+        renderAuditLogs(data.auditLogs || []);
+
+        // Render Charts with live data
+        initCharts(data.monthlyTrends || [], data.equipmentDistribution || []);
+
+        // Check Health
+        updateHealthIndicators(data.systemHealth);
+
+        // Fetch bookings for live monitor
+        loadAdminBookings();
+
+      } catch (err) {
+        console.error(err);
+        showToast('Error loading administrative datasets', 'error');
+      }
+    }
+
+    function updateHealthIndicators(health) {
+      if (!health) return;
+      const nodeStatus = health.nodeServer?.status || health.nodeGateway?.status || 'Online';
+      const pyStatus = health.pythonService?.status || health.pythonAnalytics?.status || 'Offline';
+      const ktStatus = health.kotlinEngine?.status || health.kotlinPricing?.status || 'Offline';
+
+      const nodeEl = document.getElementById('status-node');
+      const pyEl = document.getElementById('status-python');
+      const ktEl = document.getElementById('status-kotlin');
+
+      if (nodeEl) nodeEl.innerText = `Port 3000 • ${nodeStatus === 'ok' ? 'Online' : nodeStatus}`;
+      if (pyEl) pyEl.innerText = `Port 5001 • ${pyStatus === 'ok' ? 'Online' : pyStatus}`;
+      if (ktEl) ktEl.innerText = `Port 5002 • ${ktStatus === 'ok' ? 'Online' : ktStatus}`;
+    }
+
+    function applyUserFilter() {
+      const roleFilter = document.getElementById('user-role-filter')?.value || 'all';
+      const searchTerm = (document.getElementById('user-search-input')?.value || '').toLowerCase().trim();
+      let filtered = allUsers;
+      if (roleFilter !== 'all') {
+        filtered = filtered.filter(u => (u.role_name || '').toLowerCase() === roleFilter.toLowerCase());
+      }
+      if (searchTerm) {
+        filtered = filtered.filter(u => 
+          (u.full_name || '').toLowerCase().includes(searchTerm) ||
+          (u.username || '').toLowerCase().includes(searchTerm) ||
+          (u.phone || '').includes(searchTerm)
+        );
+      }
+      renderUsers(filtered);
+    }
+
+    function renderUsers(users) {
+      const tbody = document.getElementById('user-table-body');
+      tbody.innerHTML = '';
+      if (!users.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-gray-500">No users found.</td></tr>`;
+        return;
+      }
+      users.forEach(u => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/50 transition';
+        const roleColor = u.role_name === 'admin' ? 'bg-purple-950 text-purple-400 border-purple-800' :
+                          u.role_name === 'owner' ? 'bg-amber-950 text-amber-400 border-amber-800' :
+                          u.role_name === 'operator' ? 'bg-sky-950 text-sky-400 border-sky-800' :
+                          'bg-emerald-950 text-emerald-400 border-emerald-800';
+        const isActive = (u.status === 'active');
+        tr.innerHTML = `
+          <td class="p-3 font-mono text-gray-400">#${u.id}</td>
+          <td class="p-3 font-bold text-white">${u.full_name || u.username}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full border text-[10px] uppercase font-bold ${roleColor}">${u.role_name}</span></td>
+          <td class="p-3 text-gray-300">${u.phone || 'N/A'}</td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isActive ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-red-950 text-red-400 border border-red-800'}">
+              ${u.status || 'active'}
+            </span>
+          </td>
+          <td class="p-3 text-gray-400">${new Date(u.created_at).toLocaleDateString('en-IN')}</td>
+          <td class="p-3 text-right">
+            <button onclick="toggleUserStatus(${u.id})" class="px-2.5 py-1 rounded-lg ${isActive ? 'bg-slate-800 hover:bg-slate-700 text-gray-300' : 'bg-emerald-700 hover:bg-emerald-600 text-white'} text-[10px] font-bold transition">
+              ${isActive ? 'Suspend' : 'Activate'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderEquipmentQueue(items) {
+      const tbody = document.getElementById('equipment-approval-body');
+      tbody.innerHTML = '';
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-gray-500">All equipment records currently verified and active.</td></tr>`;
+        return;
+      }
+      items.forEach(eq => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/50 transition';
+        const isApproved = (eq.status === 'active');
+        tr.innerHTML = `
+          <td class="p-3 font-bold text-white">${eq.model_name}</td>
+          <td class="p-3 text-gray-300">${eq.type_name || 'Sprayer'}</td>
+          <td class="p-3 text-gray-300">${eq.owner_name || 'Fleet Partner'}</td>
+          <td class="p-3 text-emerald-400 font-bold">₹${eq.base_rate_per_acre}/ac</td>
+          <td class="p-3 text-gray-400">${eq.tank_capacity_litres}L • ${eq.battery_or_fuel_type}</td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isApproved ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-amber-950 text-amber-400 border border-amber-800'}">
+              ${eq.status}
+            </span>
+          </td>
+          <td class="p-3 text-right space-x-1">
+            ${isApproved ? '<span class="text-xs text-emerald-400 font-bold">✓ Active</span>' : `<button onclick="approveEquipment(${eq.id})" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 text-[10px] font-bold">Approve</button>`}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderPayouts(payouts) {
+      const tbody = document.getElementById('payouts-table-body');
+      document.getElementById('pending-payouts-count').innerText = `${payouts.length} Requests Pending`;
+      tbody.innerHTML = '';
+      if (!payouts.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-gray-500">No pending owner payout requests.</td></tr>`;
+        return;
+      }
+      payouts.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/50 transition';
+        tr.innerHTML = `
+          <td class="p-3 font-bold text-white">${p.owner_name}</td>
+          <td class="p-3 text-gray-300">${p.business_name}</td>
+          <td class="p-3 font-black text-emerald-400 text-sm">₹${Number(p.amount).toLocaleString('en-IN')}</td>
+          <td class="p-3 font-mono text-gray-400">${p.bank_account_no} (${p.bank_ifsc})</td>
+          <td class="p-3 text-gray-400">${new Date(p.requested_at).toLocaleDateString('en-IN')}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-amber-950 text-amber-400 border border-amber-800 text-[10px] font-bold uppercase">Pending</span></td>
+          <td class="p-3 text-right">
+            <button onclick="approvePayout(${p.id})" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs shadow">Disburse &rarr;</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAuditLogs(logs) {
+      const tbody = document.getElementById('audit-table-body');
+      tbody.innerHTML = '';
+      logs.forEach(l => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/50 transition';
+        tr.innerHTML = `
+          <td class="p-3 text-gray-400">${new Date(l.created_at).toLocaleString('en-IN')}</td>
+          <td class="p-3 text-purple-300 font-bold">${l.username || 'system'}</td>
+          <td class="p-3 text-white uppercase font-bold">${l.action}</td>
+          <td class="p-3 text-gray-400">${l.entity_type} #${l.entity_id || ''}</td>
+          <td class="p-3 text-gray-500">${l.ip_address || '127.0.0.1'}</td>
+          <td class="p-3 text-gray-400 truncate max-w-xs">${l.details || '-'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function loadAdminBookings(status = 'all') {
+      try {
+        const url = status && status !== 'all' ? `/api/dashboard/admin/bookings?status=${status}&limit=25` : '/api/dashboard/admin/bookings?limit=25';
+        const res = await fetch(url);
+        const data = await res.json();
+        const bookings = data.data || [];
+        const tbody = document.getElementById('admin-bookings-body');
+        tbody.innerHTML = '';
+        if (!bookings.length) {
+          tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-gray-500">No bookings found for filter status: ${status}</td></tr>`;
+          return;
+        }
+        bookings.forEach(b => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-900/50 transition';
+          tr.innerHTML = `
+            <td class="p-3 font-mono font-bold text-purple-400">${b.booking_code}</td>
+            <td class="p-3 font-bold text-white">${b.farmer_name}</td>
+            <td class="p-3 text-gray-300">${b.equipment_name}</td>
+            <td class="p-3 text-gray-400">${b.service_date} (${b.time_slot})</td>
+            <td class="p-3 font-bold">${b.acres} Ac</td>
+            <td class="p-3 font-black text-emerald-400">₹${Math.round(b.total_amount)}</td>
+            <td class="p-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${b.status === 'completed' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-sky-950 text-sky-400 border border-sky-800'}">
+                ${b.status}
+              </span>
+            </td>
+            <td class="p-3 text-right space-x-1">
+              <select onchange="adminChangeBookingStatus(${b.id}, this.value)" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-[10px] text-gray-200 focus:border-purple-500 outline-none">
+                <option value="">Change Status...</option>
+                <option value="requested" ${b.status === 'requested' ? 'disabled' : ''}>Requested</option>
+                <option value="accepted" ${b.status === 'accepted' ? 'disabled' : ''}>Accepted</option>
+                <option value="operator_assigned" ${b.status === 'operator_assigned' ? 'disabled' : ''}>Assigned</option>
+                <option value="spraying" ${b.status === 'spraying' ? 'disabled' : ''}>Spraying</option>
+                <option value="completed" ${b.status === 'completed' ? 'disabled' : ''}>Completed</option>
+                <option value="disputed" ${b.status === 'disputed' ? 'disabled' : ''}>Disputed</option>
+              </select>
+              <a href="/track?code=${b.booking_code}" target="_blank" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-gray-300 text-[10px] font-bold">Live Track &nearr;</a>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function initCharts(monthlyTrends, equipmentDist) {
+      if (typeof Chart === 'undefined') return;
+
+      // Safely destroy existing chart instances before re-rendering
+      if (bookingsChartInstance) {
+        bookingsChartInstance.destroy();
+        bookingsChartInstance = null;
+      }
+      if (equipmentChartInstance) {
+        equipmentChartInstance.destroy();
+        equipmentChartInstance = null;
+      }
+
+      // 1. Monthly Trends Bar Chart
+      const canvas1 = document.getElementById('monthlyBookingsChart');
+      if (canvas1) {
+        const ctx1 = canvas1.getContext('2d');
+        const labels = monthlyTrends.map(m => m.month || 'M');
+        const dataValues = monthlyTrends.map(m => m.bookings ?? m.bookings_count ?? m.booking_count ?? 0);
+
+        bookingsChartInstance = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: labels.length ? labels : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+              label: 'Bookings Completed',
+              data: dataValues.length ? dataValues : [85, 120, 190, 240, 310, 280],
+              backgroundColor: '#a855f7',
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#9ca3af', font: { size: 10 } } },
+              y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#9ca3af', font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      // 2. Equipment Share Doughnut Chart
+      const canvas2 = document.getElementById('equipmentShareChart');
+      if (canvas2) {
+        const ctx2 = canvas2.getContext('2d');
+        let eqLabels = ['Agricultural Drone', 'Tractor-Mounted Sprayer', 'Power Knapsack Sprayer'];
+        let eqCounts = [188, 180, 176];
+
+        if (equipmentDist && equipmentDist.length) {
+          eqLabels = equipmentDist.map(d => d.typeNameEn || d.name_en || d.name || 'Equipment');
+          eqCounts = equipmentDist.map(d => d.units ?? d.count ?? 0);
+        }
+
+        equipmentChartInstance = new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: eqLabels,
+            datasets: [{
+              data: eqCounts,
+              backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#8b5cf6'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { color: '#e5e7eb', font: { size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
+    function initAdminInteractions() {
+      if (adminInteractionsBound) return;
+      adminInteractionsBound = true;
+
+      // User search & role filter
+      const userSearch = document.getElementById('user-search-input');
+      const userRole = document.getElementById('user-role-filter');
+      if (userSearch) userSearch.addEventListener('input', applyUserFilter);
+      if (userRole) userRole.addEventListener('change', applyUserFilter);
+
+      // Bookings status filter
+      const bookingFilter = document.getElementById('booking-status-filter');
+      if (bookingFilter) {
+        bookingFilter.addEventListener('change', function() {
+          loadAdminBookings(this.value);
+        });
+      }
+
+      // Refresh Health
+      const refreshBtn = document.getElementById('refresh-health-btn');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', async () => {
+          try {
+            const res = await fetch('/api/gateway/health');
+            const data = await res.json();
+            updateHealthIndicators(data.data);
+            showToast('Microservice telemetries updated', 'info');
+          } catch (e) {
+            showToast('Failed to contact health check gateway', 'error');
+          }
+        });
+      }
+
+      // DB Backup
+      const backupBtn = document.getElementById('backup-db-btn');
+      if (backupBtn) {
+        backupBtn.addEventListener('click', async () => {
+          try {
+            const res = await fetch('/api/dashboard/admin/backup-db', { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+              showToast(`Backup created: ${data.backupFile} (${(data.fileSizeBytes/1024).toFixed(1)} KB)`, 'success');
+            } else {
+              showToast(data.error || 'Backup creation failed', 'error');
+            }
+          } catch (err) {
+            showToast('Backup request failed', 'error');
+          }
+        });
+      }
+
+      // Save policy form
+      const policyForm = document.getElementById('policy-form');
+      if (policyForm) {
+        policyForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const commissionRate = document.getElementById('policy-commission').value;
+          const groupDiscountRate = document.getElementById('policy-group').value;
+          const gstRate = document.getElementById('policy-gst').value;
+          try {
+            const res = await fetch('/api/dashboard/admin/policy', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ commissionRate, groupDiscountRate, gstRate })
+            });
+            const data = await res.json();
+            if (data.success) {
+              showToast(data.message || 'Dynamic pricing policies updated successfully!', 'success');
+              loadAdminData();
+            } else {
+              showToast(data.error || 'Failed to update policy', 'error');
+            }
+          } catch (err) {
+            showToast('Failed to save policy', 'error');
+          }
+        });
+      }
+    }
+
+    window.approvePayout = async function(payoutId) {
+      if (!confirm('Confirm disbursement of funds to owner bank account?')) return;
+      try {
+        const res = await fetch(`/api/dashboard/admin/payouts/${payoutId}/approve`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Payout approved and funds released!', 'success');
+          loadAdminData();
+        } else {
+          showToast(data.error || 'Failed to approve payout', 'error');
+        }
+      } catch (e) {
+        showToast('Error approving payout', 'error');
+      }
+    };
+
+    window.toggleUserStatus = async function(userId) {
+      try {
+        const res = await fetch(`/api/dashboard/admin/users/${userId}/toggle-status`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          showToast(data.message || `User #${userId} status updated!`, 'success');
+          loadAdminData();
+        } else {
+          showToast(data.error || 'Failed to toggle user status', 'error');
+        }
+      } catch (e) {
+        showToast('Error updating user status', 'error');
+      }
+    };
+
+    window.approveEquipment = async function(eqId) {
+      try {
+        const res = await fetch(`/api/dashboard/admin/equipment/${eqId}/approve`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          showToast(data.message || `Equipment #${eqId} approved and active!`, 'success');
+          loadAdminData();
+        } else {
+          showToast(data.error || 'Failed to approve equipment', 'error');
+        }
+      } catch (e) {
+        showToast('Error approving equipment', 'error');
+      }
+    };
+
+    window.adminChangeBookingStatus = async function(id, newStatus) {
+      if (!newStatus) return;
+      try {
+        const res = await fetch(`/api/bookings/${id}/status`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus, notes: `Status manually updated to ${newStatus} by platform administrator.` })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(data.message || `Booking status updated to ${newStatus}`, 'success');
+          loadAdminBookings(document.getElementById('booking-status-filter')?.value || 'all');
+        } else {
+          showToast(data.error || 'Failed to update status', 'error');
+        }
+      } catch (e) {
+        showToast('Network error updating booking status', 'error');
+      }
+    };
+  </script>
+</body>
+</html>

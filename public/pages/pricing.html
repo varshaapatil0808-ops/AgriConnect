@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing, Plans & Business Model – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100 antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-gray-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-agri-800 flex items-center justify-center text-white font-black">A</div>
+        <div>
+          <span class="text-2xl font-black text-agri-800 dark:text-emerald-400">Agri<span class="text-agri-600 dark:text-lime-400">Connect</span></span>
+          <span class="block text-[9px] font-bold text-gray-500 uppercase tracking-widest">Connect • Book • Grow</span>
+        </div>
+      </a>
+      <nav class="hidden xl:flex items-center gap-2 text-sm font-semibold">
+        <a href="/" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Home</a>
+        <a href="/equipment" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Catalog</a>
+        <a href="/search" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Find & Compare</a>
+        <a href="/book" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Book Service</a>
+        <a href="/track" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Track & Alert</a>
+        <a href="/pricing" class="px-3 py-2 text-agri-800 dark:text-emerald-400 bg-agri-50 dark:bg-slate-800 rounded-lg">Pricing</a>
+        <a href="/products" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Products & Inputs</a>
+        <a href="/owners" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">For Owners</a>
+        <a href="/advisory" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Advisory</a>
+        <a href="/support" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Help</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-xl border border-agri-800/30 text-xs font-bold text-agri-800 dark:text-emerald-300">ಕನ್ನಡ</button>
+        <button id="dark-mode-toggle" class="p-2 rounded-xl border border-gray-200 dark:border-slate-700 text-xs">🌓</button>
+        <a href="/portal" class="bg-agri-800 text-white font-bold text-xs uppercase px-4 py-2 rounded-xl shadow">Portal Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Credit Strip -->
+  <div class="bg-agri-900 text-emerald-200 text-xs py-2 px-4 text-center font-medium border-b border-emerald-700/50">
+    Developed by: <strong>Varsha Patil</strong> &bull; Dynamic Pricing, Group Discount Slabs & Owner Monetization Models
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="text-xs text-gray-500 flex items-center gap-2">
+      <a href="/" class="hover:underline">Home</a> &rsaquo;
+      <span class="text-gray-800 dark:text-gray-200 font-bold">Pricing, Plans & Business Model</span>
+    </div>
+  </div>
+
+  <!-- Feature 7: Coupon & Offer Carousel -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8" id="offer-carousel-container">
+    <div class="relative h-44 rounded-3xl overflow-hidden bg-gradient-to-r from-emerald-950 via-slate-900 to-agri-950 text-white shadow-xl">
+      <div class="carousel-track flex h-full w-full">
+        <div class="carousel-slide min-w-full h-full p-6 flex items-center justify-between">
+          <div class="max-w-xl space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-lime-400">Seasonal Offer</span>
+            <h2 class="text-2xl font-black">KHARIF2026: Flat 10% Off on Agricultural Drones</h2>
+            <p class="text-xs text-gray-300">Use code <strong>KHARIF2026</strong> during checkout for instant savings across Kalaburagi, Raichur & Belagavi.</p>
+          </div>
+          <span class="text-4xl hidden sm:block font-black text-lime-400 border-2 border-dashed border-lime-400 p-2 rounded-xl">10% OFF</span>
+        </div>
+        <div class="carousel-slide min-w-full h-full p-6 flex items-center justify-between">
+          <div class="max-w-xl space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Community Pooling Slab</span>
+            <h2 class="text-2xl font-black">GROWTOGETHER: Flat 15% Off for 25+ Acre Groups</h2>
+            <p class="text-xs text-gray-300">Pool your farm with 2 neighboring farmers to unlock maximum bulk subsidy rates.</p>
+          </div>
+          <span class="text-4xl hidden sm:block font-black text-purple-400 border-2 border-dashed border-purple-400 p-2 rounded-xl">15% OFF</span>
+        </div>
+      </div>
+      <div class="absolute bottom-3 left-6 flex gap-2">
+        <button class="carousel-dot h-2 w-6 rounded-full bg-white"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-white/50"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Pricing Layout with 10 Features -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-12">
+    
+    <!-- Feature 1: Interactive Pricing Calculator Per Equipment Type -->
+    <section class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md">
+      <div class="max-w-3xl mx-auto space-y-6">
+        <div class="text-center space-y-1">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-agri-700 dark:text-emerald-400">Feature 1</span>
+          <h2 class="text-2xl sm:text-3xl font-black">Interactive Spraying Rate Estimator</h2>
+          <p class="text-xs text-gray-500">Calculate exact estimated billing with equipment base rates, seasonal multiplier, and 18% GST.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Equipment</label>
+            <select id="calc-type" class="w-full px-3 py-2.5 rounded-xl border text-xs font-semibold outline-none">
+              <option value="450">Agricultural Drone (₹450/ac)</option>
+              <option value="200">Power Knapsack (₹200/ac)</option>
+              <option value="350">Tractor Sprayer (₹350/ac)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Acres: <strong id="calc-ac-label">8</strong></label>
+            <input type="range" id="calc-ac-range" min="1" max="40" value="8" class="w-full accent-agri-800 cursor-pointer mt-2">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Crop Type</label>
+            <select id="calc-crop" class="w-full px-3 py-2.5 rounded-xl border text-xs font-semibold outline-none">
+              <option value="1.0">Paddy / Ragi (1.0x)</option>
+              <option value="1.1">Cotton / Sugarcane (1.1x)</option>
+              <option value="1.05">Maize / Bengal Gram (1.05x)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-agri-50 dark:bg-slate-900 border border-agri-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-[10px] text-gray-500 uppercase block font-bold">Estimated Cost (Subtotal + GST)</span>
+            <span id="calc-total-out" class="text-3xl font-black text-agri-800 dark:text-emerald-400">₹4,248.00</span>
+          </div>
+          <!-- Feature 10: Download Rate Card -->
+          <div class="flex gap-2">
+            <button id="download-rate-card-btn" class="px-4 py-2 bg-agri-800 hover:bg-agri-900 text-white rounded-xl text-xs font-bold shadow">📥 Download Rate Card (CSV)</button>
+            <a href="/book" class="px-4 py-2 border border-agri-800 text-agri-800 dark:text-emerald-400 rounded-xl text-xs font-bold hover:bg-agri-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features 4 & 5: Visual Charts (Farmer vs Traditional & Seasonal Price Trend) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Feature 4: Farmer vs Traditional Method Cost Comparison Chart -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-4">
+        <div>
+          <span class="text-xs font-bold text-emerald-600 uppercase">Feature 4</span>
+          <h3 class="text-lg font-bold">Manual vs. AgriConnect Cost Comparison</h3>
+          <p class="text-xs text-gray-500">Savings over 1 to 20 acres showing 60% average farmer savings.</p>
+        </div>
+        <div class="h-64 relative">
+          <canvas id="costComparisonChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Feature 5: Seasonal Price Trend Chart (Python API) -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-4">
+        <div>
+          <span class="text-xs font-bold text-sky-600 uppercase">Feature 5</span>
+          <h3 class="text-lg font-bold">Seasonal Booking & Demand Trends (18 Months)</h3>
+          <p class="text-xs text-gray-500">Kharif & Rabi surge analysis from Python Analytics Service.</p>
+        </div>
+        <div class="h-64 relative">
+          <canvas id="seasonalTrendChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 2: Owner Subscription Plans (Free / Pro / Enterprise) -->
+    <section class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-widest text-agri-700 dark:text-emerald-400">Feature 2</span>
+        <h2 class="text-3xl font-black">Owner Subscription & Commission Plans</h2>
+        <p class="text-xs text-gray-500">Choose the ideal tier to monetize your machinery fleet across Karnataka.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Free Plan -->
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="text-xs font-bold text-gray-500 uppercase">Starter Plan</span>
+            <h3 class="text-2xl font-black">Free</h3>
+            <div class="text-3xl font-black">₹0 <span class="text-xs text-gray-400 font-normal">/ month</span></div>
+            <ul class="text-xs space-y-2 text-gray-600 dark:text-gray-300">
+              <li>&bull; List up to 2 spraying units</li>
+              <li>&bull; Standard 10% platform commission</li>
+              <li>&bull; Standard booking dispatch</li>
+              <li>&bull; Weekly payout cycle</li>
+            </ul>
+          </div>
+          <button onclick="upgradePlan('free')" class="w-full py-2.5 rounded-xl border text-xs font-bold hover:bg-gray-50">Current Plan</button>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="bg-gradient-to-b from-agri-950 to-slate-900 text-white rounded-3xl p-6 border-2 border-emerald-500 shadow-xl flex flex-col justify-between space-y-6 relative">
+          <span class="absolute -top-3 right-6 bg-emerald-500 text-slate-950 text-[10px] font-black uppercase px-3 py-0.5 rounded-full">Most Popular</span>
+          <div class="space-y-4">
+            <span class="text-xs font-bold text-emerald-400 uppercase">Pro Plan</span>
+            <h3 class="text-2xl font-black">Professional</h3>
+            <div class="text-3xl font-black text-lime-400">₹799 <span class="text-xs text-gray-300 font-normal">/ month</span></div>
+            <ul class="text-xs space-y-2 text-gray-200">
+              <li>&bull; List up to 6 spraying units</li>
+              <li>&bull; <strong>Reduced 8% commission</strong> (Save 20%)</li>
+              <li>&bull; Priority search ranking on map</li>
+              <li>&bull; 48-Hour express payouts</li>
+              <li>&bull; Operator dispatch assistance</li>
+            </ul>
+          </div>
+          <button onclick="upgradePlan('pro')" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold shadow">Upgrade to Pro</button>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="text-xs font-bold text-purple-600 uppercase">Fleet Owner / FPO</span>
+            <h3 class="text-2xl font-black">Enterprise</h3>
+            <div class="text-3xl font-black">₹1,999 <span class="text-xs text-gray-400 font-normal">/ month</span></div>
+            <ul class="text-xs space-y-2 text-gray-600 dark:text-gray-300">
+              <li>&bull; Unlimited machinery units</li>
+              <li>&bull; <strong>Lowest 5% platform commission</strong></li>
+              <li>&bull; Dedicated fleet telematics dashboard</li>
+              <li>&bull; Instant 24-Hour direct payouts</li>
+              <li>&bull; Custom Hiring Center (CHC) ERP integration</li>
+            </ul>
+          </div>
+          <button onclick="upgradePlan('enterprise')" class="w-full py-2.5 rounded-xl bg-agri-800 text-white text-xs font-bold hover:bg-agri-900 shadow">Contact for Enterprise</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 6: Group-Discount Slab Table -->
+    <section class="bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-4">
+      <div>
+        <span class="text-xs font-bold text-purple-600 uppercase">Feature 6</span>
+        <h3 class="text-xl font-bold">Community Group-Discount Slab Structure</h3>
+        <p class="text-xs text-gray-500">Pooling adjacent farm acreage reduces operational transit overheads, automatically passed to farmers.</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b bg-gray-50 dark:bg-slate-900 text-gray-500">
+              <th class="p-3 font-bold uppercase">Pooled Acreage Slab</th>
+              <th class="p-3 font-bold uppercase">Discount %</th>
+              <th class="p-3 font-bold uppercase">Typical Village Savings</th>
+              <th class="p-3 font-bold uppercase">Machinery Transit Fee</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y text-gray-700 dark:text-gray-300">
+            <tr><td class="p-3 font-bold">10 &ndash; 19 Acres</td><td class="p-3 text-emerald-600 font-bold">8% Off</td><td class="p-3">₹800 &ndash; ₹1,500</td><td class="p-3">Free</td></tr>
+            <tr><td class="p-3 font-bold">20 &ndash; 39 Acres</td><td class="p-3 text-emerald-600 font-bold">12% Off</td><td class="p-3">₹2,400 &ndash; ₹4,600</td><td class="p-3">Free + Priority Pilot</td></tr>
+            <tr><td class="p-3 font-bold">40+ Acres (Cluster)</td><td class="p-3 text-emerald-600 font-bold">15% Off</td><td class="p-3">₹6,000+</td><td class="p-3">Free + Dual Drone Deployment</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Feature 8 & 9: GST Invoice Generator & Owner Revenue Projection Simulator -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Feature 8: GST Invoice Sample Generator -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-4">
+        <div>
+          <span class="text-xs font-bold text-emerald-600 uppercase">Feature 8</span>
+          <h3 class="text-lg font-bold">Sample GST Tax Invoice Generator</h3>
+          <p class="text-xs text-gray-500">Preview verifiable tax invoice format provided on every completed booking.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border font-mono text-xs space-y-2">
+          <div class="flex justify-between border-b pb-2"><strong>AgriConnect India Pvt Ltd</strong><span>GSTIN: 29AABCA1234F1Z5</span></div>
+          <div class="flex justify-between"><span>Farmer: Basavaraj Patil</span><span>Inv No: INV-2026-00042</span></div>
+          <div class="flex justify-between"><span>Service: Agricultural Drone (6.0 Ac)</span><span>₹2,700.00</span></div>
+          <div class="flex justify-between"><span>CGST (9%) + SGST (9%)</span><span>₹486.00</span></div>
+          <div class="flex justify-between border-t pt-2 font-bold text-emerald-600"><span>Grand Total Paid</span><span>₹3,186.00</span></div>
+        </div>
+      </div>
+
+      <!-- Feature 9: Owner Revenue Projection Simulator -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-4">
+        <div>
+          <span class="text-xs font-bold text-amber-600 uppercase">Feature 9</span>
+          <h3 class="text-lg font-bold">Owner Monthly Revenue Simulator</h3>
+          <p class="text-xs text-gray-500">Estimate your gross earnings by monthly operating days and equipment type.</p>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <div class="flex justify-between font-bold mb-1">
+              <span>Operating Days per Month:</span>
+              <span id="owner-sim-days-val" class="text-amber-600 font-extrabold">20 Days</span>
+            </div>
+            <input type="range" id="owner-sim-days" min="5" max="28" value="20" class="w-full accent-amber-600 cursor-pointer">
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-slate-900 border border-amber-200 text-center">
+            <span class="text-[10px] text-gray-500 uppercase font-bold block">Estimated Owner Net Monthly Payout:</span>
+            <span id="owner-sim-rev" class="text-3xl font-black text-amber-700 dark:text-amber-400">₹72,000.00</span>
+            <span class="text-[10px] text-gray-400 block mt-1">Based on 8 acres/day @ ₹450 with 10% commission deducted</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-gray-400 text-xs py-8 border-t border-slate-800 text-center">
+    <p>AgriConnect &bull; Developed by: <strong>Varsha Patil</strong></p>
+  </footer>
+
+  <!-- Vendored Chart.js and App Scripts -->
+  <script src="/vendor/chart.min.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/carousel.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      new AutoCarousel('offer-carousel-container', { interval: 4000 });
+      initCalculator();
+      initCostChart();
+      initSeasonalChart();
+      initOwnerSimulator();
+
+      document.getElementById('download-rate-card-btn').addEventListener('click', () => {
+        let csv = "Equipment Type,Base Rate / Acre,Typical Coverage,Best Crops,GST Rate\n";
+        csv += "Agricultural Drone,Rs 450 - 650,4-6 acres/hr,Paddy/Sugarcane/Cotton,18%\n";
+        csv += "Power Knapsack Sprayer,Rs 180 - 280,1.5 acres/hr,Vegetables/Horticulture,18%\n";
+        csv += "Tractor-Mounted Sprayer,Rs 320 - 450,6-8 acres/hr,Maize/Pulses/Broad-acre,18%\n";
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = "agriconnect_rate_card_2026.csv";
+        a.click();
+        window.toast.success('Rate card CSV downloaded!');
+      });
+    });
+
+    function initCalculator() {
+      const type = document.getElementById('calc-type');
+      const ac = document.getElementById('calc-ac-range');
+      const acLabel = document.getElementById('calc-ac-label');
+      const crop = document.getElementById('calc-crop');
+      const out = document.getElementById('calc-total-out');
+
+      function update() {
+        acLabel.textContent = ac.value;
+        const sub = Number(type.value) * Number(ac.value) * Number(crop.value);
+        const total = sub * 1.18;
+        out.textContent = '₹' + total.toFixed(2);
+      }
+      type.addEventListener('change', update);
+      ac.addEventListener('input', update);
+      crop.addEventListener('change', update);
+      update();
+    }
+
+    function initCostChart() {
+      const ctx = document.getElementById('costComparisonChart');
+      if (!ctx) return;
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['2 Ac', '5 Ac', '10 Ac', '15 Ac', '20 Ac'],
+          datasets: [
+            {
+              label: 'Manual Labor Spraying (₹1200/ac)',
+              data: [2400, 6000, 12000, 18000, 24000],
+              borderColor: '#ef4444',
+              backgroundColor: 'rgba(239, 68, 68, 0.1)',
+              fill: true,
+              tension: 0.3
+            },
+            {
+              label: 'AgriConnect Mechanized (₹480/ac)',
+              data: [960, 2400, 4800, 7200, 9600],
+              borderColor: '#16a34a',
+              backgroundColor: 'rgba(22, 163, 74, 0.15)',
+              fill: true,
+              tension: 0.3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } }
+        }
+      });
+    }
+
+    async function initSeasonalChart() {
+      const ctx = document.getElementById('seasonalTrendChart');
+      if (!ctx) return;
+
+      try {
+        const res = await fetch('/api/analytics/monthly-trends');
+        const data = await res.json();
+        const trends = data.success && data.data ? data.data : [
+          { month: '2025-06', bookings: 90 }, { month: '2025-07', bookings: 160 },
+          { month: '2025-08', bookings: 210 }, { month: '2025-09', bookings: 240 },
+          { month: '2025-10', bookings: 190 }, { month: '2025-11', bookings: 140 }
+        ];
+
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: trends.map(t => t.month),
+            datasets: [{
+              label: 'Monthly Bookings (Seasonal Peaks)',
+              data: trends.map(t => t.bookings),
+              backgroundColor: '#0284c7',
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false
+          }
+        });
+      } catch (e) {}
+    }
+
+    function initOwnerSimulator() {
+      const days = document.getElementById('owner-sim-days');
+      const daysVal = document.getElementById('owner-sim-days-val');
+      const rev = document.getElementById('owner-sim-rev');
+
+      days.addEventListener('input', (e) => {
+        const d = Number(e.target.value);
+        daysVal.textContent = d + ' Days';
+        // 8 acres/day * Rs 450 * 90% net
+        const net = Math.round(d * 8 * 450 * 0.90);
+        rev.textContent = '₹' + net.toLocaleString('en-IN') + '.00';
+      });
+    }
+
+    function upgradePlan(planName) {
+      window.toast.success(`Subscription request for '${planName.toUpperCase()}' registered. Check your Owner Portal.`);
+    }
+  </script>
+</body>
+</html>

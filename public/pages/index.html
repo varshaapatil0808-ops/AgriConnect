@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriConnect – Smart Agricultural Spraying Equipment Booking Platform</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100 antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- 1. STICKY NAVBAR -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-gray-200/80 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-agri-800 to-agri-600 flex items-center justify-center shadow-md shadow-agri-800/20 group-hover:scale-105 transition-transform">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+          </div>
+          <div>
+            <span class="text-2xl font-black tracking-tight text-agri-800 dark:text-emerald-400">Agri<span class="text-agri-600 dark:text-lime-400">Connect</span></span>
+            <span class="block text-[10px] font-bold tracking-widest text-gray-500 uppercase">Connect • Book • Grow</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden xl:flex items-center gap-1.5 text-sm font-semibold">
+          <a href="/" class="px-3 py-2 rounded-lg text-agri-800 dark:text-emerald-400 bg-agri-50 dark:bg-slate-800" data-i18n="nav.home">Home</a>
+          <a href="/equipment" class="px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-agri-800 hover:bg-gray-100 dark:hover:bg-slate-800 transition" data-i18n="nav.equipment">Catalog</a>
+          <a href="/search" class="px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-agri-800 hover:bg-gray-100 dark:hover:bg-slate-800 transition" data-i18n="nav.search">Find & Compare</a>
+          <a href="/book" class="px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-agri-800 hover:bg-gray-100 dark:hover:bg-slate-800 transition" data-i18n="nav.book">Book Service</a>
+          <a href="/track" class="px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-agri-800 hover:bg-gray-100 dark:hover:bg-slate-800 transition" data-i18n="nav.track">Track & Alert</a>
+          <a href="/pricing" class="px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-agri-800 hover:bg-gray-100 dark:hover:bg-slate-800 transition" data-i18n="nav.pricing">Pricing</a>
+          <a href="/products" class="px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-agri-800 hover:bg-gray-100 dark:hover:bg-slate-800 transition" data-i18n="nav.products">Products & Inputs</a>
+          <a href="/owners" class="px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-agri-800 hover:bg-gray-100 dark:hover:bg-slate-800 transition" data-i18n="nav.owners">For Owners</a>
+          <a href="/advisory" class="px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-agri-800 hover:bg-gray-100 dark:hover:bg-slate-800 transition" data-i18n="nav.advisory">Crop Advisory</a>
+          <a href="/support" class="px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-agri-800 hover:bg-gray-100 dark:hover:bg-slate-800 transition" data-i18n="nav.support">About & Help</a>
+        </nav>
+
+        <!-- Right Side Controls -->
+        <div class="flex items-center gap-3">
+          <!-- Notification Bell -->
+          <div class="relative">
+            <button id="notif-bell-btn" class="p-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 relative transition" title="Notifications">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+              <span id="notif-badge" class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-red-500 rounded-full ring-2 ring-white dark:ring-slate-900"></span>
+            </button>
+            <div id="notif-dropdown" class="hidden absolute right-0 mt-3 w-80 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-700 p-4 z-50">
+              <div class="flex items-center justify-between border-b border-gray-100 dark:border-slate-700 pb-2 mb-2">
+                <span class="font-bold text-sm">Notifications (3)</span>
+                <span class="text-xs text-agri-600 dark:text-emerald-400 font-semibold cursor-pointer">Mark read</span>
+              </div>
+              <div class="space-y-2.5 text-xs text-gray-600 dark:text-gray-300">
+                <div class="p-2 rounded-lg bg-emerald-50 dark:bg-slate-700/50 border border-emerald-100 dark:border-slate-600">
+                  <span class="font-bold text-emerald-800 dark:text-emerald-300">Kharif Advisory Alert</span>
+                  <p class="mt-0.5">Early stem borer notice in Kalaburagi/Raichur belt. Book drone spray now.</p>
+                </div>
+                <div class="p-2 rounded-lg bg-gray-50 dark:bg-slate-700/30">
+                  <span class="font-bold">Group Booking Live</span>
+                  <p class="mt-0.5">GRP-KAR-1004 has reached 25 acres in Afzalpur. Join to get 15% off.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Language Toggle Button -->
+          <button id="lang-toggle-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-agri-700/30 bg-agri-50 dark:bg-slate-800 text-agri-800 dark:text-emerald-300 font-semibold text-xs hover:bg-agri-100 transition shadow-sm">
+            <span class="font-bold">ಕನ್ನಡ</span> <span class="opacity-70 text-[10px]">KN</span>
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button id="dark-mode-toggle" class="p-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition" title="Toggle Theme">
+            <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
+            <svg class="w-5 h-5 block dark:hidden text-gray-600" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          </button>
+
+          <!-- Login Portal CTA -->
+          <a id="nav-portal-btn" href="/portal" class="inline-flex items-center gap-2 bg-gradient-to-r from-agri-800 to-agri-700 hover:from-agri-900 hover:to-agri-800 text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-xl shadow-lg shadow-agri-800/25 hover:shadow-agri-800/40 transform hover:-translate-y-0.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+            <span data-i18n="nav.portalLogin">Login Portal</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobile-nav" class="hidden xl:hidden border-t border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-6 space-y-1">
+      <a href="/" class="block px-3 py-2 rounded-lg font-semibold text-agri-800 dark:text-emerald-400 bg-agri-50 dark:bg-slate-800">Home</a>
+      <a href="/equipment" class="block px-3 py-2 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50">Catalog</a>
+      <a href="/search" class="block px-3 py-2 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50">Find & Compare</a>
+      <a href="/book" class="block px-3 py-2 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50">Book Service</a>
+      <a href="/track" class="block px-3 py-2 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50">Track & Alert</a>
+      <a href="/pricing" class="block px-3 py-2 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50">Pricing & Plans</a>
+      <a href="/products" class="block px-3 py-2 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50">Products & Inputs</a>
+      <a href="/owners" class="block px-3 py-2 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50">Become an Owner</a>
+      <a href="/advisory" class="block px-3 py-2 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50">Crop Advisory</a>
+      <a href="/support" class="block px-3 py-2 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50">About & Support</a>
+      <a href="/portal" class="block px-3 py-2 rounded-lg font-bold text-white bg-agri-800 text-center mt-3">Portal Login (6 Roles)</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO AUTO-MOVING CAROUSEL -->
+  <section class="relative bg-slate-950 text-white overflow-hidden" id="hero-carousel-container">
+    <!-- Student Credit Strip Overlay (Prominent Requirement) -->
+    <div class="relative z-30 bg-gradient-to-r from-emerald-900/90 via-agri-800/90 to-emerald-950/90 border-b border-emerald-500/30 px-4 py-2 text-center text-xs sm:text-sm font-semibold tracking-wide text-emerald-200 flex items-center justify-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-lime-400 animate-ping"></span>
+      <span><strong class="text-white underline decoration-lime-400 decoration-2">Developed by: Varsha Patil</strong></span>
+    </div>
+
+    <!-- Carousel Progress Bar -->
+    <div class="absolute top-0 left-0 w-full h-1 bg-white/10 z-30">
+      <div class="carousel-progress-bar h-full bg-gradient-to-r from-lime-400 to-emerald-400 w-0"></div>
+    </div>
+
+    <!-- Slides Container -->
+    <div class="relative h-[560px] sm:h-[620px] w-full">
+      <div class="carousel-track flex h-full w-full transition-transform duration-700 ease-out">
+        <!-- Slide 1: Agricultural Drone -->
+        <div class="carousel-slide min-w-full h-full relative flex items-center justify-center bg-gradient-to-br from-slate-950 via-agri-950 to-slate-900 px-6 sm:px-12">
+          <div class="max-w-5xl mx-auto text-center space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-widest">
+              Aerial Precision Spraying
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight" data-i18n="hero.title1">
+              Precision Aerial Spraying with Agricultural Drones
+            </h1>
+            <p class="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto font-normal leading-relaxed" data-i18n="hero.subtitle1">
+              Cover 5 acres per hour with RTK millimeter accuracy. Zero crop damage, 90% water saving, and uniform pest protection.
+            </p>
+            <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+              <a href="/book?type=drone" class="bg-gradient-to-r from-emerald-500 to-agri-600 hover:from-emerald-600 hover:to-agri-700 text-white font-bold text-sm px-8 py-4 rounded-xl shadow-xl shadow-emerald-600/30 transform hover:-translate-y-0.5 transition" data-i18n="hero.ctaBook">
+                Book Equipment Now
+              </a>
+              <a href="/equipment" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-8 py-4 rounded-xl border border-white/20 backdrop-blur transition" data-i18n="hero.ctaExplore">
+                Explore Catalog
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Power Knapsack Sprayer -->
+        <div class="carousel-slide min-w-full h-full relative flex items-center justify-center bg-gradient-to-br from-amber-950 via-slate-950 to-stone-900 px-6 sm:px-12">
+          <div class="max-w-5xl mx-auto text-center space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-widest">
+              Horticulture & Spot Defense
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight" data-i18n="hero.title2">
+              Targeted Pest Defense with Power Knapsack Sprayers
+            </h1>
+            <p class="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto font-normal leading-relaxed" data-i18n="hero.subtitle2">
+              Ideal for vegetables, horticulture crops, and small farm plots. Affordable day rentals with verified field operators.
+            </p>
+            <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+              <a href="/book?type=knapsack" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm px-8 py-4 rounded-xl shadow-xl shadow-amber-500/30 transition">
+                Book Knapsack Sprayer
+              </a>
+              <a href="/advisory" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-8 py-4 rounded-xl border border-white/20 transition">
+                Pest Dosage Calculator
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: Tractor-Mounted Sprayer -->
+        <div class="carousel-slide min-w-full h-full relative flex items-center justify-center bg-gradient-to-br from-sky-950 via-slate-950 to-agri-950 px-6 sm:px-12">
+          <div class="max-w-5xl mx-auto text-center space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-bold uppercase tracking-widest">
+              Large Field Mechanized Coverage
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight" data-i18n="hero.title3">
+              Broad-Acre Rapid Coverage with Tractor Boom Sprayers
+            </h1>
+            <p class="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto font-normal leading-relaxed" data-i18n="hero.subtitle3">
+              Heavy-duty 12-meter boom reach covering 40+ acres daily. Maximum mechanized output at the lowest cost per acre.
+            </p>
+            <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+              <a href="/book?type=tractor" class="bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm px-8 py-4 rounded-xl shadow-xl shadow-sky-500/30 transition">
+                Rent Tractor Sprayer
+              </a>
+              <a href="/search" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-8 py-4 rounded-xl border border-white/20 transition">
+                Find Nearest Tractor
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Group Booking Offer -->
+        <div class="carousel-slide min-w-full h-full relative flex items-center justify-center bg-gradient-to-br from-purple-950 via-slate-950 to-emerald-950 px-6 sm:px-12">
+          <div class="max-w-5xl mx-auto text-center space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300 text-xs font-bold uppercase tracking-widest">
+              Special Community Savings
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight" data-i18n="hero.title4">
+              Community Group Booking – Save up to 15% Together
+            </h1>
+            <p class="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto font-normal leading-relaxed" data-i18n="hero.subtitle4">
+              Neighboring farmers pool fields together to slash machinery mobilization costs and get bulk booking discounts.
+            </p>
+            <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+              <a href="/book#group-section" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm px-8 py-4 rounded-xl shadow-xl shadow-purple-600/30 transition">
+                Start or Join Group Booking
+              </a>
+              <a href="/pricing" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-8 py-4 rounded-xl border border-white/20 transition">
+                View Discount Slabs
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5: Owner Earnings -->
+        <div class="carousel-slide min-w-full h-full relative flex items-center justify-center bg-gradient-to-br from-emerald-950 via-slate-950 to-teal-950 px-6 sm:px-12">
+          <div class="max-w-5xl mx-auto text-center space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-widest">
+              Equipment Monetization
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight" data-i18n="hero.title5">
+              Equipment Owners: Earn ₹65,000+ Monthly with AgriConnect
+            </h1>
+            <p class="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto font-normal leading-relaxed" data-i18n="hero.subtitle5">
+              Monetize idle machinery, get verified farmer bookings, guaranteed payments, and free operator dispatch.
+            </p>
+            <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+              <a href="/owners" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm px-8 py-4 rounded-xl shadow-xl shadow-emerald-500/30 transition">
+                List Your Equipment Free
+              </a>
+              <a href="/pricing#calculator" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-8 py-4 rounded-xl border border-white/20 transition">
+                Calculate Earnings
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button class="carousel-prev absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white z-20 backdrop-blur transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+      </button>
+      <button class="carousel-next absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white z-20 backdrop-blur transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+
+      <!-- Indicator Dots -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
+        <button class="carousel-dot h-2.5 rounded-full transition-all bg-white w-8"></button>
+        <button class="carousel-dot h-2.5 rounded-full transition-all bg-white/50 w-2.5"></button>
+        <button class="carousel-dot h-2.5 rounded-full transition-all bg-white/50 w-2.5"></button>
+        <button class="carousel-dot h-2.5 rounded-full transition-all bg-white/50 w-2.5"></button>
+        <button class="carousel-dot h-2.5 rounded-full transition-all bg-white/50 w-2.5"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. QUICK SEARCH BAR -->
+  <section class="max-w-6xl mx-auto px-4 -mt-14 relative z-30">
+    <form action="/search" method="GET" class="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-4 sm:p-6 border border-gray-100 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+      <!-- Equipment Type -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1" data-i18n="searchBar.equipmentType">Equipment Type</label>
+        <select name="typeId" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-semibold focus:ring-2 focus:ring-agri-600 outline-none">
+          <option value="" data-i18n="searchBar.allTypes">All 3 Supported Types</option>
+          <option value="1">Agricultural Drone (ಕೃಷಿ ಡ್ರೋನ್)</option>
+          <option value="2">Power Knapsack Sprayer (ಪವರ್ ನ್ಯಾಪ್‌ಸ್ಯಾಕ್)</option>
+          <option value="3">Tractor-Mounted Sprayer (ಟ್ರ್ಯಾಕ್ಟರ್ ಸ್ಪ್ರೇಯರ್)</option>
+        </select>
+      </div>
+
+      <!-- Location / Taluk -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1" data-i18n="searchBar.location">Taluk / District</label>
+        <input type="text" name="taluk" placeholder="e.g. Hubballi, Kalaburagi, Mandya" data-i18n-placeholder="searchBar.locationPlaceholder" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-semibold focus:ring-2 focus:ring-agri-600 outline-none">
+      </div>
+
+      <!-- Service Date -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1" data-i18n="searchBar.date">Service Date</label>
+        <input type="date" name="date" id="quick-date-picker" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-semibold focus:ring-2 focus:ring-agri-600 outline-none">
+      </div>
+
+      <!-- Land Acres -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1" data-i18n="searchBar.acres">Acres</label>
+        <input type="number" name="acres" value="5" min="1" max="100" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-semibold focus:ring-2 focus:ring-agri-600 outline-none">
+      </div>
+
+      <!-- Submit Button -->
+      <div>
+        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-bold text-sm shadow-lg shadow-agri-800/30 flex items-center justify-center gap-2 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          <span data-i18n="searchBar.searchBtn">Search</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 4. ANIMATED LIVE STATISTICS COUNTERS (REAL DATA FROM DB) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="bg-gradient-to-br from-agri-900 via-agri-800 to-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
+      <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-lime-400">Verified Platform Metrics</span>
+        <h2 class="text-3xl font-extrabold mt-1">Driving Karnataka's Agricultural Transformation</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+          <div class="text-3xl lg:text-4xl font-black text-lime-400" id="stat-farmers">320+</div>
+          <div class="text-xs text-gray-300 font-medium mt-1 uppercase" data-i18n="stats.farmers">Registered Farmers</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+          <div class="text-3xl lg:text-4xl font-black text-emerald-300" id="stat-owners">85+</div>
+          <div class="text-xs text-gray-300 font-medium mt-1 uppercase" data-i18n="stats.owners">Equipment Owners</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+          <div class="text-3xl lg:text-4xl font-black text-lime-300" id="stat-equipment">260+</div>
+          <div class="text-xs text-gray-300 font-medium mt-1 uppercase" data-i18n="stats.equipment">Active Machinery</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+          <div class="text-3xl lg:text-4xl font-black text-amber-300" id="stat-acres">18,500+</div>
+          <div class="text-xs text-gray-300 font-medium mt-1 uppercase" data-i18n="stats.acres">Acres Sprayed</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+          <div class="text-3xl lg:text-4xl font-black text-teal-300" id="stat-bookings">2,150+</div>
+          <div class="text-xs text-gray-300 font-medium mt-1 uppercase" data-i18n="stats.bookings">Completed Bookings</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+          <div class="text-3xl lg:text-4xl font-black text-emerald-400" id="stat-savings">₹1.33 Cr+</div>
+          <div class="text-xs text-gray-300 font-medium mt-1 uppercase" data-i18n="stats.savings">Farmer Savings</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTRODUCTION, PROBLEM STATEMENT & OBJECTIVES -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- Left: Problem Statement -->
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-red-600"></span> The Core Agricultural Problem
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" data-i18n="problem.heading">
+          Why Farmers Find It Hard to Locate Spraying Equipment
+        </h2>
+        <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg leading-relaxed" data-i18n="problem.p1">
+          Farmers find it hard to locate spraying equipment at the right time and affordable price. Traditional spraying suffers from acute rural labor shortages, high manual costs (up to ₹1,200/acre), health risks from direct chemical inhalation, delayed pesticide application leading to severe pest outbreaks, and uneven machine distribution. AgriConnect brings farmers and equipment owners together on a transparent digital platform.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+            <div class="text-red-600 dark:text-red-400 font-bold text-xl">40% Loss</div>
+            <div class="text-xs text-gray-500 mt-1">Average yield lost due to delayed pest spraying</div>
+          </div>
+          <div class="p-4 rounded-xl bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+            <div class="text-emerald-600 dark:text-emerald-400 font-bold text-xl">60% Savings</div>
+            <div class="text-xs text-gray-500 mt-1">Cost saved by hiring through AgriConnect</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Objectives List -->
+      <div class="bg-agri-50 dark:bg-slate-800/80 border border-agri-200/80 dark:border-slate-700 rounded-3xl p-8 sm:p-10 space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-agri-800 text-white flex items-center justify-center font-bold text-lg">🎯</div>
+          <div>
+            <h3 class="text-xl font-bold text-agri-900 dark:text-emerald-300" data-i18n="problem.objHeading">Platform Objectives</h3>
+            <span class="text-xs text-gray-500 font-medium">Clear milestones engineered for AgriConnect</span>
+          </div>
+        </div>
+
+        <ul class="space-y-4 text-sm font-medium text-gray-700 dark:text-gray-200">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-agri-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+            <span data-i18n="problem.obj1">Easy, on-demand booking of modern spraying equipment for farmers in 3 clicks.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-agri-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+            <span data-i18n="problem.obj2">Directly connect with nearby verified equipment owners with zero middleman commissions.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-agri-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+            <span data-i18n="problem.obj3">Transparent price comparison across drone, knapsack, and tractor sprayers in Karnataka.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-agri-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+            <span data-i18n="problem.obj4">Community Group Booking support to pool small landholdings and save up to 15%.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-agri-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+            <span data-i18n="problem.obj5">Full bilingual support in Kannada and English for inclusive digital farming.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SUPPORTED EQUIPMENT (STRICTLY THE 3 TYPES) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-agri-700 dark:text-emerald-400">Exclusive Portfolio</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1" data-i18n="equipmentSection.heading">Supported Equipment (Only 3 Types)</h2>
+      <p class="text-gray-600 dark:text-gray-300 mt-2 text-sm sm:text-base" data-i18n="equipmentSection.subheading">
+        AgriConnect specializes strictly in high-efficiency spraying systems to ensure calibrated pesticide control and operator safety.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Card 1: Drone -->
+      <div class="bg-white dark:bg-slate-800 rounded-3xl border border-gray-200 dark:border-slate-700 overflow-hidden shadow-lg hover:shadow-2xl hover:border-emerald-500 transition-all duration-300 flex flex-col group">
+        <div class="h-56 bg-emerald-50 dark:bg-slate-900/60 p-4 flex items-center justify-center relative">
+          <img src="/images/equipment/agricultural_drone.jpg" alt="Agricultural Drone" class="h-full w-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-4 right-4 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Top Rated</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between text-xs text-gray-500 mb-1">
+              <span>Aerial Crop Spraying</span>
+              <span class="text-emerald-600 dark:text-emerald-400 font-bold">★ 4.9 (480 reviews)</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white" data-i18n="equipmentSection.drone">1. Agricultural Drone</h3>
+            <p class="text-xs text-gray-600 dark:text-gray-300 mt-2 leading-relaxed" data-i18n="equipmentSection.droneDesc">
+              Aerial crop spraying, fertilizer spraying, and crop monitoring. RTK GPS millimeter precision, 10-40L tank capacity, 4-6 acres/hr.
+            </p>
+          </div>
+          <div class="border-t border-gray-100 dark:border-slate-700 pt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-gray-400 block" data-i18n="equipmentSection.perAcre">Starting from</span>
+              <span class="text-2xl font-black text-agri-800 dark:text-emerald-400">₹450</span>
+              <span class="text-xs text-gray-500" data-i18n="equipmentSection.perAcreSuffix">/ acre</span>
+            </div>
+            <a href="/book?type=drone" class="bg-agri-800 hover:bg-agri-900 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-xl shadow-md transition" data-i18n="equipmentSection.bookNow">
+              Book Now
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Power Knapsack -->
+      <div class="bg-white dark:bg-slate-800 rounded-3xl border border-gray-200 dark:border-slate-700 overflow-hidden shadow-lg hover:shadow-2xl hover:border-amber-500 transition-all duration-300 flex flex-col group">
+        <div class="h-56 bg-amber-50 dark:bg-slate-900/60 p-4 flex items-center justify-center relative">
+          <img src="/images/equipment/power_knapsack_sprayer.jpg" alt="Power Knapsack Sprayer" class="h-full w-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-4 right-4 bg-amber-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Most Affordable</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between text-xs text-gray-500 mb-1">
+              <span>Targeted Insect Control</span>
+              <span class="text-amber-600 dark:text-amber-400 font-bold">★ 4.8 (320 reviews)</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white" data-i18n="equipmentSection.knapsack">2. Power Knapsack Sprayer</h3>
+            <p class="text-xs text-gray-600 dark:text-gray-300 mt-2 leading-relaxed" data-i18n="equipmentSection.knapsackDesc">
+              Pesticide spraying, insect control, small & medium fields. 2-stroke or battery backpack pump, 14-25L capacity, 1.5 acres/hr.
+            </p>
+          </div>
+          <div class="border-t border-gray-100 dark:border-slate-700 pt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-gray-400" data-i18n="equipmentSection.perAcre">Starting from</span>
+              <span class="text-2xl font-black text-amber-700 dark:text-amber-400">₹180</span>
+              <span class="text-xs text-gray-500" data-i18n="equipmentSection.perAcreSuffix">/ acre</span>
+            </div>
+            <a href="/book?type=knapsack" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-xl shadow-md transition" data-i18n="equipmentSection.bookNow">
+              Book Now
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Tractor-Mounted -->
+      <div class="bg-white dark:bg-slate-800 rounded-3xl border border-gray-200 dark:border-slate-700 overflow-hidden shadow-lg hover:shadow-2xl hover:border-sky-500 transition-all duration-300 flex flex-col group">
+        <div class="h-56 bg-sky-50 dark:bg-slate-900/60 p-4 flex items-center justify-center relative">
+          <img src="/images/equipment/tractor_mounted_sprayer.jpg" alt="Tractor-Mounted Sprayer" class="h-full w-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-4 right-4 bg-sky-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Fastest Coverage</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between text-xs text-gray-500 mb-1">
+              <span>Broad-Acre Mechanized</span>
+              <span class="text-sky-600 dark:text-sky-400 font-bold">★ 4.9 (290 reviews)</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white" data-i18n="equipmentSection.tractor">3. Tractor-Mounted Sprayer</h3>
+            <p class="text-xs text-gray-600 dark:text-gray-300 mt-2 leading-relaxed" data-i18n="equipmentSection.tractorDesc">
+              Large field spraying, mechanized spraying, suitable for broad-acre farms. PTO 540 RPM driven, 400-800L tank, 6-8 acres/hr.
+            </p>
+          </div>
+          <div class="border-t border-gray-100 dark:border-slate-700 pt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-gray-400" data-i18n="equipmentSection.perAcre">Starting from</span>
+              <span class="text-2xl font-black text-sky-700 dark:text-sky-400">₹320</span>
+              <span class="text-xs text-gray-500" data-i18n="equipmentSection.perAcreSuffix">/ acre</span>
+            </div>
+            <a href="/book?type=tractor" class="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-xl shadow-md transition" data-i18n="equipmentSection.bookNow">
+              Book Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. HOW IT WORKS 5-STEP ANIMATED TIMELINE -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-gray-50/80 dark:bg-slate-900/60 rounded-3xl my-8">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-xs font-bold uppercase tracking-widest text-agri-700 dark:text-emerald-400">Seamless Workflow</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1" data-i18n="howItWorks.heading">How It Works</h2>
+      <p class="text-gray-600 dark:text-gray-300 mt-2 text-sm sm:text-base" data-i18n="howItWorks.subheading">Farmer Registers &rarr; Search Equipment &rarr; Book Service &rarr; Track Booking &rarr; Give Feedback</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+      <!-- Step 1 -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-gray-200 dark:border-slate-700 text-center relative group hover:-translate-y-2 transition-transform">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 flex items-center justify-center text-xl font-black shadow-inner">1</div>
+        <h4 class="font-bold text-base mb-2" data-i18n="howItWorks.step1">1. Register</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed" data-i18n="howItWorks.step1Desc">Farmer enters village, taluk, land acreage, and main crops.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-gray-200 dark:border-slate-700 text-center relative group hover:-translate-y-2 transition-transform">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-lime-100 dark:bg-lime-950 text-lime-800 dark:text-lime-300 flex items-center justify-center text-xl font-black shadow-inner">2</div>
+        <h4 class="font-bold text-base mb-2" data-i18n="howItWorks.step2">2. Search</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed" data-i18n="howItWorks.step2Desc">Filter by equipment type, proximity radius, price, and ratings.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-gray-200 dark:border-slate-700 text-center relative group hover:-translate-y-2 transition-transform">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 flex items-center justify-center text-xl font-black shadow-inner">3</div>
+        <h4 class="font-bold text-base mb-2" data-i18n="howItWorks.step3">3. Book Service</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed" data-i18n="howItWorks.step3Desc">Choose date slot, dynamic quote via Kotlin, or pool in Group Booking.</p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-gray-200 dark:border-slate-700 text-center relative group hover:-translate-y-2 transition-transform">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 flex items-center justify-center text-xl font-black shadow-inner">4</div>
+        <h4 class="font-bold text-base mb-2" data-i18n="howItWorks.step4">4. Track</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed" data-i18n="howItWorks.step4Desc">Real-time SSE event timeline, operator arrival, and spray execution.</p>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-gray-200 dark:border-slate-700 text-center relative group hover:-translate-y-2 transition-transform">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 flex items-center justify-center text-xl font-black shadow-inner">5</div>
+        <h4 class="font-bold text-base mb-2" data-i18n="howItWorks.step5">5. Feedback</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed" data-i18n="howItWorks.step5Desc">Inspect acreage proof photo, download GST invoice, and review in Kannada/English.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FEATURED EQUIPMENT CAROUSEL & TOP-RATED OWNERS MARQUEE -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-agri-700 dark:text-emerald-400">Live From Database</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Featured Spraying Equipment</h2>
+      </div>
+      <a href="/equipment" class="text-xs sm:text-sm font-bold text-agri-800 dark:text-emerald-400 hover:underline flex items-center gap-1">
+        View All 260+ &rarr;
+      </a>
+    </div>
+
+    <!-- Featured Equipment Cards Grid (Loaded from API) -->
+    <div id="featured-equipment-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Loading Skeleton -->
+      <div class="h-72 rounded-2xl skeleton"></div>
+      <div class="h-72 rounded-2xl skeleton"></div>
+      <div class="h-72 rounded-2xl skeleton"></div>
+      <div class="h-72 rounded-2xl skeleton"></div>
+    </div>
+
+    <!-- Top-Rated Owners Marquee -->
+    <div class="mt-16 bg-white dark:bg-slate-800 rounded-2xl p-6 border border-gray-200 dark:border-slate-700 overflow-hidden">
+      <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-4 text-center">Top-Rated Equipment Owners Across Karnataka Hubs</div>
+      <div class="flex gap-6 overflow-x-auto pb-2 scrollbar-none" id="top-owners-strip">
+        <!-- Injected via JavaScript from /api/equipment/featured -->
+        <span class="text-xs text-gray-400">Loading verified owners...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. BUSINESS SECTION: PRICING MODEL & ROI CALCULATOR -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="bg-gradient-to-br from-slate-900 to-agri-950 rounded-3xl p-8 sm:p-12 text-white border border-agri-700/30">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- ROI Calculator -->
+        <div class="space-y-6">
+          <span class="text-xs font-extrabold text-lime-400 uppercase tracking-widest">Farmer Economics & ROI</span>
+          <h2 class="text-3xl font-black">Interactive Spraying Cost Calculator</h2>
+          <p class="text-gray-300 text-sm">Compare traditional manual spraying with high-efficiency AgriConnect machinery hiring.</p>
+
+          <div class="space-y-4 bg-white/5 p-6 rounded-2xl border border-white/10">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>Select Land Acreage:</span>
+                <span id="calc-acres-val" class="text-lime-400 font-bold">10 Acres</span>
+              </div>
+              <input type="range" id="calc-acres-slider" min="1" max="50" value="10" class="w-full accent-lime-400 cursor-pointer">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
+              <div class="p-3 rounded-xl bg-red-950/40 border border-red-500/20">
+                <span class="text-xs text-red-300 font-medium">Manual Spraying Cost</span>
+                <div class="text-2xl font-bold text-red-400 mt-1" id="calc-manual-cost">₹12,000</div>
+                <span class="text-[10px] text-gray-400">@ ₹1,200/acre (Labor + Loss)</span>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/20">
+                <span class="text-xs text-emerald-300 font-medium">AgriConnect Drone/Sprayer</span>
+                <div class="text-2xl font-bold text-emerald-400 mt-1" id="calc-agri-cost">₹4,800</div>
+                <span class="text-[10px] text-gray-400">@ ₹480/acre (Inclusive GST)</span>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-gradient-to-r from-lime-500/20 to-emerald-500/20 border border-lime-400/30 text-center">
+              <span class="text-xs font-semibold text-lime-200">Total Farmer Money Saved:</span>
+              <div class="text-3xl font-black text-lime-400 mt-0.5" id="calc-net-savings">₹7,200 (60% Saved)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Model Breakdown -->
+        <div class="space-y-6">
+          <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-widest">Sustainable Business Model</span>
+          <h2 class="text-3xl font-black">Commission & Subscription Framework</h2>
+          <div class="space-y-4 text-sm text-gray-300">
+            <div class="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+              <span class="text-2xl">💰</span>
+              <div>
+                <h4 class="font-bold text-white text-base">Platform Commission (5% - 10%)</h4>
+                <p class="text-xs text-gray-300 mt-1">Deducted seamlessly from owner payouts on completed bookings. Lowest commission in Karnataka agri-tech.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+              <span class="text-2xl">👥</span>
+              <div>
+                <h4 class="font-bold text-white text-base">Community Group Booking (10% - 15% Off)</h4>
+                <p class="text-xs text-gray-300 mt-1">Shared machinery transport and continuous flight routes lower operational expenses, passed directly to farmers.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+              <span class="text-2xl">⚡</span>
+              <div>
+                <h4 class="font-bold text-white text-base">Owner Pro & Enterprise Subscriptions</h4>
+                <p class="text-xs text-gray-300 mt-1">Equipment owners can upgrade for reduced commission (5%), priority matching, and fleet maintenance telemetry.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. USER ROLES SECTION WITH PORTAL ACCESS -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-agri-700 dark:text-emerald-400">Four Dedicated Portals</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1" data-i18n="roles.heading">Built for the Entire Agri Ecosystem</h2>
+      <p class="text-gray-600 dark:text-gray-300 mt-2 text-sm sm:text-base">Each role features its own secure login, strict RBAC controls, and an 8-10 feature dedicated dashboard.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Role 1: Farmer -->
+      <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-200 dark:border-slate-700 shadow-md hover:border-emerald-500 hover:shadow-xl transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 flex items-center justify-center text-2xl mb-4">🌾</div>
+          <h3 class="text-lg font-bold" data-i18n="roles.farmer">Farmer Portal</h3>
+          <p class="text-xs text-gray-600 dark:text-gray-300 mt-2 leading-relaxed" data-i18n="roles.farmerDesc">Book machinery on demand, save with group booking, track jobs live, and get digital GST invoices.</p>
+        </div>
+        <a href="/portal/farmer" class="mt-6 block text-center py-2.5 rounded-xl bg-emerald-50 dark:bg-slate-700 text-emerald-800 dark:text-emerald-300 font-bold text-xs hover:bg-emerald-100 transition">Enter Farmer Portal &rarr;</a>
+      </div>
+
+      <!-- Role 2: Owner -->
+      <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-200 dark:border-slate-700 shadow-md hover:border-amber-500 hover:shadow-xl transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 flex items-center justify-center text-2xl mb-4">🚜</div>
+          <h3 class="text-lg font-bold" data-i18n="roles.owner">Equipment Owner</h3>
+          <p class="text-xs text-gray-600 dark:text-gray-300 mt-2 leading-relaxed" data-i18n="roles.ownerDesc">List your sprayers, set hourly/acre rates, manage operator dispatch, and receive timely payouts.</p>
+        </div>
+        <a href="/portal/owner" class="mt-6 block text-center py-2.5 rounded-xl bg-amber-50 dark:bg-slate-700 text-amber-800 dark:text-amber-300 font-bold text-xs hover:bg-amber-100 transition">Enter Owner Portal &rarr;</a>
+      </div>
+
+      <!-- Role 3: Operator -->
+      <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-200 dark:border-slate-700 shadow-md hover:border-sky-500 hover:shadow-xl transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 flex items-center justify-center text-2xl mb-4">🎮</div>
+          <h3 class="text-lg font-bold" data-i18n="roles.operator">Pilot & Operator</h3>
+          <p class="text-xs text-gray-600 dark:text-gray-300 mt-2 leading-relaxed" data-i18n="roles.operatorDesc">View assigned routes, upload field proof photos, log chemical dosage, and earn per executed acre.</p>
+        </div>
+        <a href="/portal/operator" class="mt-6 block text-center py-2.5 rounded-xl bg-sky-50 dark:bg-slate-700 text-sky-800 dark:text-sky-300 font-bold text-xs hover:bg-sky-100 transition">Enter Operator Portal &rarr;</a>
+      </div>
+
+      <!-- Role 4: Admin -->
+      <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-gray-200 dark:border-slate-700 shadow-md hover:border-purple-500 hover:shadow-xl transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300 flex items-center justify-center text-2xl mb-4">🛡️</div>
+          <h3 class="text-lg font-bold" data-i18n="roles.admin">Administrator</h3>
+          <p class="text-xs text-gray-600 dark:text-gray-300 mt-2 leading-relaxed" data-i18n="roles.adminDesc">Monitor all bookings, resolve disputes, oversee platform commission, and inspect predictive forecasts.</p>
+        </div>
+        <a href="/portal/admin" class="mt-6 block text-center py-2.5 rounded-xl bg-purple-50 dark:bg-slate-700 text-purple-800 dark:text-purple-300 font-bold text-xs hover:bg-purple-100 transition">Enter Admin Portal &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. KEY FEATURES GRID -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-agri-700 dark:text-emerald-400">Enterprise Capabilities</span>
+      <h2 class="text-3xl font-extrabold tracking-tight mt-1">Platform Highlights & Features</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+        <div class="text-2xl mb-3">📍</div>
+        <h4 class="font-bold text-base mb-1">Location-Based Search</h4>
+        <p class="text-xs text-gray-500">Haversine formula calculates exact radial distances across Karnataka taluks and villages.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+        <div class="text-2xl mb-3">📊</div>
+        <h4 class="font-bold text-base mb-1">Price Comparison</h4>
+        <p class="text-xs text-gray-500">Side-by-side specs, rate breakdown, and smart recommendation badges for all machinery.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+        <div class="text-2xl mb-3">🤝</div>
+        <h4 class="font-bold text-base mb-1">Group Booking Engine</h4>
+        <p class="text-xs text-gray-500">Automated cost-splitting algorithm in Kotlin splits group expenses proportionally.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+        <div class="text-2xl mb-3">📡</div>
+        <h4 class="font-bold text-base mb-1">Live SSE Tracking</h4>
+        <p class="text-xs text-gray-500">Server-Sent Events stream live status updates to farmer phones without polling.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+        <div class="text-2xl mb-3">🌐</div>
+        <h4 class="font-bold text-base mb-1">Bilingual (EN / KN)</h4>
+        <p class="text-xs text-gray-500">Pure client-side JSON dictionary with local Noto Sans Kannada font rendering.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+        <div class="text-2xl mb-3">🧾</div>
+        <h4 class="font-bold text-base mb-1">GST Invoices & QR</h4>
+        <p class="text-xs text-gray-500">Itemized 18% GST tax invoices with verification QR codes generated completely offline.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+        <div class="text-2xl mb-3">📈</div>
+        <h4 class="font-bold text-base mb-1">Predictive Analytics</h4>
+        <p class="text-xs text-gray-500">Python microservice runs OLS regression and moving averages to forecast seasonal spray demand.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+        <div class="text-2xl mb-3">🔒</div>
+        <h4 class="font-bold text-base mb-1">Zero-Trust RBAC</h4>
+        <p class="text-xs text-gray-500">httpOnly JWT cookies, account lockout after 5 attempts, and role protection on every API.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. TECHNOLOGY USED & ARCHITECTURE DIAGRAM -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 sm:p-12 border border-gray-200 dark:border-slate-700">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-agri-700 dark:text-emerald-400">Polyglot Architecture</span>
+        <h2 class="text-3xl font-extrabold tracking-tight mt-1">Technology Stack & Microservices</h2>
+        <p class="text-xs text-gray-500 mt-1">Node.js + Kotlin + Python + SQLite + Tailwind CSS (Zero installation on PC)</p>
+      </div>
+
+      <!-- Inline SVG Architecture Diagram -->
+      <div class="w-full overflow-x-auto p-4 bg-gray-50 dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+        <svg viewBox="0 0 900 320" class="w-full min-w-[700px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Client Layer -->
+          <rect x="20" y="30" width="180" height="260" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="110" y="60" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="bold" fill="#14532d">CLIENT BROWSER</text>
+          <rect x="35" y="80" width="150" height="40" rx="8" fill="#ffffff"/>
+          <text x="110" y="105" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="bold" fill="#1f2937">HTML5 / Tailwind CSS</text>
+          <rect x="35" y="130" width="150" height="40" rx="8" fill="#ffffff"/>
+          <text x="110" y="155" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="bold" fill="#1f2937">Vanilla JS / i18n Engine</text>
+          <rect x="35" y="180" width="150" height="40" rx="8" fill="#ffffff"/>
+          <text x="110" y="205" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="bold" fill="#1f2937">Vendored Chart & Leaflet</text>
+          <rect x="35" y="230" width="150" height="40" rx="8" fill="#ffffff"/>
+          <text x="110" y="255" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="bold" fill="#1f2937">SSE Live Updates</text>
+
+          <!-- Connector Arrow 1 -->
+          <path d="M200 160 L280 160" stroke="#15803d" stroke-width="3" marker-end="url(#arrow)"/>
+
+          <!-- Gateway Layer: Node.js -->
+          <rect x="280" y="30" width="220" height="260" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+          <text x="390" y="60" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="bold" fill="#14532d">NODE.JS & EXPRESS (3000)</text>
+          <rect x="295" y="80" width="190" height="35" rx="6" fill="#ffffff"/>
+          <text x="390" y="102" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="bold" fill="#111827">REST API Gateway & RBAC</text>
+          <rect x="295" y="125" width="190" height="35" rx="6" fill="#ffffff"/>
+          <text x="390" y="147" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="bold" fill="#111827">JWT Cookies & Session</text>
+          <rect x="295" y="170" width="190" height="35" rx="6" fill="#ffffff"/>
+          <text x="390" y="192" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="bold" fill="#111827">Proxy & Fallback Engine</text>
+          <rect x="295" y="215" width="190" height="60" rx="6" fill="#ffffff"/>
+          <text x="390" y="238" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="bold" fill="#111827">Static Page Renderer</text>
+          <text x="390" y="255" text-anchor="middle" font-family="system-ui" font-size="9" fill="#6b7280">8 Sub-pages + 4 Dashboards</text>
+
+          <!-- Branch Arrows -->
+          <path d="M500 110 L580 80" stroke="#0284c7" stroke-width="2.5"/>
+          <path d="M500 210 L580 240" stroke="#7c3aed" stroke-width="2.5"/>
+
+          <!-- Microservice 1: Kotlin Engine -->
+          <rect x="580" y="30" width="180" height="110" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="670" y="55" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="bold" fill="#0369a1">KOTLIN ENGINE (5002)</text>
+          <text x="670" y="75" text-anchor="middle" font-family="system-ui" font-size="9" fill="#0c4a6e">&bull; Dynamic Pricing Formula</text>
+          <text x="670" y="92" text-anchor="middle" font-family="system-ui" font-size="9" fill="#0c4a6e">&bull; Slot Conflict Detection</text>
+          <text x="670" y="110" text-anchor="middle" font-family="system-ui" font-size="9" fill="#0c4a6e">&bull; Group Split & Scoring</text>
+
+          <!-- Microservice 2: Python Analytics -->
+          <rect x="580" y="180" width="180" height="110" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="670" y="205" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="bold" fill="#6b21a8">PYTHON SERVICE (5001)</text>
+          <text x="670" y="225" text-anchor="middle" font-family="system-ui" font-size="9" fill="#581c87">&bull; OLS Linear Regression</text>
+          <text x="670" y="242" text-anchor="middle" font-family="system-ui" font-size="9" fill="#581c87">&bull; 3-Month Moving Average</text>
+          <text x="670" y="260" text-anchor="middle" font-family="system-ui" font-size="9" fill="#581c87">&bull; CSV & HTML Reports</text>
+
+          <!-- Shared Database Layer -->
+          <rect x="790" y="70" width="100" height="180" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="840" y="105" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="bold" fill="#78350f">SQLITE DB</text>
+          <text x="840" y="125" text-anchor="middle" font-family="system-ui" font-size="9" fill="#92400e">agriconnect.db</text>
+          <text x="840" y="145" text-anchor="middle" font-family="system-ui" font-size="8" fill="#92400e">&bull; WAL Mode</text>
+          <text x="840" y="160" text-anchor="middle" font-family="system-ui" font-size="8" fill="#92400e">&bull; Foreign Keys</text>
+          <text x="840" y="175" text-anchor="middle" font-family="system-ui" font-size="8" fill="#92400e">&bull; 30+ Tables</text>
+          <text x="840" y="190" text-anchor="middle" font-family="system-ui" font-size="8" fill="#92400e">&bull; 3 Views</text>
+          <text x="840" y="205" text-anchor="middle" font-family="system-ui" font-size="8" fill="#92400e">&bull; Zero Server</text>
+
+          <path d="M760 85 L790 120" stroke="#d97706" stroke-width="2"/>
+          <path d="M760 235 L790 200" stroke="#d97706" stroke-width="2"/>
+          <path d="M500 160 L790 160" stroke="#d97706" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. TESTIMONIALS, FAQS, EXPECTED OUTCOME, PARTNERS, NEWSLETTER -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+    <!-- Testimonials Carousel -->
+    <div class="bg-gray-100 dark:bg-slate-800/80 rounded-3xl p-8 sm:p-12">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-agri-700 dark:text-emerald-400">Farmer Stories</span>
+        <h2 class="text-3xl font-extrabold tracking-tight mt-1">What Karnataka Farmers Say</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-sm space-y-3">
+          <div class="flex text-amber-400 text-sm">★★★★★</div>
+          <p class="text-xs text-gray-600 dark:text-gray-300 italic">"ತುಂಬಾ ಉತ್ತಮವಾದ ಸಿಂಪರಣೆ ಸೇವೆ. ಡ್ರೋನ್ ಮೂಲಕ 1 ಗಂಟೆಯಲ್ಲಿ 5 ಎಕರೆ ಮುಗಿಸಿದರು. ಬೆಳೆ ಹಾನಿಯಾಗಲಿಲ್ಲ."</p>
+          <div class="pt-2 border-t border-gray-100 dark:border-slate-700">
+            <span class="font-bold text-xs block">Basavaraj Patil</span>
+            <span class="text-[10px] text-gray-500">Paddy Farmer, Kembhavi Village</span>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-sm space-y-3">
+          <div class="flex text-amber-400 text-sm">★★★★★</div>
+          <p class="text-xs text-gray-600 dark:text-gray-300 italic">"Tractor boom sprayer saved our village cluster ₹12,000 on maize armyworm defense. Quick booking."</p>
+          <div class="pt-2 border-t border-gray-100 dark:border-slate-700">
+            <span class="font-bold text-xs block">Ramesh Gowda</span>
+            <span class="text-[10px] text-gray-500">Maize Farmer, Mandya Hub</span>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-sm space-y-3">
+          <div class="flex text-amber-400 text-sm">★★★★★</div>
+          <p class="text-xs text-gray-600 dark:text-gray-300 italic">"As an equipment owner with 3 drones, AgriConnect generated over ₹85,000 in payouts last month alone."</p>
+          <div class="pt-2 border-t border-gray-100 dark:border-slate-700">
+            <span class="font-bold text-xs block">Mallikarjun Biradar</span>
+            <span class="text-[10px] text-gray-500">Equipment Owner, Afzalpur</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 FAQ Accordions -->
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-agri-700 dark:text-emerald-400">Frequently Asked Questions</span>
+        <h2 class="text-3xl font-extrabold tracking-tight mt-1">Got Questions? We Have Answers</h2>
+      </div>
+
+      <div class="space-y-3" id="faq-accordion-container">
+        <!-- Injected via JavaScript from /api/support/faqs -->
+        <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+          <button class="w-full flex justify-between items-center text-left font-bold text-sm">
+            <span>How do I book spraying equipment on AgriConnect?</span>
+            <span>+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expected Outcome Section -->
+    <div class="bg-gradient-to-r from-emerald-900 to-agri-900 text-white rounded-3xl p-8 sm:p-10 text-center space-y-4">
+      <h3 class="text-2xl font-bold">Expected Project Outcome</h3>
+      <p class="text-xs sm:text-sm text-gray-200 max-w-3xl mx-auto leading-relaxed">
+        AgriConnect democratizes mechanization for small and marginal farmers across Karnataka by lowering application costs by 60%, eliminating pesticide poisoning hazards, ensuring uniform droplet coverage through RTK drones and precision sprayers, and generating predictable rental income for rural equipment owners.
+      </p>
+    </div>
+
+    <!-- Partner Logos Strip (Text-Based) -->
+    <div class="text-center pt-4">
+      <span class="text-xs font-bold uppercase tracking-widest text-gray-400 block mb-4">Aligned With Government Initiatives & Standards</span>
+      <div class="flex flex-wrap items-center justify-center gap-8 text-xs font-extrabold text-gray-400">
+        <span class="px-3 py-1 rounded-lg border border-gray-200 dark:border-slate-700">KISAN DRONE SCHEME</span>
+        <span class="px-3 py-1 rounded-lg border border-gray-200 dark:border-slate-700">SUB-MISSION ON AGRI MECHANIZATION (SMAM)</span>
+        <span class="px-3 py-1 rounded-lg border border-gray-200 dark:border-slate-700">CUSTOM HIRING CENTERS (CHC)</span>
+        <span class="px-3 py-1 rounded-lg border border-gray-200 dark:border-slate-700">DGCA DRONE RULES 2021</span>
+        <span class="px-3 py-1 rounded-lg border border-gray-200 dark:border-slate-700">DIGITAL AGRI MISSION</span>
+      </div>
+    </div>
+
+    <!-- Newsletter & Lead Capture Form -->
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 border border-gray-200 dark:border-slate-700 text-center max-w-2xl mx-auto space-y-4">
+      <h3 class="text-xl font-bold">Get Seasonal Spray & Pest Alerts on WhatsApp / Email</h3>
+      <p class="text-xs text-gray-500">Subscribe for free Kharif and Rabi advisory bulletins delivered directly to your phone.</p>
+      <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+        <input type="text" id="newsletter-input" placeholder="Enter mobile or email" required class="flex-1 px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm outline-none focus:ring-2 focus:ring-agri-600">
+        <button type="submit" class="bg-agri-800 hover:bg-agri-900 text-white font-bold text-xs uppercase px-6 py-3 rounded-xl shadow-md transition">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 14. FOOTER (STUDENT CREDIT ON EVERY PAGE) -->
+  <footer class="bg-slate-950 text-gray-400 text-xs border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- Col 1: About & Credit -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-agri-700 flex items-center justify-center text-white font-black">A</div>
+          <span class="text-lg font-black text-white">AgriConnect</span>
+        </div>
+        <p class="text-xs text-gray-400">Digital Solution for Smart Farming. Smart Agricultural Spraying Equipment Booking and Rental Platform.</p>
+        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-emerald-400 font-semibold text-[11px]">
+          🎓 Developed by: <span class="text-white">Varsha Patil</span><br>
+        </div>
+      </div>
+
+      <!-- Col 2: Quick Links -->
+      <div class="space-y-2">
+        <span class="font-bold text-white uppercase tracking-wider text-[11px]">Platform Pages</span>
+        <ul class="space-y-1.5">
+          <li><a href="/equipment" class="hover:text-emerald-400 transition">Equipment Catalog</a></li>
+          <li><a href="/search" class="hover:text-emerald-400 transition">Location Search & Map</a></li>
+          <li><a href="/book" class="hover:text-emerald-400 transition">Book Spraying Service</a></li>
+          <li><a href="/track" class="hover:text-emerald-400 transition">Track Live Booking</a></li>
+          <li><a href="/pricing" class="hover:text-emerald-400 transition">Pricing & Slabs</a></li>
+          <li><a href="/owners" class="hover:text-emerald-400 transition">Partner Marketplace</a></li>
+          <li><a href="/advisory" class="hover:text-emerald-400 transition">Crop Advisory & Pests</a></li>
+          <li><a href="/support" class="hover:text-emerald-400 transition">About & Support</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Role Portals -->
+      <div class="space-y-2">
+        <span class="font-bold text-white uppercase tracking-wider text-[11px]">Portal Logins</span>
+        <ul class="space-y-1.5">
+          <li><a href="/portal/farmer" class="hover:text-emerald-400 transition">Farmer Dashboard</a></li>
+          <li><a href="/portal/owner" class="hover:text-emerald-400 transition">Equipment Owner Portal</a></li>
+          <li><a href="/portal/operator" class="hover:text-emerald-400 transition">Drone Pilot / Operator</a></li>
+          <li><a href="/portal/admin" class="hover:text-emerald-400 transition">Platform Administrator</a></li>
+          <li><a href="/portal" class="text-emerald-400 font-bold hover:underline">Role Selector Hub &rarr;</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Contact & Viva Note -->
+      <div class="space-y-2">
+        <span class="font-bold text-white uppercase tracking-wider text-[11px]">Kisan Helpline & Viva</span>
+        <p class="text-xs">Toll-free Kisan Support: <strong class="text-white">+91 80000 55444</strong></p>
+        <p class="text-xs">Support Email: <strong class="text-white">support@agriconnect.in</strong></p>
+        <p class="text-xs">Operating Hub: Kalaburagi, Raichur, Hubballi, Belagavi, Mandya, Karnataka.</p>
+        <a href="/support#documentation" class="inline-block mt-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-lime-400 text-[10px] font-bold">
+          View Architecture & Viva Docs &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-800 text-center py-4 text-gray-500 text-[11px]">
+      © 2026 AgriConnect Platform &bull; Developed by Varsha Patil &bull; All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/i18n.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/carousel.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initialize Hero Carousel
+      new AutoCarousel('hero-carousel-container', { interval: 5000, autoplay: true });
+
+      // 2. Fetch Live Statistics from API
+      fetch('/api/analytics/kpis')
+        .then(r => r.json())
+        .then(res => {
+          if (res.success && res.data) {
+            document.getElementById('stat-farmers').textContent = res.data.totalFarmers + '+';
+            document.getElementById('stat-owners').textContent = res.data.totalOwners + '+';
+            document.getElementById('stat-equipment').textContent = res.data.activeEquipment + '+';
+            document.getElementById('stat-acres').textContent = Number(res.data.totalAcresSprayed).toLocaleString('en-IN') + '+';
+            document.getElementById('stat-bookings').textContent = Number(res.data.completedBookings).toLocaleString('en-IN') + '+';
+            document.getElementById('stat-savings').textContent = '₹' + (res.data.estimatedFarmerSavings / 10000000).toFixed(2) + ' Cr+';
+          }
+        }).catch(err => console.warn('Stats fetch fallback'));
+
+      // 3. Fetch Featured Equipment from API
+      fetch('/api/equipment/featured')
+        .then(r => r.json())
+        .then(res => {
+          if (res.success && res.featured) {
+            const container = document.getElementById('featured-equipment-grid');
+            container.innerHTML = res.featured.slice(0, 4).map(eq => `
+              <div class="bg-white dark:bg-slate-800 rounded-2xl border border-gray-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-lg transition p-4 flex flex-col justify-between">
+                <div>
+                  <div class="h-36 bg-gray-50 dark:bg-slate-900/50 rounded-xl p-2 flex items-center justify-center mb-3 overflow-hidden">
+                    <img src="${eq.primary_image || '/images/equipment/agricultural_drone.jpg'}" class="h-full w-full object-cover rounded-lg">
+                  </div>
+                  <div class="text-[10px] text-emerald-600 font-bold uppercase tracking-wider">${eq.type_name_en}</div>
+                  <h4 class="font-bold text-sm text-gray-900 dark:text-white mt-0.5 truncate">${eq.model_name}</h4>
+                  <div class="text-xs text-gray-500 mt-1">📍 ${eq.taluk}, ${eq.district}</div>
+                </div>
+                <div class="pt-3 border-t border-gray-100 dark:border-slate-700 mt-3 flex items-center justify-between">
+                  <div>
+                    <span class="text-base font-black text-agri-800 dark:text-emerald-400">₹${eq.base_rate_per_acre}</span>
+                    <span class="text-[10px] text-gray-400">/ acre</span>
+                  </div>
+                  <a href="/book?eqId=${eq.id}" class="text-xs font-bold text-white bg-agri-800 hover:bg-agri-900 px-3 py-1.5 rounded-lg">Book</a>
+                </div>
+              </div>
+            `).join('');
+
+            // Owners strip
+            const ownersContainer = document.getElementById('top-owners-strip');
+            if (ownersContainer && res.topOwners) {
+              ownersContainer.innerHTML = res.topOwners.map(o => `
+                <div class="min-w-[220px] p-3 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-700 flex items-center gap-3 shrink-0">
+                  <div class="w-9 h-9 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 flex items-center justify-center font-bold text-xs shrink-0">
+                    ${o.owner_name.charAt(0)}
+                  </div>
+                  <div class="truncate">
+                    <div class="font-bold text-xs text-gray-900 dark:text-white truncate">${o.owner_name}</div>
+                    <div class="text-[10px] text-gray-500">📍 ${o.taluk} &bull; ★ ${o.total_rating}</div>
+                  </div>
+                </div>
+              `).join('');
+            }
+          }
+        });
+
+      // 4. Fetch FAQs from API
+      fetch('/api/support/faqs')
+        .then(r => r.json())
+        .then(res => {
+          if (res.success && res.data) {
+            const container = document.getElementById('faq-accordion-container');
+            container.innerHTML = res.data.slice(0, 8).map(faq => `
+              <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition">
+                <button class="faq-toggle w-full flex justify-between items-center text-left font-bold text-sm text-gray-900 dark:text-white">
+                  <span>${faq.question_en}</span>
+                  <span class="text-lg text-emerald-600 transition-transform">+</span>
+                </button>
+                <div class="faq-answer hidden mt-3 pt-3 border-t border-gray-100 dark:border-slate-700 text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                  <p>${faq.answer_en}</p>
+                  <p class="mt-1 text-emerald-800 dark:text-emerald-300 font-medium">${faq.answer_kn}</p>
+                </div>
+              </div>
+            `).join('');
+
+            document.querySelectorAll('.faq-toggle').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const ans = btn.nextElementSibling;
+                const icon = btn.querySelector('span:last-child');
+                ans.classList.toggle('hidden');
+                icon.textContent = ans.classList.contains('hidden') ? '+' : '−';
+              });
+            });
+          }
+        });
+
+      // 5. Interactive ROI Calculator Logic
+      const acresSlider = document.getElementById('calc-acres-slider');
+      const acresVal = document.getElementById('calc-acres-val');
+      const manualCost = document.getElementById('calc-manual-cost');
+      const agriCost = document.getElementById('calc-agri-cost');
+      const netSavings = document.getElementById('calc-net-savings');
+
+      if (acresSlider) {
+        acresSlider.addEventListener('input', (e) => {
+          const ac = Number(e.target.value);
+          acresVal.textContent = ac + ' Acres';
+          const manual = ac * 1200;
+          const agri = Math.round(ac * 480);
+          const saved = manual - agri;
+          manualCost.textContent = '₹' + manual.toLocaleString('en-IN');
+          agriCost.textContent = '₹' + agri.toLocaleString('en-IN');
+          netSavings.textContent = '₹' + saved.toLocaleString('en-IN') + ' (60% Saved)';
+        });
+      }
+
+      // 6. Newsletter Subscription
+      const newsForm = document.getElementById('newsletter-form');
+      if (newsForm) {
+        newsForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const contact = document.getElementById('newsletter-input').value;
+          try {
+            const res = await fetch('/api/support/newsletter', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contact })
+            });
+            const data = await res.json();
+            if (data.success) {
+              window.toast.success(data.message);
+              newsForm.reset();
+            }
+          } catch (err) {
+            window.toast.error('Failed to subscribe. Please try again.');
+          }
+        });
+      }
+
+      // Auto-set today in quick search
+      const qd = document.getElementById('quick-date-picker');
+      if (qd) qd.value = new Date().toISOString().split('T')[0];
+    });
+  </script>
+</body>
+</html>

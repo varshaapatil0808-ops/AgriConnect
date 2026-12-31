@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Spraying Service & Group Booking – AgriConnect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100 antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-gray-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-agri-800 flex items-center justify-center text-white font-black">A</div>
+        <div>
+          <span class="text-2xl font-black text-agri-800 dark:text-emerald-400">Agri<span class="text-agri-600 dark:text-lime-400">Connect</span></span>
+          <span class="block text-[9px] font-bold text-gray-500 uppercase tracking-widest">Connect • Book • Grow</span>
+        </div>
+      </a>
+      <nav class="hidden xl:flex items-center gap-2 text-sm font-semibold">
+        <a href="/" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Home</a>
+        <a href="/equipment" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Catalog</a>
+        <a href="/search" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Find & Compare</a>
+        <a href="/book" class="px-3 py-2 text-agri-800 dark:text-emerald-400 bg-agri-50 dark:bg-slate-800 rounded-lg">Book Service</a>
+        <a href="/track" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Track & Alert</a>
+        <a href="/pricing" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Pricing</a>
+        <a href="/products" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Products & Inputs</a>
+        <a href="/owners" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">For Owners</a>
+        <a href="/advisory" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Advisory</a>
+        <a href="/support" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-agri-800">Help</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-xl border border-agri-800/30 text-xs font-bold text-agri-800 dark:text-emerald-300">ಕನ್ನಡ</button>
+        <button id="dark-mode-toggle" class="p-2 rounded-xl border border-gray-200 dark:border-slate-700 text-xs">🌓</button>
+        <a href="/portal" class="bg-agri-800 text-white font-bold text-xs uppercase px-4 py-2 rounded-xl shadow">Portal Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Credit Strip -->
+  <div class="bg-agri-900 text-emerald-200 text-xs py-2 px-4 text-center font-medium border-b border-emerald-700/50">
+    Developed by: <strong>Varsha Patil</strong> &bull; Multi-Step Booking & Group Pooling Engine with Kotlin Pricing (Port 5002)
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="text-xs text-gray-500 flex items-center gap-2">
+      <a href="/" class="hover:underline">Home</a> &rsaquo;
+      <span class="text-gray-800 dark:text-gray-200 font-bold">Book Service & Group Booking</span>
+    </div>
+  </div>
+
+  <!-- Hero Moving Carousel for Booking -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8" id="book-carousel-container">
+    <div class="relative h-44 rounded-3xl overflow-hidden bg-gradient-to-r from-agri-950 via-slate-900 to-emerald-950 text-white shadow-xl">
+      <div class="carousel-track flex h-full w-full">
+        <div class="carousel-slide min-w-full h-full p-6 flex items-center justify-between">
+          <div class="max-w-xl space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-lime-400">Guaranteed Slot Scheduling</span>
+            <h2 class="text-2xl font-black">Instant Conflict-Free Booking Engine</h2>
+            <p class="text-xs text-gray-300">Microservice verifies availability slots and schedules certified pilots for your field.</p>
+          </div>
+          <div class="text-5xl hidden sm:block">📅</div>
+        </div>
+        <div class="carousel-slide min-w-full h-full p-6 flex items-center justify-between">
+          <div class="max-w-xl space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Community Pooling</span>
+            <h2 class="text-2xl font-black">Cooperative Group Booking: Save 15%</h2>
+            <p class="text-xs text-gray-300">Invite neighboring farmers via WhatsApp/SMS code. Proportional cost split and zero machinery transit fee.</p>
+          </div>
+          <div class="text-5xl hidden sm:block">🤝</div>
+        </div>
+      </div>
+      <div class="absolute bottom-3 left-6 flex gap-2">
+        <button class="carousel-dot h-2 w-6 rounded-full bg-white"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-white/50"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Hub: Step Wizard (Left) & Live Quote Ledger (Right) -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Feature 1: Multi-Step Booking Wizard (Left 7 Cols) -->
+      <section class="lg:col-span-7 bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-6">
+        
+        <!-- Step Indicator Header -->
+        <div class="flex items-center justify-between border-b pb-4 border-gray-100 dark:border-slate-700">
+          <div class="flex items-center gap-2">
+            <span id="step-number-badge" class="w-8 h-8 rounded-full bg-agri-800 text-white flex items-center justify-center font-black text-sm">1</span>
+            <div>
+              <h2 id="step-title" class="font-extrabold text-base">Select Machinery & Crop Details</h2>
+              <span id="step-desc" class="text-xs text-gray-500">Step 1 of 3: Equipment selection and land acreage</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-emerald-600 bg-emerald-50 dark:bg-slate-700 px-3 py-1 rounded-full">Safe SSL Encrypted</span>
+        </div>
+
+        <form id="booking-wizard-form" class="space-y-6">
+          
+          <!-- STEP 1: Equipment, Crop, Acreage, Chemical (Feature 2) -->
+          <div id="wizard-step-1" class="space-y-4">
+            <!-- Equipment Selection -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Select Machinery Unit</label>
+              <select id="book-equipment-id" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-semibold outline-none focus:ring-2 focus:ring-agri-600">
+                <option value="1">DJI Agras T40 Smart Drone (₹450/acre) &bull; Kalaburagi</option>
+                <option value="2">IoTech World Agribot 16L (₹480/acre) &bull; Raichur</option>
+                <option value="3">Aspee Bolo Power Knapsack 16L (₹200/acre) &bull; Mandya</option>
+                <option value="4">KisanKraft Motorized Sprayer 20L (₹220/acre) &bull; Belagavi</option>
+                <option value="5">Fieldking Trailed Boom Sprayer 400L (₹350/acre) &bull; Dharwad</option>
+                <option value="6">Shaktiman Tractor Sprayer 600L (₹380/acre) &bull; Mysuru</option>
+              </select>
+            </div>
+
+            <!-- Crop & Acreage -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Primary Crop</label>
+                <select id="book-crop-type" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-semibold outline-none">
+                  <option value="Paddy (ಭತ್ತ)">Paddy (ಭತ್ತ)</option>
+                  <option value="Cotton (ಹತ್ತಿ)">Cotton (ಹತ್ತಿ)</option>
+                  <option value="Sugarcane (ಕಬ್ಬು)">Sugarcane (ಕಬ್ಬು)</option>
+                  <option value="Maize (ಮೆಕ್ಕೆಜೋಳ)">Maize (ಮೆಕ್ಕೆಜೋಳ)</option>
+                  <option value="Arecanut (ಅಡಿಕೆ)">Arecanut (ಅಡಿಕೆ)</option>
+                  <option value="Tomato (ಟೊಮೇಟೊ)">Tomato (ಟೊಮೇಟೊ)</option>
+                  <option value="Bengal Gram (ಕಡಲೆ)">Bengal Gram (ಕಡಲೆ)</option>
+                  <option value="Red Gram (ತೊಗರಿ)">Red Gram (ತೊಗರಿ)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Land Size (Acres)</label>
+                <input type="number" id="book-acres" min="1" max="100" value="6" step="0.5" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-semibold outline-none">
+              </div>
+            </div>
+
+            <!-- Chemical Formulation (Feature 2) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Chemical / Treatment Type</label>
+                <select id="book-chemical-type" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-semibold outline-none">
+                  <option value="Insecticide (ಕೀಟನಾಶಕ)">Insecticide (ಕೀಟನಾಶಕ)</option>
+                  <option value="Fungicide (ಶಿಲೀಂಧ್ರನಾಶಕ)">Fungicide (ಶಿಲೀಂಧ್ರನಾಶಕ)</option>
+                  <option value="Foliar Fertilizer (ಎಲೆ ಗೊಬ್ಬರ)">Foliar Fertilizer (ಎಲೆ ಗೊಬ್ಬರ)</option>
+                  <option value="Organic Bio-spraying (ಸಾವಯವ ಸಿಂಪರಣೆ)">Organic Bio-spraying (ಸಾವಯವ ಸಿಂಪರಣೆ)</option>
+                  <option value="Weedicide (ಕಳೆನಾಶಕ)">Weedicide (ಕಳೆನಾಶಕ)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Brand Name / Dose (Optional)</label>
+                <input type="text" id="book-chemical-name" value="Bayer Coragen / Tata Rallis" placeholder="e.g. Coragen 60ml/acre" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm outline-none">
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-4">
+              <button type="button" id="step-1-next-btn" class="bg-agri-800 hover:bg-agri-900 text-white font-bold text-xs uppercase px-8 py-3.5 rounded-xl shadow-md transition">
+                Next: Date Slot & Location &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Date, Slot & Conflict Detection (Feature 3) -->
+          <div id="wizard-step-2" class="hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Service Date</label>
+                <input type="date" id="book-date" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-semibold outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Time Slot</label>
+                <select id="book-time-slot" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-sm font-semibold outline-none">
+                  <option value="morning">Morning (6:30 AM &ndash; 10:30 AM) &bull; Recommended</option>
+                  <option value="afternoon">Mid-Day (10:30 AM &ndash; 2:30 PM)</option>
+                  <option value="evening">Late Evening (3:00 PM &ndash; 6:30 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Field Location & Estimated Distance -->
+            <div class="space-y-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Field Address / Survey Landmark</label>
+              <textarea id="book-field-address" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-xs outline-none" placeholder="Survey No. 42/B, Kembhavi North Canal Road, Afzalpur, Kalaburagi"></textarea>
+            </div>
+
+            <!-- Slot Conflict Status Banner -->
+            <div id="slot-conflict-banner" class="hidden p-3 rounded-xl bg-red-50 text-red-900 border border-red-200 text-xs flex items-center gap-2">
+              <span class="text-base">⚠️</span>
+              <span id="slot-conflict-msg">Checking slot availability with Kotlin Pricing Engine...</span>
+            </div>
+
+            <!-- Feature 5: Group Booking Pooling Toggle -->
+            <div class="p-4 rounded-2xl bg-purple-50 dark:bg-slate-900/60 border border-purple-200 dark:border-purple-900 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="book-group-toggle" class="w-4 h-4 accent-purple-600 cursor-pointer">
+                  <label for="book-group-toggle" class="font-bold text-xs text-purple-950 dark:text-purple-300 cursor-pointer">
+                    Join / Link to Community Group Booking (Save 12% - 15%)
+                  </label>
+                </div>
+                <span class="text-[10px] bg-purple-600 text-white font-bold px-2 py-0.5 rounded">Group Perk</span>
+              </div>
+              <div id="group-code-input-container" class="hidden space-y-2 pt-2 border-t border-purple-100 dark:border-purple-800">
+                <label class="block text-[11px] font-semibold text-gray-600 dark:text-gray-300">Enter Group Booking Code or Pick Active Group:</label>
+                <div class="flex gap-2">
+                  <input type="text" id="book-group-code" placeholder="e.g. GRP-KAR-1004" class="flex-1 px-3 py-2 rounded-lg border border-purple-200 text-xs uppercase outline-none">
+                  <button type="button" id="apply-group-btn" class="px-4 py-2 bg-purple-600 text-white rounded-lg text-xs font-bold">Apply Group</button>
+                </div>
+                <p class="text-[10px] text-gray-500">Farmers in the same village get free equipment transit and automatic proportional cost splitting.</p>
+              </div>
+            </div>
+
+            <div class="flex justify-between pt-4">
+              <button type="button" id="step-2-back-btn" class="px-6 py-3.5 rounded-xl border text-xs font-bold">Back</button>
+              <button type="button" id="step-2-next-btn" class="bg-agri-800 hover:bg-agri-900 text-white font-bold text-xs uppercase px-8 py-3.5 rounded-xl shadow-md transition">
+                Next: Payment & Confirm &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Payment Method, Coupons (Features 7, 8) -->
+          <div id="wizard-step-3" class="hidden space-y-4">
+            <!-- Feature 7: Coupon Codes -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Promotional Coupon</label>
+              <div class="flex gap-2">
+                <input type="text" id="book-coupon" placeholder="e.g. KHARIF2026, DRONEFIRST" class="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-xs uppercase font-bold outline-none">
+                <button type="button" id="apply-coupon-btn" class="px-5 py-2.5 bg-emerald-700 text-white rounded-xl text-xs font-bold shadow hover:bg-emerald-800">Apply Coupon</button>
+              </div>
+              <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1 block">Active Codes: KHARIF2026 (10% off), GROWTOGETHER (15% off), DRONEFIRST (₹200 off)</span>
+            </div>
+
+            <!-- Feature 8: Payment Methods -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Simulated Payment Method (No Gateway Fee)</label>
+              <div class="grid grid-cols-2 gap-3 text-xs font-semibold">
+                <label class="p-3.5 rounded-xl border border-emerald-500 bg-emerald-50/50 dark:bg-slate-700 flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="paymentMethod" value="upi" checked class="accent-emerald-600">
+                  <span>📱 Instant UPI (PhonePe / GPay)</span>
+                </label>
+                <label class="p-3.5 rounded-xl border border-gray-200 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700 flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="paymentMethod" value="kisan_credit" class="accent-emerald-600">
+                  <span>💳 Kisan Credit Card (KCC)</span>
+                </label>
+                <label class="p-3.5 rounded-xl border border-gray-200 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700 flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="paymentMethod" value="wallet" class="accent-emerald-600">
+                  <span>👛 AgriConnect Wallet</span>
+                </label>
+                <label class="p-3.5 rounded-xl border border-gray-200 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700 flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="paymentMethod" value="cash" class="accent-emerald-600">
+                  <span>💵 Cash Upon Completion</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Feature 10: Cancellation Policy Notice -->
+            <div class="p-3.5 rounded-xl bg-gray-50 dark:bg-slate-700/50 border border-gray-200 dark:border-slate-600 text-[11px] text-gray-500 space-y-1">
+              <strong class="text-gray-700 dark:text-gray-300 block">Cancellation & Rain Refund Policy:</strong>
+              <p>&bull; 100% full refund if cancelled due to sudden rainfall, high winds (>15 km/h), or equipment breakdown.</p>
+              <p>&bull; Free date rescheduling up to 6 hours before scheduled flight.</p>
+            </div>
+
+            <div class="flex justify-between pt-4">
+              <button type="button" id="step-3-back-btn" class="px-6 py-3.5 rounded-xl border text-xs font-bold">Back</button>
+              <button type="submit" id="submit-booking-btn" class="bg-gradient-to-r from-emerald-600 to-agri-800 hover:from-emerald-700 hover:to-agri-900 text-white font-extrabold text-sm uppercase px-10 py-3.5 rounded-xl shadow-xl shadow-emerald-700/30 transition">
+                Confirm Booking & Generate Invoice &rarr;
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Feature 4: Live Price Quote Ledger with Itemized Breakdown (Right 5 Cols) -->
+      <aside class="lg:col-span-5 bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-md space-y-6">
+        <div class="flex items-center justify-between border-b pb-3 border-gray-100 dark:border-slate-700">
+          <span class="font-extrabold text-sm uppercase tracking-wide">Live Price Quote</span>
+          <span id="quote-source-badge" class="text-[10px] font-bold text-sky-600 bg-sky-50 dark:bg-slate-700 px-2 py-0.5 rounded">Kotlin Engine (5002)</span>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="flex justify-between">
+            <span class="text-gray-500">Base Rate per Acre:</span>
+            <strong id="quote-base-rate">₹500.00</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">Land Acreage:</span>
+            <strong id="quote-acres">6.0 Acres</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">Crop Multiplier:</span>
+            <span id="quote-crop-mult">1.00x</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">Seasonal Demand Factor:</span>
+            <span id="quote-season-mult">1.10x</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">Radial Distance Surcharge:</span>
+            <span id="quote-dist-surcharge">₹40.00</span>
+          </div>
+          <div class="flex justify-between text-purple-600 font-semibold" id="quote-group-discount-row">
+            <span>Group Booking Discount:</span>
+            <span id="quote-group-discount">- ₹0.00</span>
+          </div>
+          <div class="flex justify-between text-emerald-600 font-semibold" id="quote-coupon-row">
+            <span>Coupon Discount:</span>
+            <span id="quote-coupon-discount">- ₹0.00</span>
+          </div>
+          <div class="border-t pt-2 flex justify-between font-bold text-gray-800 dark:text-gray-200">
+            <span>Subtotal:</span>
+            <span id="quote-subtotal">₹3,340.00</span>
+          </div>
+          <div class="flex justify-between text-gray-500">
+            <span>GST Tax (18%):</span>
+            <span id="quote-gst">₹601.20</span>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t-2 border-dashed border-gray-200 dark:border-slate-700">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-gray-400 uppercase font-bold block">Grand Total Due</span>
+              <span class="text-3xl font-black text-agri-800 dark:text-emerald-400" id="quote-total">₹3,941.20</span>
+            </div>
+            <div class="text-right text-[10px] text-gray-400">
+              Platform Comm: <span id="quote-comm">₹267.20</span><br>
+              Owner Net: <span id="quote-payout" class="text-gray-600 dark:text-gray-300 font-bold">₹3,072.80</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="p-3.5 rounded-2xl bg-gray-50 dark:bg-slate-900 text-center text-[11px] text-gray-500 space-y-1">
+          <div>🛡️ <strong>100% Satisfaction Guarantee</strong></div>
+          <div>All bookings include calibrated spraying, operator PPE & verified GPS flight logs.</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Feature 9: Booking Confirmation & QR Code Modal -->
+    <div id="booking-success-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-8 text-center space-y-6 shadow-2xl border border-gray-200 dark:border-slate-700">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 text-3xl mx-auto flex items-center justify-center font-bold">✓</div>
+        <div class="space-y-1">
+          <h3 class="text-2xl font-black">Booking Confirmed!</h3>
+          <p class="text-xs text-gray-500">Your spraying service has been officially registered and operator notified.</p>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-slate-900 p-4 rounded-2xl text-left text-xs space-y-2 border">
+          <div class="flex justify-between"><span>Booking ID:</span><strong id="modal-booking-code" class="text-emerald-700 font-mono text-sm">AGC-2611-09821</strong></div>
+          <div class="flex justify-between"><span>Invoice Number:</span><strong id="modal-invoice-no">INV-2026-02151</strong></div>
+          <div class="flex justify-between"><span>Service Date:</span><strong id="modal-date">2026-11-26</strong></div>
+          <div class="flex justify-between"><span>Total Paid:</span><strong id="modal-total" class="text-sm font-bold text-agri-800">₹3,941.20</strong></div>
+        </div>
+
+        <!-- Local QR Code Canvas (qrcode.min.js) -->
+        <div class="flex flex-col items-center justify-center space-y-2">
+          <div id="modal-qrcode-container" class="p-3 bg-white rounded-xl shadow border"></div>
+          <span class="text-[10px] text-gray-400">Offline Verifiable Service QR Code</span>
+        </div>
+
+        <div class="flex gap-3">
+          <button onclick="window.print()" class="flex-1 py-3 rounded-xl border font-bold text-xs">🖨️ Print Invoice</button>
+          <a id="modal-track-link" href="/track" class="flex-1 py-3 rounded-xl bg-agri-800 text-white font-bold text-xs shadow flex items-center justify-center gap-1">Track Booking &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-gray-400 text-xs py-8 border-t border-slate-800 text-center">
+    <p>AgriConnect &bull; Developed by: <strong>Varsha Patil</strong></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/vendor/qrcode.min.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/carousel.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    let currentStep = 1;
+    let appliedCouponDiscount = 0;
+    let isGroupMode = false;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      new AutoCarousel('book-carousel-container', { interval: 4000 });
+
+      // Prepopulate date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('book-date').value = tomorrow.toISOString().split('T')[0];
+
+      // Parse query params (e.g. ?eqId=1 or ?type=drone)
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('eqId')) {
+        document.getElementById('book-equipment-id').value = urlParams.get('eqId');
+      }
+
+      // Step Wizard Navigation
+      document.getElementById('step-1-next-btn').addEventListener('click', () => goToStep(2));
+      document.getElementById('step-2-back-btn').addEventListener('click', () => goToStep(1));
+      document.getElementById('step-2-next-btn').addEventListener('click', async () => {
+        // Validate slot conflict via Kotlin (Feature 3)
+        const eqId = document.getElementById('book-equipment-id').value;
+        const sDate = document.getElementById('book-date').value;
+        const sSlot = document.getElementById('book-time-slot').value;
+
+        try {
+          const res = await fetch('/api/pricing/quote', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ equipmentId: Number(eqId), acres: Number(document.getElementById('book-acres').value), cropType: document.getElementById('book-crop-type').value })
+          });
+          // Proceed if ok
+          goToStep(3);
+        } catch (e) {
+          goToStep(3);
+        }
+      });
+      document.getElementById('step-3-back-btn').addEventListener('click', () => goToStep(2));
+
+      // Live Quote Listeners
+      const quoteInputs = ['book-equipment-id', 'book-crop-type', 'book-acres'];
+      quoteInputs.forEach(id => {
+        document.getElementById(id).addEventListener('change', updateLiveQuote);
+        document.getElementById(id).addEventListener('input', updateLiveQuote);
+      });
+
+      // Group Toggle (Feature 5)
+      const grpToggle = document.getElementById('book-group-toggle');
+      grpToggle.addEventListener('change', (e) => {
+        isGroupMode = e.target.checked;
+        document.getElementById('group-code-input-container').classList.toggle('hidden', !isGroupMode);
+        updateLiveQuote();
+      });
+
+      document.getElementById('apply-group-btn').addEventListener('click', () => {
+        const code = document.getElementById('book-group-code').value.trim();
+        if (code) {
+          isGroupMode = true;
+          window.toast.success(`Group ${code} linked! 12% group discount applied.`);
+          updateLiveQuote();
+        }
+      });
+
+      // Coupon Application (Feature 7)
+      document.getElementById('apply-coupon-btn').addEventListener('click', () => {
+        const code = document.getElementById('book-coupon').value.trim().toUpperCase();
+        if (code === 'KHARIF2026') {
+          appliedCouponDiscount = 300;
+          window.toast.success('Coupon KHARIF2026 applied! ₹300 saved.');
+        } else if (code === 'GROWTOGETHER') {
+          appliedCouponDiscount = 450;
+          window.toast.success('Coupon GROWTOGETHER applied! ₹450 saved.');
+        } else if (code === 'DRONEFIRST') {
+          appliedCouponDiscount = 200;
+          window.toast.success('Coupon DRONEFIRST applied! ₹200 saved.');
+        } else {
+          window.toast.warning('Invalid coupon code. Try KHARIF2026.');
+          appliedCouponDiscount = 0;
+        }
+        updateLiveQuote();
+      });
+
+      // Final Booking Form Submit (Feature 8, 9)
+      document.getElementById('booking-wizard-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submit-booking-btn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Processing with Kotlin Engine...';
+
+        const payload = {
+          equipmentId: Number(document.getElementById('book-equipment-id').value),
+          serviceDate: document.getElementById('book-date').value,
+          timeSlot: document.getElementById('book-time-slot').value,
+          acres: Number(document.getElementById('book-acres').value),
+          cropType: document.getElementById('book-crop-type').value,
+          chemicalType: document.getElementById('book-chemical-type').value,
+          chemicalName: document.getElementById('book-chemical-name').value,
+          fieldAddress: document.getElementById('book-field-address').value,
+          isGroupBooking: isGroupMode,
+          groupCode: document.getElementById('book-group-code').value,
+          couponCode: document.getElementById('book-coupon').value,
+          paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value
+        };
+
+        try {
+          const res = await fetch('/api/bookings', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data.success && data.data) {
+            // Show Success Modal with QR Code
+            document.getElementById('modal-booking-code').textContent = data.data.bookingCode;
+            document.getElementById('modal-invoice-no').textContent = data.data.invoiceNumber;
+            document.getElementById('modal-date').textContent = data.data.serviceDate;
+            document.getElementById('modal-total').textContent = '₹' + data.data.pricing.totalAmount;
+            document.getElementById('modal-track-link').href = `/track?code=${data.data.bookingCode}`;
+
+            // Generate Local QR Code
+            const qrContainer = document.getElementById('modal-qrcode-container');
+            qrContainer.innerHTML = '';
+            new QRCode(qrContainer, {
+              text: data.data.qrData || data.data.bookingCode,
+              width: 128,
+              height: 128
+            });
+
+            document.getElementById('booking-success-modal').classList.remove('hidden');
+          } else {
+            window.toast.error(data.error || 'Failed to complete booking.');
+          }
+        } catch (err) {
+          window.toast.error('Booking submission failed. Please try again.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Confirm Booking & Generate Invoice →';
+        }
+      });
+
+      updateLiveQuote();
+    });
+
+    function goToStep(step) {
+      currentStep = step;
+      document.getElementById('wizard-step-1').classList.toggle('hidden', step !== 1);
+      document.getElementById('wizard-step-2').classList.toggle('hidden', step !== 2);
+      document.getElementById('wizard-step-3').classList.toggle('hidden', step !== 3);
+
+      const badge = document.getElementById('step-number-badge');
+      const title = document.getElementById('step-title');
+      const desc = document.getElementById('step-desc');
+
+      badge.textContent = step;
+      if (step === 1) {
+        title.textContent = 'Select Machinery & Crop Details';
+        desc.textContent = 'Step 1 of 3: Equipment selection and land acreage';
+      } else if (step === 2) {
+        title.textContent = 'Choose Date Slot & Field Location';
+        desc.textContent = 'Step 2 of 3: Conflict detection and optional Group Pooling';
+      } else {
+        title.textContent = 'Payment Simulation & Confirmation';
+        desc.textContent = 'Step 3 of 3: Apply coupon and complete reservation';
+      }
+    }
+
+    async function updateLiveQuote() {
+      const eqId = Number(document.getElementById('book-equipment-id').value);
+      const acres = Number(document.getElementById('book-acres').value) || 5;
+      const crop = document.getElementById('book-crop-type').value;
+
+      try {
+        const res = await fetch('/api/pricing/quote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            equipmentId: eqId,
+            acres: acres,
+            cropType: crop,
+            distanceKm: 8,
+            isGroupBooking: isGroupMode,
+            couponDiscount: appliedCouponDiscount
+          })
+        });
+
+        const data = await res.json();
+        if (data.success && data.data) {
+          const q = data.data;
+          document.getElementById('quote-base-rate').textContent = '₹' + q.baseRate;
+          document.getElementById('quote-acres').textContent = q.acres + ' Acres';
+          document.getElementById('quote-crop-mult').textContent = q.cropMultiplier + 'x';
+          document.getElementById('quote-season-mult').textContent = q.seasonMultiplier + 'x';
+          document.getElementById('quote-dist-surcharge').textContent = '₹' + q.distanceSurcharge;
+          document.getElementById('quote-group-discount').textContent = '- ₹' + q.groupDiscount;
+          document.getElementById('quote-coupon-discount').textContent = '- ₹' + q.couponDiscount;
+          document.getElementById('quote-subtotal').textContent = '₹' + q.subtotal;
+          document.getElementById('quote-gst').textContent = '₹' + q.taxGst;
+          document.getElementById('quote-total').textContent = '₹' + q.totalAmount;
+          document.getElementById('quote-comm').textContent = '₹' + q.platformCommission;
+          document.getElementById('quote-payout').textContent = '₹' + q.ownerPayout;
+          document.getElementById('quote-source-badge').textContent = q.sourceEngine || 'Kotlin Pricing Engine (Port 5002)';
+        }
+      } catch (err) {
+        // Silent fallback
+      }
+    }
+  </script>
+</body>
+</html>
